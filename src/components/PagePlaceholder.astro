@@ -14,7 +14,7 @@ const { heading, wireframe, purpose } = Astro.props;
 
 <h1>{heading}</h1>
 <div class="placeholder">
-  <p class="eyebrow">Placeholder · wireframe {wireframe}</p>
+  <p class="eyebrow ui-text">Placeholder · wireframe {wireframe}</p>
   <p>{purpose}</p>
   <slot />
 </div>
@@ -38,8 +38,8 @@ const { heading, wireframe, purpose } = Astro.props;
     margin-bottom: var(--space-2);
     color: var(--color-text-muted);
     font-size: var(--font-size-small);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: var(--letter-spacing-caps);
   }
 </style>

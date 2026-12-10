@@ -15,6 +15,47 @@ import {
 } from '../lib/contrast';
 
 const tokens = parseColorTokens(tokensCss);
+
+// Type tokens, read straight from tokens.css so this page never drifts.
+const typeTokens = new Map(
+  [...tokensCss.matchAll(/(--(?:font|line-height|letter-spacing)-[\w-]+)\s*:\s*([^;]+);/g)].map(
+    (m) => [m[1]!, m[2]!.trim()] as const,
+  ),
+);
+const typeGroup = (prefix: string) => [...typeTokens].filter(([name]) => name.startsWith(prefix));
+const toPx = (rem: string) => `${Math.round(parseFloat(rem) * 16 * 10) / 10}px`;
+
+const families = [
+  {
+    name: '--font-family-ui',
+    label: 'UI: DM Sans',
+    use: 'Headings, nav, buttons, tags, chips, labels, captions, metadata. Everything that isn’t running text.',
+    sample: 'Sea-inspired porcelain',
+  },
+  {
+    name: '--font-family-prose',
+    label: 'Prose: EB Garamond',
+    use: 'Body copy in <p> only. A <p> that is really UI gets class="ui-text" to switch back to DM Sans.',
+    sample: 'Each piece is thrown, trimmed and pressed with shells from the shore.',
+  },
+];
+
+// Which family and line height each size is meant for, so samples look real.
+const sizeUse: Record<string, { use: string; family: string; lineHeight: string; weight: string }> = {
+  '--font-size-display': { use: 'Home hero', family: 'ui', lineHeight: 'tight', weight: 'semibold' },
+  '--font-size-headline': { use: 'Page heading (h1)', family: 'ui', lineHeight: 'tight', weight: 'semibold' },
+  '--font-size-title': { use: 'Section heading (h2), menu links', family: 'ui', lineHeight: 'snug', weight: 'semibold' },
+  '--font-size-prose': { use: 'Body copy (<p>)', family: 'prose', lineHeight: 'prose', weight: 'regular' },
+  '--font-size-body': { use: 'UI text: buttons, card names', family: 'ui', lineHeight: 'ui', weight: 'regular' },
+  '--font-size-small': { use: 'Metadata, tags, chips, fine print', family: 'ui', lineHeight: 'ui', weight: 'regular' },
+  '--font-size-label': { use: 'Photo labels, tiny captions', family: 'ui', lineHeight: 'ui', weight: 'regular' },
+};
+const sizes = typeGroup('--font-size-')
+  .map(([name, value]) => ({ name, value, ...sizeUse[name]! }))
+  .sort((a, b) => parseFloat(b.value) - parseFloat(a.value));
+const lineHeights = typeGroup('--line-height-');
+const weights = typeGroup('--font-weight-');
+const spacings = typeGroup('--letter-spacing-');
 const hex = (name: string) => {
   const value = tokens.get(name);
   if (!value) throw new Error(`Token ${name} not found in tokens.css`);
@@ -44,13 +85,96 @@ const grid = BRAND_TOKENS.map((fg) =>
 <BaseLayout title="Design tokens">
   <h1>Design tokens</h1>
   <p class="lede">
-    Colors from <code>src/styles/tokens.css</code>. Pages use the semantic tokens; brand tokens are
-    the raw palette.
+    Type and color from <code>src/styles/tokens.css</code>. Pages use the semantic tokens; brand
+    tokens are the raw palette.
   </p>
+
+  <section aria-labelledby="type-heading">
+    <h2 id="type-heading">Type</h2>
+    <p class="note ui-text">
+      Two families, one job each. Both are self-hosted from Fontsource, so no font CDN is called.
+    </p>
+
+    <h3>Families</h3>
+    <ul class="type-list">
+      {
+        families.map((family) => (
+          <li>
+            <span class="type-sample family-sample" style={`font-family: var(${family.name})`}>
+              {family.sample}
+            </span>
+            <span class="type-name">{family.label}</span>
+            <span class="type-use">{family.use}</span>
+            <code class="type-var">var({family.name})</code>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3>Sizes</h3>
+    <p class="note ui-text">Each size is shown in the family, weight and line height it’s meant for.</p>
+    <ul class="type-list">
+      {
+        sizes.map((size) => (
+          <li>
+            <span
+              class="type-sample"
+              style={`font-family: var(--font-family-${size.family}); font-size: var(${size.name}); line-height: var(--line-height-${size.lineHeight}); font-weight: var(--font-weight-${size.weight});${size.family === 'ui' && size.lineHeight === 'tight' ? ' letter-spacing: var(--letter-spacing-tight);' : ''}`}
+            >
+              {size.family === 'prose' ? 'Jill throws every piece by hand in her Neptune Beach studio.' : 'Urchin vase, small'}
+            </span>
+            <span class="type-name">
+              {size.name.replace('--font-size-', '')} · {toPx(size.value)}
+            </span>
+            <span class="type-use">{size.use}</span>
+            <code class="type-var">var({size.name})</code>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3>Weights</h3>
+    <ul class="token-row">
+      {
+        weights.map(([name, value]) => (
+          <li>
+            <span class="weight-sample" style={`font-weight: var(${name})`}>Aa</span>
+            <span class="type-name">{name.replace('--font-weight-', '')}</span>
+            <code>{value}</code>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3>Line heights and letter spacing</h3>
+    <ul class="plain-tokens">
+      {
+        [...lineHeights, ...spacings].map(([name, value]) => (
+          <li>
+            <code class="type-var">{name}</code>
+            <code>{value}</code>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3>Together</h3>
+    <p class="note ui-text">How the two families sit side by side on a piece page.</p>
+    <div class="together">
+      <span class="together-tag">Available in the studio</span>
+      <div class="together-heading">Urchin vase, small</div>
+      <p class="together-meta ui-text">Vase · Porcelain · 6 in tall</p>
+      <p>
+        Pressed with a sea urchin shell from the jetty, then glazed in a soft <em>celadon</em> that
+        pools in the texture. Holds water; a few stems look best.
+      </p>
+      <span class="button button-primary">Schedule studio visit</span>
+    </div>
+  </section>
 
   <section aria-labelledby="brand-heading">
     <h2 id="brand-heading">Brand</h2>
-    <p class="note">From Jill's printed brand sheet, matching the Figma "Brand" variables.</p>
+    <p class="note ui-text">From Jill's printed brand sheet, matching the Figma "Brand" variables.</p>
     <ul class="swatches">
       {
         brand.map(([name, value]) => (
@@ -67,7 +191,7 @@ const grid = BRAND_TOKENS.map((fg) =>
 
   <section aria-labelledby="derived-heading">
     <h2 id="derived-heading">Derived</h2>
-    <p class="note">Proposed tints and shades for backgrounds and readable text. Not in Figma yet.</p>
+    <p class="note ui-text">Proposed tints and shades for backgrounds and readable text. Not in Figma yet.</p>
     <ul class="swatches">
       {
         derived.map(([name, value]) => (
@@ -84,7 +208,7 @@ const grid = BRAND_TOKENS.map((fg) =>
 
   <section aria-labelledby="semantic-heading">
     <h2 id="semantic-heading">Semantic</h2>
-    <p class="note">What each color is for. Use these in pages and components.</p>
+    <p class="note ui-text">What each color is for. Use these in pages and components.</p>
     <ul class="swatches">
       {
         semantic.map(([name, value]) => (
@@ -101,10 +225,10 @@ const grid = BRAND_TOKENS.map((fg) =>
 
   <section aria-labelledby="contrast-heading">
     <h2 id="contrast-heading">Contrast (WCAG AA)</h2>
-    <p class="note">
+    <p class="note ui-text">
       Every color pair the site uses. Body text needs 4.5:1; large text and focus rings need 3:1.
     </p>
-    <p class="summary" data-pass={failures.length === 0}>
+    <p class="summary ui-text" data-pass={failures.length === 0}>
       {
         failures.length === 0
           ? `All ${pairs.length} pairs pass AA.`
@@ -141,7 +265,7 @@ const grid = BRAND_TOKENS.map((fg) =>
 
   <section aria-labelledby="grid-heading">
     <h2 id="grid-heading">Brand color on brand color</h2>
-    <p class="note">
+    <p class="note ui-text">
       Text color down the side, background across the top. Bold ratios pass 4.5:1 for body text.
       Sky, sand and slate don't work as text on white, which is why links use sky-700 and buttons put charcoal on sky.
     </p>
@@ -193,6 +317,12 @@ const grid = BRAND_TOKENS.map((fg) =>
     font-size: var(--font-size-title);
   }
 
+  h3 {
+    margin-top: var(--space-6);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-bold);
+  }
+
   .lede,
   .note {
     color: var(--color-text-muted);
@@ -204,6 +334,105 @@ const grid = BRAND_TOKENS.map((fg) =>
 
   code {
     font-size: var(--font-size-small);
+  }
+
+  .type-list {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .type-list li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .type-sample {
+    display: block;
+    margin-bottom: var(--space-1);
+  }
+
+  .family-sample {
+    font-size: var(--font-size-title);
+    line-height: var(--line-height-snug);
+  }
+
+  .type-name {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .type-var {
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .type-use {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  .token-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .token-row li {
+    display: grid;
+    justify-items: start;
+  }
+
+  .weight-sample {
+    font-size: var(--font-size-headline);
+    line-height: var(--line-height-tight);
+  }
+
+  .plain-tokens {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plain-tokens li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .together {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+  }
+
+  .together-tag {
+    display: inline-block;
+    padding: 0.125rem var(--space-2);
+    border-radius: var(--radius-small);
+    background: var(--color-selected);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .together-heading {
+    margin: var(--space-2) 0 var(--space-1);
+    font-family: var(--font-family-ui);
+    font-size: var(--font-size-headline);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .together-meta {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
   }
 
   .swatches,
@@ -236,7 +465,7 @@ const grid = BRAND_TOKENS.map((fg) =>
 
   .swatch-name {
     grid-area: name;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
   }
 
   .swatches code:not(.var) {
@@ -250,7 +479,7 @@ const grid = BRAND_TOKENS.map((fg) =>
   }
 
   .summary {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
 
   .pairs li {
@@ -268,7 +497,7 @@ const grid = BRAND_TOKENS.map((fg) =>
     border-radius: var(--radius-small);
     box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
     font-size: var(--font-size-title);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
   }
 
   .pair-text {
@@ -290,7 +519,7 @@ const grid = BRAND_TOKENS.map((fg) =>
   .badge {
     padding: 0 var(--space-2);
     border-radius: var(--radius-pill);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--color-text-on-inverse);
     background: var(--color-surface-inverse);
   }
@@ -314,7 +543,7 @@ const grid = BRAND_TOKENS.map((fg) =>
 
   th {
     padding: var(--space-2);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     text-align: left;
     white-space: nowrap;
   }
@@ -326,7 +555,7 @@ const grid = BRAND_TOKENS.map((fg) =>
       }
 
   td.ok {
-    font-weight: 800;
+    font-weight: var(--font-weight-bold);
   }
 
   .mini {
@@ -335,7 +564,7 @@ const grid = BRAND_TOKENS.map((fg) =>
     padding: var(--space-1);
     border-radius: var(--radius-small);
     box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
   }
 
   td.self {

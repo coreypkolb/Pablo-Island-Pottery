@@ -50,20 +50,20 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
 ---
 
 <BaseLayout title={data.name} description={piece.body?.trim().slice(0, 155) || undefined}>
-  <p class="back"><a href="/work">All work</a></p>
+  <p class="back ui-text"><a href="/work">All work</a></p>
 
   <PhotoViewer photos={data.photos} />
 
   <div class="summary">
     <StatusTag availability={data.availability} />
     <h1>{data.name}</h1>
-    <p class="meta">{metaLine(piece, { withMaterial: true })}</p>
+    <p class="meta ui-text">{metaLine(piece, { withMaterial: true })}</p>
     <div class="note"><Content /></div>
   </div>
 
   <div class="next-steps">
     <a class="button button-primary" href={step.href}>{step.label}</a>
-    <p class="fine-print">{step.note}</p>
+    <p class="fine-print ui-text">{step.note}</p>
   </div>
 
   <div class="details">
@@ -167,7 +167,7 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
   summary h2 {
     margin: 0;
     font-size: var(--font-size-body);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
   }
 
   /* A plain chevron that points down when closed, up when open. */

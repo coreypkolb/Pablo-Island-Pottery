@@ -14,7 +14,7 @@ const pieceNames = Object.fromEntries((await getPieces()).map((p) => [p.id, p.da
     wireframe="06 (was Ask Jill)"
     purpose="Book a studio visit or a time to ask about a specific piece. A booking calendar (Cal.com) goes here later."
   >
-    <p class="asking-about" data-asking-about hidden>
+    <p class="asking-about ui-text" data-asking-about hidden>
       You're asking about: <a data-piece-link href="/work"><strong data-piece-name></strong></a>.
       Mention it when you book.
     </p>

@@ -12,11 +12,13 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Everything starts in the UI font (DM Sans). Only <p> switches to prose. */
 body {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-family-ui);
   font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-ui);
   color: var(--color-text);
   background: var(--color-background);
 }
@@ -32,15 +34,45 @@ img {
   height: auto;
 }
 
+/* Headings: DM Sans, semibold, pulled in slightly. Each page sets the size. */
 h1,
 h2,
 h3 {
-  line-height: 1.2;
   margin: 0 0 var(--space-3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: balance; /* even out line lengths in multi-line headings */
 }
 
+h2,
+h3 {
+  line-height: var(--line-height-snug);
+}
+
+/* Body copy: EB Garamond, only in <p>. */
 p {
   margin: 0 0 var(--space-4);
+  font-family: var(--font-family-prose);
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+  text-wrap: pretty; /* avoid a single word alone on the last line */
+}
+
+/* A <p> that is really UI (a metadata line, an eyebrow, fine print under a
+   button, a status message) opts back into DM Sans. Set its size where it's
+   used; this resets it to UI size first. */
+p.ui-text {
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-ui);
+  text-wrap: wrap;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-family-mono);
 }
 
 a {
@@ -78,7 +110,7 @@ a {
   min-height: var(--tap-target-min);
   padding: var(--space-2) var(--space-6);
   border-radius: var(--radius-pill);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-align: center;
   text-decoration: none;
 }
