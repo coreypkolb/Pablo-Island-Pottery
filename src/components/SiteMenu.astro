@@ -35,6 +35,7 @@ const currentState = (href: string) => {
     aria-controls="site-menu-list"
     hidden
   >
+    <span class="menu-label">Menu</span>
     <svg
       width="24"
       height="24"
@@ -48,7 +49,6 @@ const currentState = (href: string) => {
       <path class="bars" d="M4 7h16M4 12h16M4 17h16"></path>
       <path class="cross" d="M6 6l12 12M18 6 6 18"></path>
     </svg>
-    <span class="menu-label">Menu</span>
   </button>
 
   <nav id="site-menu-list" class="menu-panel" aria-label="Main">
@@ -100,8 +100,8 @@ const currentState = (href: string) => {
     align-items: center;
     gap: var(--space-2);
     min-height: var(--tap-target-min);
-    padding: 0 var(--space-3) 0 var(--space-2);
-    margin-left: calc(-1 * var(--space-2));
+    padding: 0 var(--space-2) 0 var(--space-3);
+    margin-right: calc(-1 * var(--space-2));
     border: 0;
     border-radius: var(--radius-small);
     background: none;
