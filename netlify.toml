@@ -1,0 +1,5 @@
+# Netlify build settings, kept in the repo so they're reviewed like code.
+# Node version comes from .nvmrc.
+[build]
+  command = "npm run build"   # type-checks, then builds the static site
+  publish = "dist"
