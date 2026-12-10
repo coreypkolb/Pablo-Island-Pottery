@@ -1,0 +1,13 @@
+# Netlify settings for building and hosting the site.
+# Netlify reads this file on every deploy, so these settings live with the code
+# instead of in the Netlify dashboard.
+
+[build]
+  # Same as running `npm run build` on your Mac: type-check, then build into dist/.
+  command = "npm run build"
+  # The finished site that Netlify publishes.
+  publish = "dist"
+
+[build.environment]
+  # Match package.json "engines" and .nvmrc (Node 22).
+  NODE_VERSION = "22"
