@@ -64,14 +64,16 @@ export interface TokenPair {
 export const PAIRS: TokenPair[] = [
   { foreground: '--color-text', background: '--color-background', use: 'body text', note: 'Default text' },
   { foreground: '--color-text', background: '--color-surface', use: 'body text', note: 'Text on cards' },
-  { foreground: '--color-text', background: '--color-selected', use: 'body text', note: 'Active nav label, selected chip' },
+  { foreground: '--color-text', background: '--color-selected', use: 'body text', note: 'Current menu item, selected chip' },
   { foreground: '--color-text-muted', background: '--color-background', use: 'body text', note: 'Captions, metadata' },
   { foreground: '--color-text-muted', background: '--color-surface', use: 'body text', note: 'Metadata on cards' },
-  { foreground: '--color-accent', background: '--color-background', use: 'body text', note: 'Links' },
-  { foreground: '--color-accent', background: '--color-surface', use: 'body text', note: 'Links on cards' },
-  { foreground: '--color-text-on-accent', background: '--color-accent', use: 'body text', note: 'Primary button label' },
+  { foreground: '--color-link', background: '--color-background', use: 'body text', note: 'Links' },
+  { foreground: '--color-link', background: '--color-surface', use: 'body text', note: 'Links on cards' },
+  { foreground: '--color-wordmark', background: '--color-background', use: 'large text', note: 'Site name in the header' },
+  { foreground: '--color-text-on-accent', background: '--color-accent', use: 'body text', note: 'Primary button label (charcoal on sky)' },
   { foreground: '--color-text-on-inverse', background: '--color-surface-inverse', use: 'body text', note: 'Dark band or footer' },
   { foreground: '--color-focus', background: '--color-background', use: 'non-text', note: 'Keyboard focus ring' },
+  { foreground: '--color-text', background: '--color-background', use: 'non-text', note: 'Menu button icon' },
 ];
 
 /** Raw brand-on-brand and brand-on-white pairs, to show which combinations are off-limits for text. */

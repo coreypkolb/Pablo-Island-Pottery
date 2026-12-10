@@ -22,7 +22,7 @@ const hex = (name: string) => {
 };
 
 const brand = [...tokens].filter(([name]) => name.startsWith('--color-brand-'));
-const derived = ['--color-white', '--color-sand-50', '--color-sky-100', '--color-slate-700'].map(
+const derived = ['--color-white', '--color-sand-50', '--color-sky-100', '--color-sky-700', '--color-slate-700'].map(
   (name) => [name, hex(name)] as const,
 );
 const semantic = [...tokens].filter(
@@ -143,7 +143,7 @@ const grid = BRAND_TOKENS.map((fg) =>
     <h2 id="grid-heading">Brand color on brand color</h2>
     <p class="note">
       Text color down the side, background across the top. Bold ratios pass 4.5:1 for body text.
-      Sky, sand and slate don't work as text on white.
+      Sky, sand and slate don't work as text on white, which is why links use sky-700 and buttons put charcoal on sky.
     </p>
     <div class="grid-scroll" tabindex="0" role="region" aria-labelledby="grid-heading">
       <table>

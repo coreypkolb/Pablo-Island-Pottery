@@ -29,7 +29,8 @@
   /* 2. Derived (proposed; add to Figma if Corey approves). */
   --color-white: #ffffff;
   --color-sand-50: #f3f2ee; /* 15% sand on white: soft card background */
-  --color-sky-100: #cff0f4; /* 25% sky on white: selected-state pill */
+  --color-sky-100: #cff0f4; /* 25% sky on white: current menu item, soft highlight */
+  --color-sky-700: #236b75; /* sky mixed 45% toward black: sky you can read as text */
   --color-slate-700: #4c656f; /* slate mixed 40% toward charcoal: readable secondary text */
 
   /* 3. Semantic */
@@ -40,14 +41,18 @@
   --color-text: var(--color-brand-charcoal);
   --color-text-muted: var(--color-slate-700);
   --color-text-on-inverse: var(--color-white);
-  --color-text-on-accent: var(--color-white);
 
-  --color-accent: var(--color-brand-periwinkle); /* links, primary buttons */
-  --color-highlight: var(--color-brand-sky); /* decorative only, never text on white */
-  --color-selected: var(--color-sky-100); /* active nav item, selected filter chip */
+  /* Sky is the primary brand color. Bright sky is for FILLS (buttons, bands)
+     with charcoal text on top. As text on white it is too light (2.1:1),
+     so links and the wordmark use the darker sky-700. */
+  --color-accent: var(--color-brand-sky); /* primary button fill, highlights */
+  --color-text-on-accent: var(--color-brand-charcoal);
+  --color-link: var(--color-sky-700);
+  --color-wordmark: var(--color-sky-700);
+  --color-selected: var(--color-sky-100); /* current menu item, selected filter chip */
 
   --color-border: var(--color-brand-sand); /* decorative lines, not input borders */
-  --color-focus: var(--color-brand-periwinkle);
+  --color-focus: var(--color-sky-700);
 
   /* Type: system fonts until brand type is chosen. */
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

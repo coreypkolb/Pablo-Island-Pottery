@@ -1,9 +1,9 @@
 ---
 /**
- * Page shell: header with the site name, the page's main content, and the
- * bottom nav. Mobile-first; designed at 390px wide.
+ * Page shell: header with the menu and site name, then the page's content.
+ * Mobile-first; designed at 390px wide.
  */
-import BottomNav from '../components/BottomNav.astro';
+import SiteMenu from '../components/SiteMenu.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -32,12 +32,12 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
+      <SiteMenu />
       <a class="wordmark" href="/">{siteName}</a>
     </header>
     <main id="main">
       <slot />
     </main>
-    <BottomNav />
   </body>
 </html>
 
@@ -57,17 +57,20 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     top: var(--space-2);
   }
 
+  /* Menu on the left, as in the wireframe, then the site name. A centered
+     name doesn't fit beside a labeled "Menu" button at 390px. */
   .site-header {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: var(--space-2);
     min-height: 4rem;
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--color-border);
   }
 
   .wordmark {
-    color: var(--color-accent);
+    color: var(--color-wordmark);
     font-size: var(--font-size-title);
     font-weight: 600;
     text-decoration: none;
@@ -76,8 +79,6 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
   main {
     max-width: var(--layout-max-width);
     margin: 0 auto;
-    padding: var(--space-6) var(--space-4);
-    /* Room so the fixed bottom nav never covers the last line of content. */
-    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    padding: var(--space-6) var(--space-4) var(--space-8);
   }
 </style>

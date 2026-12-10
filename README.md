@@ -44,9 +44,9 @@ src/
     tokens.css       Design tokens: every color, size and space. Start here.
     global.css       Base styles for the whole site
   layouts/
-    BaseLayout.astro The page shell: header, content area, bottom nav
+    BaseLayout.astro The page shell: header with menu, content area
   components/
-    BottomNav.astro  Home, Work, Find it, About, Book
+    SiteMenu.astro   The "Menu" button and its text links
   pages/             One file per page. The file name is the URL.
     tokens.astro     /tokens: swatches and contrast checks, for design review
   lib/
@@ -60,7 +60,9 @@ Colors live in `src/styles/tokens.css`, in three tiers:
 
 1. **Brand.** The five colors from Jill's brand sheet. They match the Figma "Brand" variables (`var(--color-brand-charcoal)` and so on).
 2. **Derived.** Tints and shades we needed for soft backgrounds and readable secondary text.
-3. **Semantic.** What a color is for: `--color-text`, `--color-accent`, `--color-surface`. **Pages use only these.**
+3. **Semantic.** What a color is for: `--color-text`, `--color-link`, `--color-accent`, `--color-surface`. **Pages use only these.**
+
+Sky is the primary brand color. Bright sky is too light to read as text on white (2.1:1), so it's used as a fill with charcoal text on top, and links use a darker sky (`--color-sky-700`, 6.1:1).
 
 Visit <http://localhost:4321/tokens> to see every swatch and a WCAG AA contrast check of each text pair the site uses. The checks read `tokens.css` directly, so they stay accurate when a color changes. When you add a new text and background combination, add it to `PAIRS` in `src/lib/contrast.ts`.
 
