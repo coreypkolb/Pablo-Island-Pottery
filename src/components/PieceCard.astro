@@ -29,7 +29,7 @@ const Heading = `h${headingLevel}` as const;
     loading="lazy"
   />
   <Heading class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></Heading>
-  {meta && <p class="meta">{meta}</p>}
+  {meta && <p class="meta ui-text">{meta}</p>}
   <StatusTag availability={piece.data.availability} />
 </article>
 
@@ -54,7 +54,7 @@ const Heading = `h${headingLevel}` as const;
   .name {
     margin: 0;
     font-size: var(--font-size-body);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
   }
 
   .name a {

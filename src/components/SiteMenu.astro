@@ -107,7 +107,7 @@ const currentState = (href: string) => {
     background: none;
     color: var(--color-text);
     font: inherit;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
   }
 
@@ -161,6 +161,6 @@ const currentState = (href: string) => {
 
   a[aria-current] {
     background: var(--color-selected);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
 </style>

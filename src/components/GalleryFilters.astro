@@ -46,7 +46,7 @@ const { current } = Astro.props;
     border-radius: var(--radius-pill);
     color: var(--color-text);
     font-size: var(--font-size-small);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     text-decoration: none;
   }
 
@@ -54,6 +54,6 @@ const { current } = Astro.props;
   a[aria-current='page'] {
     background: var(--color-selected);
     border: 2px solid var(--color-link);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
 </style>

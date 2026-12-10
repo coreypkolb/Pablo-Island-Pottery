@@ -3,6 +3,7 @@
  * Page shell: header with the menu and site name, then the page's content.
  * Mobile-first; designed at 390px wide.
  */
+import { Font } from 'astro:assets';
 import SiteMenu from '../components/SiteMenu.astro';
 import '../styles/global.css';
 
@@ -28,6 +29,10 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    <!-- Self-hosted fonts (astro.config.mjs). Preload only the upright Latin
+         files every page needs right away; Garamond italic loads on demand. -->
+    <Font cssVariable="--font-dm-sans" preload />
+    <Font cssVariable="--font-eb-garamond" preload={[{ style: 'normal' }]} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -74,7 +79,8 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
   .wordmark {
     color: var(--color-wordmark);
     font-size: var(--font-size-title);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-tight);
     text-decoration: none;
   }
 
