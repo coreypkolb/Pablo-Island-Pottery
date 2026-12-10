@@ -45,11 +45,20 @@ src/
     global.css       Base styles for the whole site
   layouts/
     BaseLayout.astro The page shell: header with menu, content area
+  content/
+    pieces/          The gallery: one folder per piece. See its README to add one.
+  content.config.ts  The gallery schema: which fields a piece has, and which are required
   components/
     SiteMenu.astro   The "Menu" button and its text links
+    PieceCard.astro  One gallery entry: photo, name, details, status tag
+    PieceGrid.astro  Two-column masonry that never crops photos
+    PhotoViewer.astro Piece page photos with thumbnails
   pages/             One file per page. The file name is the URL.
+    work/[...filter].astro  /work and its filters (/work/available-now, /work/vases, /work/mugs)
+    work/[piece].astro      One page per piece, e.g. /work/urchin-vase
     tokens.astro     /tokens: swatches and contrast checks, for design review
   lib/
+    pieces.ts        Gallery helpers: sorting, filters, detail lines, booking links
     contrast.ts      WCAG contrast math used by /tokens
 public/              Files served as-is, like the favicon
 ```
@@ -68,8 +77,8 @@ Visit <http://localhost:4321/tokens> to see every swatch and a WCAG AA contrast 
 
 ## Not built yet
 
-- Real page content. Each page is a placeholder pointing to its wireframe.
-- The gallery, which will use Astro content collections: one file per piece, so pieces are easy to add.
+- Real page content for Home, Where to find it, About and Book. Each is a placeholder pointing to its wireframe.
+- Real photos and Jill's words for the gallery. Every piece is a placeholder for now.
 - The booking calendar (Cal.com).
 - Hosting (Netlify or Vercel).
 - Brand typography. The site uses the phone's system font for now.

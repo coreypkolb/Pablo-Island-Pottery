@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PagePlaceholder from '../components/PagePlaceholder.astro';
+import { getPieces } from '../lib/pieces';
+
+// Piece pages link here as /book?piece=urchin-vase. Only known pieces are
+// shown, so a made-up link can't put arbitrary text on the page.
+const pieceNames = Object.fromEntries((await getPieces()).map((p) => [p.id, p.data.name]));
 ---
 
 <BaseLayout title="Book a visit">
@@ -8,5 +13,24 @@ import PagePlaceholder from '../components/PagePlaceholder.astro';
     heading="Book a visit"
     wireframe="06 (was Ask Jill)"
     purpose="Book a studio visit or a time to ask about a specific piece. A booking calendar (Cal.com) goes here later."
-  />
+  >
+    <p class="asking-about" data-asking-about hidden>
+      You're asking about: <a data-piece-link href="/work"><strong data-piece-name></strong></a>.
+      Mention it when you book.
+    </p>
+  </PagePlaceholder>
+  <script is:inline type="application/json" id="piece-names" set:html={JSON.stringify(pieceNames).replaceAll("<", "\\u003c")} />
 </BaseLayout>
+
+<script>
+  const names: Record<string, string> = JSON.parse(
+    document.getElementById('piece-names')?.textContent ?? '{}',
+  );
+  const id = new URLSearchParams(location.search).get('piece');
+  const note = document.querySelector<HTMLElement>('[data-asking-about]');
+  if (id && Object.hasOwn(names, id) && note) {
+    note.querySelector('[data-piece-name]')!.textContent = names[id]!;
+    note.querySelector<HTMLAnchorElement>('[data-piece-link]')!.href = `/work/${id}`;
+    note.hidden = false;
+  }
+</script>

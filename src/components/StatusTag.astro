@@ -1,0 +1,40 @@
+---
+/**
+ * "Available" or "Example of my work". Always shown, in words, so the tag
+ * never relies on color alone.
+ */
+import { STATUS_LABEL, type Piece } from '../lib/pieces';
+
+interface Props {
+  status: Piece['data']['status'];
+  /** Longer wording for the piece page, e.g. "Available · in the studio". */
+  long?: boolean;
+}
+
+const { status, long = false } = Astro.props;
+const label = long && status === 'available' ? 'Available · in the studio' : STATUS_LABEL[status];
+---
+
+<span class:list={['tag', `tag-${status}`]}>{label}</span>
+
+<style>
+  .tag {
+    display: inline-block;
+    padding: 0.125rem var(--space-2);
+    border-radius: var(--radius-small);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* Soft sky fill: reads as "good news" without competing with the sky button. */
+  .tag-available {
+    background: var(--color-selected);
+    color: var(--color-text);
+  }
+
+  .tag-example {
+    border: 1px solid var(--color-text-muted);
+    color: var(--color-text-muted);
+  }
+</style>

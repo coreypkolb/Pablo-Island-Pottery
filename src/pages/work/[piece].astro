@@ -1,0 +1,216 @@
+---
+/**
+ * Piece detail (wireframe "03 Piece detail"). Answers "Is this available?"
+ * with the next step right beside the photo.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoViewer from '../../components/PhotoViewer.astro';
+import StatusTag from '../../components/StatusTag.astro';
+import PieceGrid from '../../components/PieceGrid.astro';
+import {
+  bookHref,
+  categoryFilter,
+  filterHref,
+  getPieces,
+  metaLine,
+  type Piece,
+} from '../../lib/pieces';
+
+export async function getStaticPaths() {
+  const pieces = await getPieces();
+  return pieces.map((piece) => ({
+    params: { piece: piece.id },
+    props: {
+      piece,
+      moreLikeThis: pieces
+        .filter((p) => p.id !== piece.id && p.data.category === piece.data.category)
+        .slice(0, 4),
+    },
+  }));
+}
+
+interface Props {
+  piece: Piece;
+  moreLikeThis: Piece[];
+}
+
+const { piece, moreLikeThis } = Astro.props;
+const { data } = piece;
+const { Content } = await render(piece);
+const available = data.status === 'available';
+const seeAll = categoryFilter(piece);
+
+// Placeholder copy until Jill supplies it. Brackets mark what to confirm.
+const DEFAULT_CARE =
+  '[Care answers from Jill: Is it dishwasher safe? Microwave safe? Can vases hold water without a liner?]';
+const DEFAULT_HOW_MADE =
+  '[2–3 sentences from Jill: thrown or hand-built, how the texture is pressed in, how many firings.]';
+const sizeLines = [data.size, data.weight].filter(Boolean);
+---
+
+<BaseLayout title={data.name} description={piece.body?.trim().slice(0, 155) || undefined}>
+  <p class="back"><a href="/work">All work</a></p>
+
+  <PhotoViewer photos={data.photos} />
+
+  <div class="summary">
+    <StatusTag status={data.status} long />
+    <h1>{data.name}</h1>
+    <p class="meta">{metaLine(piece, { withMaterial: true })}</p>
+    <div class="note"><Content /></div>
+  </div>
+
+  <div class="next-steps">
+    <a class="button button-primary" href={bookHref(piece)}>
+      {available ? 'Ask Jill about this piece' : 'Ask about one like this'}
+    </a>
+    <a class="button button-secondary" href="/find-it">Where to find Jill's work</a>
+    <p class="fine-print">
+      No online checkout. Jill will reply by [email or text] within [2 days] to arrange pickup, a
+      studio visit or a booth hold.
+    </p>
+  </div>
+
+  <div class="details">
+    <details>
+      <summary><h2>Caring for this piece</h2></summary>
+      <p>{data.care ?? DEFAULT_CARE}</p>
+    </details>
+    <details>
+      <summary><h2>How Jill made it</h2></summary>
+      <p>{data.howMade ?? DEFAULT_HOW_MADE}</p>
+    </details>
+    {
+      sizeLines.length > 0 && (
+        <details>
+          <summary>
+            <h2>Size and weight</h2>
+          </summary>
+          <ul>
+            {sizeLines.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </div>
+
+  {
+    moreLikeThis.length > 0 && (
+      <section class="more" aria-labelledby="more-heading">
+        <div class="more-header">
+          <h2 id="more-heading">More like this</h2>
+          {seeAll && <a href={filterHref(seeAll)}>See all {seeAll.label.toLowerCase()}</a>}
+        </div>
+        <PieceGrid pieces={moreLikeThis} headingLevel={3} label="More like this" />
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .back {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-small);
+  }
+
+  .summary {
+    margin-top: var(--space-6);
+  }
+
+  h1 {
+    margin: var(--space-2) 0 var(--space-1);
+    font-size: var(--font-size-headline);
+  }
+
+  .meta {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .note :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .next-steps {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-6) 0;
+  }
+
+  .fine-print {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  /* Accordions: native <details>, so they open with Enter or Space and
+     announce expanded or collapsed without any script. */
+  .details {
+    border-top: 1px solid var(--color-border);
+  }
+
+  details {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.5rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary h2 {
+    margin: 0;
+    font-size: var(--font-size-body);
+    font-weight: 600;
+  }
+
+  /* A plain chevron that points down when closed, up when open. */
+  summary::after {
+    content: '';
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: var(--space-2);
+    border-right: 2px solid var(--color-text);
+    border-bottom: 2px solid var(--color-text);
+    transform: rotate(45deg) translateY(-25%);
+  }
+
+  details[open] summary::after {
+    transform: rotate(-135deg) translateY(-25%);
+  }
+
+  details p,
+  details ul {
+    margin: 0 0 var(--space-4);
+  }
+
+  .more {
+    margin-top: var(--space-8);
+  }
+
+  .more-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .more-header h2 {
+    margin: 0;
+    font-size: var(--font-size-title);
+  }
+</style>

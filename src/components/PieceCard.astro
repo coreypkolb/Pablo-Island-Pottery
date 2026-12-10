@@ -1,0 +1,93 @@
+---
+/**
+ * One gallery entry: the main photo at its own shape, the name, a short
+ * detail line and the status tag. The whole card is tappable, but only the
+ * name is a link, so screen readers hear each piece once.
+ */
+import { Image } from 'astro:assets';
+import StatusTag from './StatusTag.astro';
+import { metaLine, pieceHref, type Piece } from '../lib/pieces';
+
+interface Props {
+  piece: Piece;
+  /** Heading level for the name, so the page outline stays in order. */
+  headingLevel?: 2 | 3;
+}
+
+const { piece, headingLevel = 2 } = Astro.props;
+const photo = piece.data.photos[0]!;
+const meta = metaLine(piece);
+const Heading = `h${headingLevel}` as const;
+---
+
+<article class="piece-card">
+  <Image
+    src={photo.src}
+    alt={photo.alt}
+    widths={[320, 480, 640]}
+    sizes="(min-width: 40rem) 304px, calc(50vw - 1.5rem)"
+    loading="lazy"
+  />
+  <Heading class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></Heading>
+  {meta && <p class="meta">{meta}</p>}
+  <StatusTag status={piece.data.status} />
+</article>
+
+<style>
+  .piece-card {
+    position: relative;
+    break-inside: avoid; /* keep a card whole inside its masonry column */
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-medium);
+  }
+
+  /* Full photo, at its own aspect ratio. Width and height come from the
+     file, so the space is reserved before it loads and nothing jumps. */
+  img {
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+  }
+
+  .name {
+    margin: 0;
+    font-size: var(--font-size-body);
+    font-weight: 600;
+  }
+
+  .name a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* Stretch the link over the whole card for a big tap target. */
+  .name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-medium);
+  }
+
+  .name a:focus-visible {
+    outline: none;
+  }
+
+  .piece-card:has(a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .piece-card:hover .name a {
+      text-decoration: underline;
+    }
+  }
+
+  .meta {
+    margin: 0 0 var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+</style>
