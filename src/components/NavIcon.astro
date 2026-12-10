@@ -1,0 +1,33 @@
+---
+/**
+ * Placeholder icons for the bottom nav. Simple 24px outline glyphs;
+ * swap for a real icon set once brand type and style are chosen.
+ */
+interface Props {
+  name: 'home' | 'work' | 'find' | 'about' | 'book';
+}
+
+const paths: Record<Props['name'], string> = {
+  home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z',
+  work: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  find: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  about: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  book: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+};
+
+const { name } = Astro.props;
+---
+
+<svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <path d={paths[name]}></path>
+</svg>

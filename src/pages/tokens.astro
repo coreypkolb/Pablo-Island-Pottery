@@ -1,0 +1,344 @@
+---
+/**
+ * Design tokens preview. Not linked from the bottom nav; for design review.
+ * Values are read from tokens.css at build time, so this page always shows
+ * what the site really uses.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tokensCss from '../styles/tokens.css?raw';
+import {
+  AA_THRESHOLD,
+  BRAND_TOKENS,
+  PAIRS,
+  contrastRatio,
+  parseColorTokens,
+} from '../lib/contrast';
+
+const tokens = parseColorTokens(tokensCss);
+const hex = (name: string) => {
+  const value = tokens.get(name);
+  if (!value) throw new Error(`Token ${name} not found in tokens.css`);
+  return value;
+};
+
+const brand = [...tokens].filter(([name]) => name.startsWith('--color-brand-'));
+const derived = ['--color-white', '--color-sand-50', '--color-sky-100', '--color-slate-700'].map(
+  (name) => [name, hex(name)] as const,
+);
+const semantic = [...tokens].filter(
+  ([name]) => !name.startsWith('--color-brand-') && !derived.some(([d]) => d === name),
+);
+
+const pairs = PAIRS.map((pair) => {
+  const ratio = contrastRatio(hex(pair.foreground), hex(pair.background));
+  return { ...pair, ratio, pass: ratio >= AA_THRESHOLD[pair.use] };
+});
+const failures = pairs.filter((pair) => !pair.pass);
+
+const short = (name: string) => name.replace('--color-', '').replace('brand-', '');
+const grid = BRAND_TOKENS.map((fg) =>
+  BRAND_TOKENS.map((bg) => (fg === bg ? null : contrastRatio(hex(fg), hex(bg)))),
+);
+---
+
+<BaseLayout title="Design tokens">
+  <h1>Design tokens</h1>
+  <p class="lede">
+    Colors from <code>src/styles/tokens.css</code>. Pages use the semantic tokens; brand tokens are
+    the raw palette.
+  </p>
+
+  <section aria-labelledby="brand-heading">
+    <h2 id="brand-heading">Brand</h2>
+    <p class="note">From Jill's printed brand sheet, matching the Figma "Brand" variables.</p>
+    <ul class="swatches">
+      {
+        brand.map(([name, value]) => (
+          <li>
+            <span class="chip" style={`background: var(${name})`} />
+            <span class="swatch-name">{short(name)}</span>
+            <code>{value}</code>
+            <code class="var">var({name})</code>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="derived-heading">
+    <h2 id="derived-heading">Derived</h2>
+    <p class="note">Proposed tints and shades for backgrounds and readable text. Not in Figma yet.</p>
+    <ul class="swatches">
+      {
+        derived.map(([name, value]) => (
+          <li>
+            <span class="chip" style={`background: var(${name})`} />
+            <span class="swatch-name">{short(name)}</span>
+            <code>{value}</code>
+            <code class="var">var({name})</code>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="semantic-heading">
+    <h2 id="semantic-heading">Semantic</h2>
+    <p class="note">What each color is for. Use these in pages and components.</p>
+    <ul class="swatches">
+      {
+        semantic.map(([name, value]) => (
+          <li>
+            <span class="chip" style={`background: var(${name})`} />
+            <span class="swatch-name">{short(name)}</span>
+            <code>{value}</code>
+            <code class="var">var({name})</code>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="contrast-heading">
+    <h2 id="contrast-heading">Contrast (WCAG AA)</h2>
+    <p class="note">
+      Every color pair the site uses. Body text needs 4.5:1; large text and focus rings need 3:1.
+    </p>
+    <p class="summary" data-pass={failures.length === 0}>
+      {
+        failures.length === 0
+          ? `All ${pairs.length} pairs pass AA.`
+          : `${failures.length} of ${pairs.length} pairs fail AA.`
+      }
+    </p>
+    <ul class="pairs">
+      {
+        pairs.map((pair) => (
+          <li>
+            <span
+              class="sample"
+              style={`color: var(${pair.foreground}); background: var(${pair.background})`}
+            >
+              Aa
+            </span>
+            <span class="pair-text">
+              <strong>{pair.note}</strong>
+              <span class="pair-tokens">
+                {short(pair.foreground)} on {short(pair.background)} · {pair.use}
+              </span>
+            </span>
+            <span class="result">
+              {pair.ratio.toFixed(2)}:1
+              <span class="badge" data-pass={pair.pass}>
+                {pair.pass ? 'Pass' : 'Fail'}
+              </span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="grid-heading">
+    <h2 id="grid-heading">Brand color on brand color</h2>
+    <p class="note">
+      Text color down the side, background across the top. Bold ratios pass 4.5:1 for body text.
+      Sky, sand and slate don't work as text on white.
+    </p>
+    <div class="grid-scroll" tabindex="0" role="region" aria-labelledby="grid-heading">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Text on background</span></th>
+            {BRAND_TOKENS.map((bg) => <th scope="col">{short(bg)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            BRAND_TOKENS.map((fg, row) => (
+              <tr>
+                <th scope="row">{short(fg)}</th>
+                {grid[row]!.map((ratio, col) =>
+                  ratio === null ? (
+                    <td class="self">–</td>
+                  ) : (
+                    <td class={ratio >= 4.5 ? 'ok' : undefined}>
+                      <span
+                        class="mini"
+                        style={`color: var(${fg}); background: var(${BRAND_TOKENS[col]})`}
+                        aria-hidden="true"
+                      >
+                        Aa
+                      </span>
+                      {ratio.toFixed(1)}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--font-size-headline);
+  }
+
+  h2 {
+    margin-top: var(--space-8);
+    font-size: var(--font-size-title);
+  }
+
+  .lede,
+  .note {
+    color: var(--color-text-muted);
+  }
+
+  .note {
+    font-size: var(--font-size-small);
+  }
+
+  code {
+    font-size: var(--font-size-small);
+  }
+
+  .swatches,
+  .pairs {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatches li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    grid-template-areas:
+      'chip name hex'
+      'chip var var';
+    column-gap: var(--space-3);
+    align-items: center;
+  }
+
+  .chip {
+    grid-area: chip;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-small);
+    /* Keeps white and near-white swatches visible. */
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  }
+
+  .swatch-name {
+    grid-area: name;
+    font-weight: 600;
+  }
+
+  .swatches code:not(.var) {
+    grid-area: hex;
+  }
+
+  .var {
+    grid-area: var;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .summary {
+    font-weight: 700;
+  }
+
+  .pairs li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .sample {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-small);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+    font-size: var(--font-size-title);
+    font-weight: 600;
+  }
+
+  .pair-text {
+    display: grid;
+  }
+
+  .pair-tokens {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  .result {
+    display: grid;
+    justify-items: end;
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge {
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    color: var(--color-text-on-inverse);
+    background: var(--color-surface-inverse);
+  }
+
+  /* A failure has to be obvious without relying on color alone: the word "Fail" carries it. */
+  .badge[data-pass='false'] {
+    color: var(--color-text);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 2px var(--color-text);
+  }
+
+  .grid-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    border-collapse: collapse;
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    padding: var(--space-2);
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    min-width: 3.25rem;
+    padding: var(--space-2);
+    text-align: center;
+      }
+
+  td.ok {
+    font-weight: 800;
+  }
+
+  .mini {
+    display: block;
+    margin-bottom: var(--space-1);
+    padding: var(--space-1);
+    border-radius: var(--radius-small);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+    font-weight: 600;
+  }
+
+  td.self {
+    color: var(--color-text-muted);
+  }
+</style>
