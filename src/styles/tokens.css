@@ -1,0 +1,80 @@
+/*
+ * Design tokens for Pablo Island Pottery.
+ *
+ * This file is the single source of truth for color. Pages and components
+ * should use the SEMANTIC tokens (--color-text, --color-accent, ...), never
+ * the brand tokens directly. That way, changing what "accent" means is a
+ * one-line edit here, not a hunt through every page.
+ *
+ * Three tiers:
+ *   1. Brand:   the five colors from Jill's printed brand sheet. Names and
+ *               hex values match the Figma "Brand" variable collection.
+ *   2. Derived: lighter or darker versions we needed for accessible text
+ *               and soft backgrounds. Not in Figma yet.
+ *   3. Semantic: what a color is FOR. This is the layer the site uses.
+ *
+ * The /tokens page reads this file at build time and checks every text pair
+ * listed there against WCAG AA, so keep values as plain hex or var(...).
+ */
+
+:root {
+  /* 1. Brand (Figma: collection "Brand", variables color/<name>).
+        Converted from CMYK with US Web Coated SWOP. Names are placeholders. */
+  --color-brand-charcoal: #182825;
+  --color-brand-periwinkle: #5a65af;
+  --color-brand-sky: #3fc3d4;
+  --color-brand-slate: #6e8ea1;
+  --color-brand-sand: #b1aa8e;
+
+  /* 2. Derived (proposed; add to Figma if Corey approves). */
+  --color-white: #ffffff;
+  --color-sand-50: #f3f2ee; /* 15% sand on white: soft card background */
+  --color-sky-100: #cff0f4; /* 25% sky on white: current menu item, soft highlight */
+  --color-sky-700: #236b75; /* sky mixed 45% toward black: sky you can read as text */
+  --color-slate-700: #4c656f; /* slate mixed 40% toward charcoal: readable secondary text */
+
+  /* 3. Semantic */
+  --color-background: var(--color-white);
+  --color-surface: var(--color-sand-50);
+  --color-surface-inverse: var(--color-brand-charcoal);
+
+  --color-text: var(--color-brand-charcoal);
+  --color-text-muted: var(--color-slate-700);
+  --color-text-on-inverse: var(--color-white);
+
+  /* Sky is the primary brand color. Bright sky is for FILLS (buttons, bands)
+     with charcoal text on top. As text on white it is too light (2.1:1),
+     so links and the wordmark use the darker sky-700. */
+  --color-accent: var(--color-brand-sky); /* primary button fill, highlights */
+  --color-text-on-accent: var(--color-brand-charcoal);
+  --color-link: var(--color-sky-700);
+  --color-wordmark: var(--color-sky-700);
+  --color-selected: var(--color-sky-100); /* current menu item, selected filter chip */
+
+  --color-border: var(--color-brand-sand); /* decorative lines, not input borders */
+  --color-focus: var(--color-sky-700);
+
+  /* Type: system fonts until brand type is chosen. */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-body: 1rem; /* 16px: never smaller for body text on phones */
+  --font-size-small: 0.875rem;
+  --font-size-label: 0.75rem;
+  --font-size-title: 1.375rem;
+  --font-size-headline: 1.75rem;
+  --line-height-body: 1.5;
+
+  /* Space and shape: provisional, on a 4px grid. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-small: 0.5rem;
+  --radius-medium: 0.75rem;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --layout-max-width: 40rem; /* phone-first; desktop layout comes later */
+  --tap-target-min: 48px;
+}

@@ -1,0 +1,159 @@
+---
+/**
+ * Site menu: a "Menu" button that opens a list of plain text links.
+ *
+ * Why not a bottom tab bar: tab bars are a native-app pattern and force an
+ * icon onto every destination. "Find it" and "About" have no honest icon.
+ * Text links can say exactly where they go ("Where to find it", "Book a visit").
+ *
+ * Works without JavaScript: the links simply show. With JavaScript, the list
+ * is hidden until the button is pressed.
+ */
+const items = [
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'The work' },
+  { href: '/find-it', label: 'Where to find it' },
+  { href: '/about', label: 'About Jill' },
+  { href: '/book', label: 'Book a visit' },
+];
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<div class="site-menu" data-site-menu>
+  <button
+    class="menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="site-menu-list"
+    hidden
+  >
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path class="bars" d="M4 7h16M4 12h16M4 17h16"></path>
+      <path class="cross" d="M6 6l12 12M18 6 6 18"></path>
+    </svg>
+    <span class="menu-label">Menu</span>
+  </button>
+
+  <nav id="site-menu-list" class="menu-panel" aria-label="Main">
+    <ul>
+      {
+        items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLElement>('[data-site-menu]')) {
+    const button = menu.querySelector<HTMLButtonElement>('.menu-button')!;
+    const panel = menu.querySelector<HTMLElement>('.menu-panel')!;
+
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+
+    // JavaScript is running: show the button and collapse the list.
+    button.hidden = false;
+    setOpen(false);
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Escape closes the menu and puts focus back on the button.
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target-min);
+    padding: 0 var(--space-3) 0 var(--space-2);
+    margin-left: calc(-1 * var(--space-2));
+    border: 0;
+    border-radius: var(--radius-small);
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .menu-button svg {
+    flex-shrink: 0;
+  }
+
+  .menu-button[hidden] {
+    display: none;
+  }
+
+  .cross,
+  [aria-expanded='true'] .bars {
+    display: none;
+  }
+
+  [aria-expanded='true'] .cross {
+    display: inline;
+  }
+
+  .menu-panel {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 8px 16px rgb(24 40 37 / 0.08);
+    z-index: 5;
+  }
+
+  .menu-panel[hidden] {
+    display: none;
+  }
+
+  ul {
+    max-width: var(--layout-max-width);
+    margin: 0 auto;
+    padding: var(--space-2) var(--space-4) var(--space-4);
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-target-min);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-small);
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    text-decoration: none;
+  }
+
+  a[aria-current='page'] {
+    background: var(--color-selected);
+    font-weight: 700;
+  }
+</style>

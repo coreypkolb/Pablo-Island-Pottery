@@ -1,2 +1,75 @@
-# Pablo-Island-Pottery
+# Pablo Island Pottery
 
+The website for Pablo Island Pottery: sea-inspired porcelain, handmade by Jill Kolb in Neptune Beach, Florida.
+
+The site helps local buyers find a piece they saw at a fair, the co-op or on social media, and then buy it in person. There is no online checkout.
+
+Built with [Astro](https://astro.build), a tool that turns simple page files into a fast, static website.
+
+## Run it on your Mac
+
+You need Node.js 22.23 or newer. Check with:
+
+```sh
+node -v
+```
+
+If that fails or shows an older version, install Node from [nodejs.org](https://nodejs.org) (the LTS download), or with Homebrew: `brew install node`.
+
+Then, in Terminal:
+
+```sh
+cd "/path/to/pablo-island-pottery"
+npm install      # first time only: downloads Astro
+npm run dev      # starts the site
+```
+
+Open <http://localhost:4321> in your browser. The page refreshes by itself when a file changes. Press `Control-C` in Terminal to stop.
+
+To see the site at phone size, open your browser's developer tools (`Option-Command-I` in Chrome or Safari) and turn on the device toolbar or Responsive Design Mode. The layout is designed at 390px wide.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site locally at localhost:4321 |
+| `npm run build` | Checks for type errors, then builds the final site into `dist/` |
+| `npm run preview` | Serves the built `dist/` folder, to check it before publishing |
+
+## Where things are
+
+```
+src/
+  styles/
+    tokens.css       Design tokens: every color, size and space. Start here.
+    global.css       Base styles for the whole site
+  layouts/
+    BaseLayout.astro The page shell: header with menu, content area
+  components/
+    SiteMenu.astro   The "Menu" button and its text links
+  pages/             One file per page. The file name is the URL.
+    tokens.astro     /tokens: swatches and contrast checks, for design review
+  lib/
+    contrast.ts      WCAG contrast math used by /tokens
+public/              Files served as-is, like the favicon
+```
+
+## Design tokens
+
+Colors live in `src/styles/tokens.css`, in three tiers:
+
+1. **Brand.** The five colors from Jill's brand sheet. They match the Figma "Brand" variables (`var(--color-brand-charcoal)` and so on).
+2. **Derived.** Tints and shades we needed for soft backgrounds and readable secondary text.
+3. **Semantic.** What a color is for: `--color-text`, `--color-link`, `--color-accent`, `--color-surface`. **Pages use only these.**
+
+Sky is the primary brand color. Bright sky is too light to read as text on white (2.1:1), so it's used as a fill with charcoal text on top, and links use a darker sky (`--color-sky-700`, 6.1:1).
+
+Visit <http://localhost:4321/tokens> to see every swatch and a WCAG AA contrast check of each text pair the site uses. The checks read `tokens.css` directly, so they stay accurate when a color changes. When you add a new text and background combination, add it to `PAIRS` in `src/lib/contrast.ts`.
+
+## Not built yet
+
+- Real page content. Each page is a placeholder pointing to its wireframe.
+- The gallery, which will use Astro content collections: one file per piece, so pieces are easy to add.
+- The booking calendar (Cal.com).
+- Hosting (Netlify or Vercel).
+- Brand typography. The site uses the phone's system font for now.

@@ -1,0 +1,84 @@
+---
+/**
+ * Page shell: header with the menu and site name, then the page's content.
+ * Mobile-first; designed at 390px wide.
+ */
+import SiteMenu from '../components/SiteMenu.astro';
+import '../styles/global.css';
+
+interface Props {
+  /** Page heading and browser tab title, e.g. "The work". */
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Sea-inspired porcelain, handmade by Jill Kolb in Neptune Beach, Florida.',
+} = Astro.props;
+const siteName = 'Pablo Island Pottery';
+const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <SiteMenu />
+      <a class="wordmark" href="/">{siteName}</a>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -100px;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-accent);
+    color: var(--color-text-on-accent);
+    border-radius: var(--radius-small);
+    z-index: 10;
+  }
+
+  .skip-link:focus {
+    top: var(--space-2);
+  }
+
+  /* Menu on the left, as in the wireframe, then the site name. A centered
+     name doesn't fit beside a labeled "Menu" button at 390px. */
+  .site-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 4rem;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .wordmark {
+    color: var(--color-wordmark);
+    font-size: var(--font-size-title);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  main {
+    max-width: var(--layout-max-width);
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+</style>
