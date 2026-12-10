@@ -18,6 +18,13 @@ const items = [
 ];
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+/** "page" on the exact page; "true" inside its section, e.g. a piece under The work. */
+const currentState = (href: string) => {
+  if (current === href) return 'page';
+  if (href !== '/' && current.startsWith(`${href}/`)) return 'true';
+  return undefined;
+};
 ---
 
 <div class="site-menu" data-site-menu>
@@ -49,7 +56,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       {
         items.map((item) => (
           <li>
-            <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+            <a href={item.href} aria-current={currentState(item.href)}>
               {item.label}
             </a>
           </li>
@@ -152,7 +159,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     text-decoration: none;
   }
 
-  a[aria-current='page'] {
+  a[aria-current] {
     background: var(--color-selected);
     font-weight: 700;
   }

@@ -64,7 +64,7 @@ export interface TokenPair {
 export const PAIRS: TokenPair[] = [
   { foreground: '--color-text', background: '--color-background', use: 'body text', note: 'Default text' },
   { foreground: '--color-text', background: '--color-surface', use: 'body text', note: 'Text on cards' },
-  { foreground: '--color-text', background: '--color-selected', use: 'body text', note: 'Current menu item, selected chip' },
+  { foreground: '--color-text', background: '--color-selected', use: 'body text', note: 'Current menu item, selected chip, "Available" tag' },
   { foreground: '--color-text-muted', background: '--color-background', use: 'body text', note: 'Captions, metadata' },
   { foreground: '--color-text-muted', background: '--color-surface', use: 'body text', note: 'Metadata on cards' },
   { foreground: '--color-link', background: '--color-background', use: 'body text', note: 'Links' },
@@ -72,6 +72,9 @@ export const PAIRS: TokenPair[] = [
   { foreground: '--color-wordmark', background: '--color-background', use: 'large text', note: 'Site name in the header' },
   { foreground: '--color-text-on-accent', background: '--color-accent', use: 'body text', note: 'Primary button label (charcoal on sky)' },
   { foreground: '--color-text-on-inverse', background: '--color-surface-inverse', use: 'body text', note: 'Dark band or footer' },
+  { foreground: '--color-text-muted', background: '--color-background', use: 'non-text', note: 'Filter chip and "Example" tag outline' },
+  { foreground: '--color-link', background: '--color-selected', use: 'non-text', note: 'Selected filter chip border' },
+  { foreground: '--color-link', background: '--color-background', use: 'non-text', note: 'Secondary button outline, current thumbnail frame' },
   { foreground: '--color-focus', background: '--color-background', use: 'non-text', note: 'Keyboard focus ring' },
   { foreground: '--color-text', background: '--color-background', use: 'non-text', note: 'Menu button icon' },
 ];

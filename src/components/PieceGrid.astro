@@ -1,0 +1,40 @@
+---
+/**
+ * Two-column masonry. Each photo keeps its own shape, so columns have
+ * different heights; CSS columns stack cards without gaps.
+ *
+ * Reading order runs down the left column, then the right. That's also the
+ * keyboard and screen reader order, so what you hear matches what you see.
+ */
+import PieceCard from './PieceCard.astro';
+import type { Piece } from '../lib/pieces';
+
+interface Props {
+  pieces: Piece[];
+  headingLevel?: 2 | 3;
+  label?: string;
+}
+
+const { pieces, headingLevel = 2, label } = Astro.props;
+---
+
+<div class="piece-grid" role="list" aria-label={label}>
+  {
+    pieces.map((piece) => (
+      <div role="listitem">
+        <PieceCard piece={piece} headingLevel={headingLevel} />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .piece-grid {
+    columns: 2;
+    column-gap: var(--space-4);
+  }
+
+  .piece-grid > div {
+    break-inside: avoid;
+  }
+</style>

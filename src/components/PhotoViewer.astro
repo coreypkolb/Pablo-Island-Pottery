@@ -1,0 +1,162 @@
+---
+/**
+ * Piece photos: one large photo at its own shape, with thumbnails to switch.
+ *
+ * Without JavaScript, every photo shows, stacked, so nothing is lost.
+ * With JavaScript, one shows at a time and the thumbnails appear.
+ * Thumbnails fit the whole photo inside a square (never cropped).
+ */
+import { Image } from 'astro:assets';
+import type { Piece } from '../lib/pieces';
+
+interface Props {
+  photos: Piece['data']['photos'];
+}
+
+const { photos } = Astro.props;
+const hasChoices = photos.length > 1;
+---
+
+<div class="photo-viewer" data-photo-viewer>
+  <div class="photos">
+    {
+      photos.map((photo, i) => (
+        <figure data-photo={i}>
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[400, 800, 1200]}
+            sizes="(min-width: 40rem) 608px, calc(100vw - 2rem)"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+          />
+        </figure>
+      ))
+    }
+  </div>
+
+  {
+    hasChoices && (
+      <ul class="thumbs" aria-label="Photos" hidden>
+        {photos.map((photo, i) => (
+          <li>
+            <button type="button" data-show={i} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="thumb-frame">
+                <Image src={photo.src} alt="" widths={[160]} sizes="60px" loading="lazy" />
+              </span>
+              <span class="thumb-label">
+                {photo.label ?? (i === 0 ? 'Main' : `Photo ${i + 1}`)}
+                <span class="visually-hidden">
+                  , photo {i + 1} of {photos.length}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>
+
+<script>
+  for (const viewer of document.querySelectorAll<HTMLElement>('[data-photo-viewer]')) {
+    const figures = [...viewer.querySelectorAll<HTMLElement>('[data-photo]')];
+    const thumbs = viewer.querySelector<HTMLElement>('.thumbs');
+    const buttons = [...viewer.querySelectorAll<HTMLButtonElement>('[data-show]')];
+    if (!thumbs || figures.length < 2) continue;
+
+    const show = (index: number) => {
+      figures.forEach((figure, i) => (figure.hidden = i !== index));
+      buttons.forEach((button, i) =>
+        i === index ? button.setAttribute('aria-current', 'true') : button.removeAttribute('aria-current'),
+      );
+    };
+
+    thumbs.hidden = false;
+    show(0);
+    buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  }
+</script>
+
+<style>
+  .photos {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figure[hidden] {
+    display: none;
+  }
+
+  /* Whole photo, own shape. Capped so a very tall piece still leaves the
+     name and next step close by; it shrinks to fit rather than cropping. */
+  .photos img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 75vh;
+    margin: 0 auto;
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+  }
+
+  .thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thumbs[hidden] {
+    display: none;
+  }
+
+  button {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
+    min-width: var(--tap-target-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: none;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: var(--font-size-label);
+    cursor: pointer;
+  }
+
+  .thumb-frame {
+    display: grid;
+    place-items: center;
+    width: 3.75rem; /* five fit in one row at 390px */
+    height: 3.75rem;
+    padding: var(--space-1);
+    border: 2px solid transparent;
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+  }
+
+  .thumb-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+  }
+
+  /* Current photo: outlined frame and bold label, not color alone. */
+  button[aria-current='true'] {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  button[aria-current='true'] .thumb-frame {
+    border-color: var(--color-link);
+  }
+</style>

@@ -68,3 +68,33 @@ a {
     transition: none !important;
   }
 }
+
+/* Buttons: links that look like buttons, for next steps.
+   Primary is a sky fill with charcoal text (7.3:1). Secondary is outlined. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.button-secondary {
+  border: 2px solid var(--color-link);
+  color: var(--color-link);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    text-decoration: underline;
+  }
+}
