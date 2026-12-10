@@ -1,6 +1,6 @@
 ---
 name: "[Tall bud vase]"
-status: available
+availability: studio
 category: vase
 glaze: "[glaze]"
 size: "[about 10 in tall]"

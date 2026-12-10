@@ -1,6 +1,6 @@
 ---
 name: Seahorse Mug
-status: available
+availability: studio
 category: mug
 glaze: "[glaze]"
 size: 12 oz

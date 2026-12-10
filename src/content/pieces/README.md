@@ -15,7 +15,7 @@ Each folder here is one entry in the gallery at `/work`. The folder name becomes
 ```md
 ---
 name: Blue Crab Bowl          # what Jill calls it
-status: available             # available = she has this one now; example = sold, past or in-use work
+availability: studio          # studio, co-op, or example (sold, past or in-use work). Sets the tag and button.
 category: serving             # vase, mug, plate, serving, ornament or other
 glaze: Aqua                   # optional
 size: about 9 in across       # optional, plain words
@@ -31,6 +31,18 @@ photos:                       # first photo is the one in the gallery
 
 One or two lines from Jill: what inspired it, what it's good for.
 ```
+
+## Availability: which button a piece gets
+
+Each piece page has exactly one button, chosen by `availability`:
+
+| `availability` | Tag | Button | Goes to |
+|---|---|---|---|
+| `studio` | Available in the studio | Schedule studio visit | `/book`, carrying the piece |
+| `co-op` | Available at the co-op | See at Atlantic Beach Arts Market | `/find-it#co-op` |
+| `example` | Example of my work | Ask about one like this | `/book`, carrying the piece |
+
+When a piece sells, change it to `example` so it stays in the gallery as an example of her work.
 
 ## Optional fields
 

@@ -1,6 +1,6 @@
 ---
 name: Florida Ornament
-status: available
+availability: studio
 category: ornament
 glaze: Aqua
 added: 2026-11-01

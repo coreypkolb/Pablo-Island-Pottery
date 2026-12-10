@@ -38,7 +38,7 @@ export const FILTERS: GalleryFilter[] = [
     slug: 'available-now',
     label: 'Available now',
     heading: 'Available now',
-    matches: (p) => p.data.status === 'available',
+    matches: isAvailable,
   },
   { slug: 'vases', label: 'Vases', heading: 'Vases', matches: (p) => p.data.category === 'vase' },
   { slug: 'mugs', label: 'Mugs', heading: 'Mugs', matches: (p) => p.data.category === 'mug' },
@@ -73,13 +73,55 @@ export function metaLine(piece: Piece, { withMaterial = false } = {}): string {
     .join(' · ');
 }
 
-export const STATUS_LABEL: Record<Piece['data']['status'], string> = {
-  available: 'Available',
+export type Availability = Piece['data']['availability'];
+
+export function isAvailable(piece: Piece): boolean {
+  return piece.data.availability !== 'example';
+}
+
+/** Tag wording. Always says where, so a visitor knows before they tap. */
+export const AVAILABILITY_LABEL: Record<Availability, string> = {
+  studio: 'Available in the studio',
+  'co-op': 'Available at the co-op',
   example: 'Example of my work',
 };
+
+export const CO_OP = {
+  name: 'Atlantic Beach Arts Market',
+  url: 'https://atlanticbeachartsmarket.com/',
+};
+
+/**
+ * The one next step on a piece page, decided by where the piece is.
+ * Corey's direction (2026-12-10): one primary button, nothing competing.
+ */
+export function nextStep(piece: Piece): { label: string; href: string; note: string } {
+  switch (piece.data.availability) {
+    case 'studio':
+      return {
+        label: 'Schedule studio visit',
+        href: bookHref(piece),
+        note: 'No online checkout. Pick a time to see it and buy it in person at Jill’s studio in Neptune Beach.',
+      };
+    case 'co-op':
+      return {
+        label: `See at ${CO_OP.name}`,
+        href: '/find-it#co-op',
+        note: `No online checkout. It’s on the shelf at ${CO_OP.name}, open [daily].`,
+      };
+    case 'example':
+      return {
+        label: 'Ask about one like this',
+        href: bookHref(piece),
+        note: 'This one isn’t for sale, but Jill may have or make something like it.',
+      };
+  }
+}
 
 /**
  * Link to the booking page that carries the piece along, so Jill knows
  * which piece the visitor means.
  */
-export const bookHref = (piece: Piece) => `/book?piece=${encodeURIComponent(piece.id)}`;
+export function bookHref(piece: Piece): string {
+  return `/book?piece=${encodeURIComponent(piece.id)}`;
+}

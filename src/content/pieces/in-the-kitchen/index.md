@@ -1,6 +1,6 @@
 ---
 name: In the kitchen
-status: example
+availability: example
 category: mug
 inUse: true
 shows: Seashell mugs

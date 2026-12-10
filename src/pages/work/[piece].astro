@@ -9,11 +9,11 @@ import PhotoViewer from '../../components/PhotoViewer.astro';
 import StatusTag from '../../components/StatusTag.astro';
 import PieceGrid from '../../components/PieceGrid.astro';
 import {
-  bookHref,
   categoryFilter,
   filterHref,
   getPieces,
   metaLine,
+  nextStep,
   type Piece,
 } from '../../lib/pieces';
 
@@ -38,7 +38,7 @@ interface Props {
 const { piece, moreLikeThis } = Astro.props;
 const { data } = piece;
 const { Content } = await render(piece);
-const available = data.status === 'available';
+const step = nextStep(piece);
 const seeAll = categoryFilter(piece);
 
 // Placeholder copy until Jill supplies it. Brackets mark what to confirm.
@@ -55,21 +55,15 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
   <PhotoViewer photos={data.photos} />
 
   <div class="summary">
-    <StatusTag status={data.status} long />
+    <StatusTag availability={data.availability} />
     <h1>{data.name}</h1>
     <p class="meta">{metaLine(piece, { withMaterial: true })}</p>
     <div class="note"><Content /></div>
   </div>
 
   <div class="next-steps">
-    <a class="button button-primary" href={bookHref(piece)}>
-      {available ? 'Ask Jill about this piece' : 'Ask about one like this'}
-    </a>
-    <a class="button button-secondary" href="/find-it">Where to find Jill's work</a>
-    <p class="fine-print">
-      No online checkout. Jill will reply by [email or text] within [2 days] to arrange pickup, a
-      studio visit or a booth hold.
-    </p>
+    <a class="button button-primary" href={step.href}>{step.label}</a>
+    <p class="fine-print">{step.note}</p>
   </div>
 
   <div class="details">

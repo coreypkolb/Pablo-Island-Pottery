@@ -1,21 +1,21 @@
 ---
 /**
- * "Available" or "Example of my work". Always shown, in words, so the tag
- * never relies on color alone.
+ * Where a piece is: "Available in the studio", "Available at the co-op",
+ * or "Example of my work". Always in words, so it never relies on color.
  */
-import { STATUS_LABEL, type Piece } from '../lib/pieces';
+import { AVAILABILITY_LABEL, type Availability } from '../lib/pieces';
 
 interface Props {
-  status: Piece['data']['status'];
-  /** Longer wording for the piece page, e.g. "Available · in the studio". */
-  long?: boolean;
+  availability: Availability;
 }
 
-const { status, long = false } = Astro.props;
-const label = long && status === 'available' ? 'Available · in the studio' : STATUS_LABEL[status];
+const { availability } = Astro.props;
+const available = availability !== 'example';
 ---
 
-<span class:list={['tag', `tag-${status}`]}>{label}</span>
+<span class:list={['tag', available ? 'tag-available' : 'tag-example']}>
+  {AVAILABILITY_LABEL[availability]}
+</span>
 
 <style>
   .tag {

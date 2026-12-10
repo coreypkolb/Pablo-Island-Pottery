@@ -1,7 +1,7 @@
 ---
 /**
  * One gallery entry: the main photo at its own shape, the name, a short
- * detail line and the status tag. The whole card is tappable, but only the
+ * detail line and the availability tag. The whole card is tappable, but only the
  * name is a link, so screen readers hear each piece once.
  */
 import { Image } from 'astro:assets';
@@ -30,7 +30,7 @@ const Heading = `h${headingLevel}` as const;
   />
   <Heading class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></Heading>
   {meta && <p class="meta">{meta}</p>}
-  <StatusTag status={piece.data.status} />
+  <StatusTag availability={piece.data.availability} />
 </article>
 
 <style>

@@ -23,6 +23,9 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 /** Categories a piece can be filed under. Gallery filters use these. */
+/** Where a piece can be bought, or "example" if it can't. */
+export const AVAILABILITY = ['studio', 'co-op', 'example'] as const;
+
 export const CATEGORIES = ['vase', 'mug', 'plate', 'serving', 'ornament', 'other'] as const;
 
 /**
@@ -44,10 +47,13 @@ const pieces = defineCollection({
       name: z.string().min(1),
 
       /**
-       * available: Jill has this exact piece now and can sell it.
-       * example:   sold, past or in-use work. Shows the kind of thing she makes.
+       * Where a visitor can get this exact piece. Decides the tag and the
+       * one button on the piece page.
+       *   studio:  available at Jill's studio  -> "Schedule studio visit"
+       *   co-op:   available at Atlantic Beach Arts Market -> "See at Atlantic Beach Arts Market"
+       *   example: sold, past or in-use work; shows the kind of thing she makes
        */
-      status: z.enum(['available', 'example']),
+      availability: z.enum(AVAILABILITY),
 
       category: z.enum(CATEGORIES),
 

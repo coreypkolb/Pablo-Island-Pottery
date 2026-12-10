@@ -1,6 +1,6 @@
 ---
 name: On the table
-status: example
+availability: example
 category: vase
 inUse: true
 shows: Urchin vase
