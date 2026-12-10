@@ -75,10 +75,19 @@ Sky is the primary brand color. Bright sky is too light to read as text on white
 
 Visit <http://localhost:4321/tokens> to see every swatch and a WCAG AA contrast check of each text pair the site uses. The checks read `tokens.css` directly, so they stay accurate when a color changes. When you add a new text and background combination, add it to `PAIRS` in `src/lib/contrast.ts`.
 
+## Preview a pull request on your phone
+
+The site is hosted on [Netlify](https://www.netlify.com) at <https://pablo-island-pottery.netlify.app>. Every pull request gets its own preview link, so you can review a change on a real phone before merging.
+
+1. Open the pull request on GitHub.
+2. Wait for the Netlify check to finish (about a minute). A bot comment, "Deploy Preview for ... ready!", appears on the pull request.
+3. Open the "Deploy Preview" link in that comment, or scan its QR code with your phone.
+
+Merging into `main` publishes the change to the live site. Build settings are in `netlify.toml`.
+
 ## Not built yet
 
 - Real page content for Home, Where to find it, About and Book. Each is a placeholder pointing to its wireframe.
 - Real photos and Jill's words for the gallery. Every piece is a placeholder for now.
 - The booking calendar (Cal.com).
-- Hosting (Netlify or Vercel).
 - Brand typography. The site uses the phone's system font for now.
