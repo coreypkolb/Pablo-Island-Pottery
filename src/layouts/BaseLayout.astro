@@ -32,8 +32,8 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <SiteMenu />
       <a class="wordmark" href="/">{siteName}</a>
+      <SiteMenu />
     </header>
     <main id="main">
       <slot />
@@ -57,12 +57,14 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     top: var(--space-2);
   }
 
-  /* Menu on the left, as in the wireframe, then the site name. A centered
-     name doesn't fit beside a labeled "Menu" button at 390px. */
+  /* Site name on the left, "Menu" on the right (Corey, 2026-12-10).
+     The name comes first in the code too, so keyboard and screen reader
+     order match what you see. */
   .site-header {
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-2);
     min-height: 4rem;
     padding: var(--space-3) var(--space-4);
