@@ -77,7 +77,7 @@ Visit <http://localhost:4321/tokens> to see every swatch and a WCAG AA contrast 
 
 ## Preview a pull request on your phone
 
-The site is hosted on [Netlify](https://www.netlify.com). Every pull request gets its own preview link, so you can review a change on a real phone before merging.
+The site is hosted on [Netlify](https://www.netlify.com) at <https://pablo-island-pottery.netlify.app>. Every pull request gets its own preview link, so you can review a change on a real phone before merging.
 
 1. Open the pull request on GitHub.
 2. Wait for the Netlify check to finish (about a minute). A bot comment, "Deploy Preview for ... ready!", appears on the pull request.
