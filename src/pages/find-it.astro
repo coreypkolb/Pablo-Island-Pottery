@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PagePlaceholder from '../components/PagePlaceholder.astro';
+import { CO_OP } from '../lib/pieces';
 ---
 
 <BaseLayout title="Where to find it">
@@ -9,4 +10,21 @@ import PagePlaceholder from '../components/PagePlaceholder.astro';
     wireframe="04 Where to find"
     purpose="Answers “Where can I buy this?” without messaging Jill: the co-op every day, market booths by date, and the studio by appointment."
   />
+
+  <section id="co-op" class="co-op" aria-labelledby="co-op-heading">
+    <h2 id="co-op-heading">{CO_OP.name}</h2>
+    <p>Jill’s work is on the shelf at the co-op. [Address, hours, and where her pieces are in the shop.]</p>
+    <p><a href={CO_OP.url}>Visit {CO_OP.name}’s website</a></p>
+  </section>
 </BaseLayout>
+
+<style>
+  .co-op {
+    margin-top: var(--space-8);
+    scroll-margin-top: var(--space-4);
+  }
+
+  h2 {
+    font-size: var(--font-size-title);
+  }
+</style>

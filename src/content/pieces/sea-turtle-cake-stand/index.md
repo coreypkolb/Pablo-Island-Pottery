@@ -1,6 +1,6 @@
 ---
 name: Sea Turtle Cake Stand
-status: example
+availability: example
 category: serving
 glaze: Aqua
 added: 2026-11-20

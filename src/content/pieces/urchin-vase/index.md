@@ -1,6 +1,6 @@
 ---
 name: Urchin Vase
-status: available
+availability: studio
 category: vase
 glaze: Aqua
 size: about 7 in tall

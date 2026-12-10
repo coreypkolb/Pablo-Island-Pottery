@@ -1,6 +1,6 @@
 ---
 name: "[Wide serving platter]"
-status: example
+availability: example
 category: serving
 glaze: "[glaze]"
 size: "[about 16 in long]"

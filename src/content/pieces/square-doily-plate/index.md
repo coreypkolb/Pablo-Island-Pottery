@@ -1,6 +1,6 @@
 ---
 name: Square Doily Plate
-status: available
+availability: studio
 category: plate
 glaze: Yellow
 size: "[about 8 in square]"

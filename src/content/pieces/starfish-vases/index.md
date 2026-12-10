@@ -1,6 +1,6 @@
 ---
 name: Starfish Vases
-status: example
+availability: example
 category: vase
 glaze: Natural
 added: 2026-10-25
