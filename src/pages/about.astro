@@ -1,12 +1,234 @@
 ---
+/**
+ * 05 About Jill. "Connect the work to the maker; answer how it's made and
+ * how to care for it."
+ *
+ * The story and the making steps are Jill's own words from the Philosophy
+ * page on her old site (pabloislandpottery.com/philosophy), split up so a
+ * phone reader can scan them. Don't rewrite them without Jill.
+ * Care answers are not written yet: they stay [bracketed] until Jill gives them.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+
+// Each step is one part of her Philosophy page, word for word.
+const steps = [
+  {
+    title: 'Thrown on the wheel',
+    photo: '[Photo: Jill throwing a vase on the wheel]',
+    text: "Most of Jill’s work is formed by throwing on a potter's wheel. Her forms tend to follow classic lines with either painted or sculptural additions.",
+  },
+  {
+    title: 'Shaped by hand',
+    photo: '[Photo: pressing texture into a hand-built tray]',
+    text: 'Recently Jill has been exploring using texture in her hand built trays, bowls, and mugs.',
+  },
+  {
+    title: 'Glazed to glow',
+    photo: '[Photo: porcelain glowing in direct light]',
+    text: 'The glazes she selects are designed to enhance both the form and the design. This also benefits the translucent nature of her porcelain, allowing it to glow when in direct light.',
+  },
+];
+
+// The questions people ask at the booth (from the wireframe).
+const care = [
+  'Is it food safe?',
+  'Dishwasher and microwave?',
+  'Will my vase hold water?',
+  'How should I clean it?',
+];
 ---
 
-<BaseLayout title="About Jill">
-  <PagePlaceholder
-    heading="About Jill"
-    wireframe="05 About Jill"
-    purpose="Connects the work to the maker: how it's made and how to care for it."
-  />
+<BaseLayout
+  title="About Jill"
+  description="Jill Kolb makes sea-inspired porcelain in Neptune Beach, Florida. How she makes it, and how to care for it."
+>
+  <div class="photo-placeholder portrait ui-text" role="img" aria-label="Placeholder for a photo of Jill at the wheel">
+    [Photo: Jill at the wheel in her studio]
+  </div>
+
+  <section class="story" aria-labelledby="about-heading">
+    <h1 id="about-heading">About Jill</h1>
+    <p>
+      Jill Kolb is a potter who lives in Neptune Beach. Jill graduated from the University of Florida with a
+      BFA in Fine Arts. In college, she specialized in all forms of pottery, but with a focus on porcelain and
+      its translucent qualities.
+    </p>
+    <p>
+      Life has a way of changing the best laid plans and, after staying home to raise her children and continue
+      producing pottery on a small scale, Jill entered the world of education. Working with children with special
+      needs and later as an academic coach, Jill taught for 25 years, both in Florida and Massachusetts. After
+      retiring from teaching in 2017, Jill returned to her first love; pottery!
+    </p>
+    <p>
+      For the majority of Jill’s adult life, she has lived within a half mile of the ocean. The themes in her work
+      reflect her connection to both the sea and the creatures who make their homes there. Still working in
+      porcelain, she translates her understanding of sea life into decorative and functional pieces of art.
+    </p>
+  </section>
+
+  <section aria-labelledby="making-heading">
+    <h2 id="making-heading">How she makes it</h2>
+    <ol class="steps">
+      {
+        steps.map((step) => (
+          <li class="step">
+            <div class="photo-placeholder thumb ui-text" role="img" aria-label={`Placeholder for a photo: ${step.title.toLowerCase()}`}>
+              {step.photo}
+            </div>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="care-heading">
+    <h2 id="care-heading">Caring for your pottery</h2>
+    <p class="care-intro ui-text">The questions people ask at the booth.</p>
+    <div class="care">
+      {
+        care.map((question) => (
+          <details>
+            <summary class="ui-text">{question}</summary>
+            <p>[Answer to confirm with Jill]</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="visit" aria-labelledby="visit-heading">
+    <h2 id="visit-heading">Want to see the studio?</h2>
+    <p>Visits are by appointment in Neptune Beach.</p>
+    <a class="button button-primary" href="/book">Schedule studio visit</a>
+  </section>
 </BaseLayout>
+
+<style>
+  section {
+    margin-top: var(--space-8);
+  }
+
+  .story {
+    margin-top: var(--space-6);
+  }
+
+  h1 {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-headline);
+    line-height: var(--line-height-tight);
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-title);
+  }
+
+  /* Same placeholder treatment as Home until Jill's photos arrive. */
+  .photo-placeholder {
+    display: grid;
+    place-items: center;
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border-radius: var(--radius-medium);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    text-align: center;
+  }
+
+  .portrait {
+    aspect-ratio: 6 / 5;
+  }
+
+  /* How she makes it: photo beside a short step, like the wireframe. */
+  .steps {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .thumb {
+    aspect-ratio: 1;
+    border-radius: var(--radius-small);
+  }
+
+  .step h3 {
+    margin-bottom: var(--space-1);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .step p {
+    margin: 0;
+  }
+
+  /* Care questions: native disclosure, so it works without JavaScript and
+     with any screen reader. One chevron shows open or closed. */
+  .care-intro {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  details {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--tap-target-min);
+    padding: var(--space-2) 0;
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: var(--space-1);
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-25%);
+  }
+
+  details[open] summary::after {
+    transform: rotate(-135deg) translateY(-25%);
+  }
+
+  details p {
+    margin: 0 0 var(--space-4);
+  }
+
+  /* Next step: the studio, by appointment. Same card as Find it. */
+  .visit {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-medium);
+  }
+
+  .visit h2 {
+    margin-bottom: var(--space-2);
+  }
+</style>
