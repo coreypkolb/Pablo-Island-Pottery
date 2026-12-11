@@ -36,7 +36,7 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     <script is:inline>
       (() => {
         const picked = new URLSearchParams(location.search).get('option');
-        if (picked && /^[a-d]$/.test(picked)) sessionStorage.setItem('layout-option', picked);
+        if (picked && /^[a-f]$/.test(picked)) sessionStorage.setItem('layout-option', picked);
         document.documentElement.dataset.option = sessionStorage.getItem('layout-option') ?? 'a';
       })();
     </script>

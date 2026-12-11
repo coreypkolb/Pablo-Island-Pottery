@@ -114,7 +114,7 @@ const care = [
   </section>
   </div>
   </div>
-  <LayoutOptions options={['a', 'c', 'd']} />
+  <LayoutOptions options={['a', 'e', 'f']} />
 </BaseLayout>
 
 <style>
@@ -256,11 +256,50 @@ const care = [
     }
   }
 
-  /* Desktop: three options for Corey, all on the same 1200px page column as
-     every other page. Switch with the pill at the bottom, or ?option=a|c|d.
-     All three: the care questions sit beside the studio card. */
+  /* Desktop: options for Corey, all on the same 1200px page column as every
+     other page. Switch with the pill at the bottom, or ?option=a|e|f. */
   @media (--bp-desktop) {
-    .closing {
+    /* All options: photo beside the story (stays in view while you read).
+       Option A then puts the three steps side by side and the care
+       questions beside the studio card. */
+    :global(:root[data-option='a']) .intro,
+    :global(:root[data-option='e']) .intro,
+    :global(:root[data-option='f']) .intro {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: var(--layout-gap);
+      align-items: start;
+    }
+
+    :global(:root[data-option='a']) .portrait,
+    :global(:root[data-option='e']) .portrait,
+    :global(:root[data-option='f']) .portrait {
+      position: sticky;
+      top: var(--space-6);
+      aspect-ratio: 4 / 5;
+    }
+
+    :global(:root[data-option='a']) .story,
+    :global(:root[data-option='e']) .story,
+    :global(:root[data-option='f']) .story {
+      margin-top: 0;
+    }
+
+    :global(:root[data-option='a']) .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--layout-gap);
+    }
+
+    :global(:root[data-option='a']) .step {
+      grid-template-columns: 1fr;
+      align-content: start;
+    }
+
+    :global(:root[data-option='a']) .thumb {
+      aspect-ratio: 4 / 3;
+    }
+
+    :global(:root[data-option='a']) .closing {
       display: grid;
       grid-template-columns: 7fr 5fr;
       gap: var(--layout-gap);
@@ -268,118 +307,108 @@ const care = [
       margin-top: var(--space-section);
     }
 
-    .closing > section {
+    :global(:root[data-option='a']) .closing > section {
       margin-top: 0;
     }
 
-    /* A and C: the three steps side by side, photo on top. */
-    :global(:root[data-option='a']) .steps,
-    :global(:root[data-option='c']) .steps {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--layout-gap);
+    /* E and F keep A's opening and change everything from "How I make it"
+       down. Ending: the four care questions in two columns, then the studio
+       visit as a full-width band with the button on the right (like the
+       rows on Where to find it). */
+    :global(:root[data-option='e']) .care,
+    :global(:root[data-option='f']) .care {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--layout-gap);
+      border-top: 1px solid var(--color-border);
     }
 
-    :global(:root[data-option='a']) .step,
-    :global(:root[data-option='c']) .step {
+    :global(:root[data-option='e']) .visit,
+    :global(:root[data-option='f']) .visit {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 var(--layout-gap);
+      align-items: center;
+      padding: var(--space-8);
+    }
+
+    :global(:root[data-option='e']) .visit > :not(.button),
+    :global(:root[data-option='f']) .visit > :not(.button) {
+      grid-column: 1;
+    }
+
+    :global(:root[data-option='e']) .visit p,
+    :global(:root[data-option='f']) .visit p {
+      margin: 0;
+    }
+
+    :global(:root[data-option='e']) .visit .button,
+    :global(:root[data-option='f']) .visit .button {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    /* Steps are numbered in both: it's a process, in order. */
+    :global(:root[data-option='e']) .steps,
+    :global(:root[data-option='f']) .steps {
+      counter-reset: step;
+    }
+
+    :global(:root[data-option='e']) .step h3::before,
+    :global(:root[data-option='f']) .step h3::before {
+      counter-increment: step;
+      content: counter(step) '. ';
+      color: var(--color-text-muted);
+    }
+
+    :global(:root[data-option='e']) .step h3,
+    :global(:root[data-option='f']) .step h3 {
+      font-size: var(--font-size-title);
+      margin-bottom: var(--space-after-heading);
+    }
+
+    /* Option E: the steps as rows of equal photos, three across. Titles and text
+       start on the same line across all three (subgrid), so the row reads
+       as one sequence instead of three loose cards. */
+    :global(:root[data-option='e']) .steps {
+      /* Three across; a fourth or fifth step wraps to a new row, and lines
+         up with the row above. */
+      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+      gap: 0 var(--layout-gap);
+    }
+
+    :global(:root[data-option='e']) .step {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
       grid-template-columns: 1fr;
-      align-content: start;
+      gap: var(--space-4);
     }
 
-    :global(:root[data-option='a']) .thumb,
-    :global(:root[data-option='c']) .thumb {
+    :global(:root[data-option='e']) .thumb {
       aspect-ratio: 4 / 3;
     }
 
-    /* Option A: Jill's photo beside her story; it stays in view while you read. */
-    :global(:root[data-option='a']) .intro {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
+    /* Option F: each step gets its own row, photo and words half and half,
+       sides alternating down the page. Bigger photos, more of a story.
+       Any number of steps works; each new one adds a row. */
+    :global(:root[data-option='f']) .steps {
+      gap: var(--space-section);
+    }
+
+    :global(:root[data-option='f']) .step {
+      grid-template-columns: 1fr 1fr;
       gap: var(--layout-gap);
-      align-items: start;
+      align-items: center;
     }
 
-    :global(:root[data-option='a']) .portrait {
-      position: sticky;
-      top: var(--space-6);
-      aspect-ratio: 4 / 5;
+    :global(:root[data-option='f']) .step:nth-child(even) .thumb {
+      order: 2;
     }
 
-    :global(:root[data-option='a']) .story {
-      margin-top: 0;
-    }
-
-    /* Option C: a wide photo across the column, then the story in one
-       left-aligned reading column, like the intro on Where to find it. The
-       space to its right stays open. */
-    :global(:root[data-option='c']) .portrait {
-      aspect-ratio: 21 / 9;
-    }
-
-    :global(:root[data-option='c']) .story {
-      margin-top: var(--space-block);
-    }
-
-    /* Option D: side headings. Every heading sits in a left rail (4 of 12
-       columns); everything you read sits in the right 8, one reading column
-       all the way down. */
-    :global(:root[data-option='d']) .intro,
-    :global(:root[data-option='d']) .making,
-    :global(:root[data-option='d']) .care-section,
-    :global(:root[data-option='d']) .visit {
-      display: grid;
-      grid-template-columns: 4fr 8fr;
-      gap: 0 var(--layout-gap);
-      align-items: start;
-    }
-
-    :global(:root[data-option='d']) .story {
-      display: contents;
-    }
-
-    :global(:root[data-option='d']) .intro {
-      grid-template-rows: auto auto auto auto 1fr;
-    }
-
-    :global(:root[data-option='d']) h1 {
-      grid-column: 1;
-      grid-row: 1 / -1;
-      position: sticky;
-      top: var(--space-6);
-    }
-
-    :global(:root[data-option='d']) .intro > :not(h1),
-    :global(:root[data-option='d']) .story > :not(h1) {
-      grid-column: 2;
-    }
-
-    :global(:root[data-option='d']) .portrait {
-      aspect-ratio: 16 / 9;
-      margin-bottom: var(--space-block);
-    }
-
-    :global(:root[data-option='d']) h2 {
-      grid-column: 1;
-      grid-row: 1 / span 3;
-    }
-
-    :global(:root[data-option='d']) section:not(.story) > :not(h2) {
-      grid-column: 2;
-    }
-
-    :global(:root[data-option='d']) .visit .button {
-      justify-self: start;
-    }
-
-    :global(:root[data-option='d']) .closing {
-      display: block;
-    }
-
-    :global(:root[data-option='d']) .closing > section {
-      margin-top: var(--space-section);
-    }
-
-    :global(:root[data-option='d']) .visit h2 {
-      margin: 0;
+    :global(:root[data-option='f']) .thumb {
+      aspect-ratio: 3 / 2;
+      border-radius: var(--radius-medium);
     }
   }
 </style>
