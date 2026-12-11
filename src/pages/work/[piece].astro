@@ -34,8 +34,12 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
 <BaseLayout title={data.name} description={piece.body?.trim().slice(0, 155) || undefined}>
   <p class="back ui-text"><a href="/work">All work</a></p>
 
-  <PhotoViewer photos={data.photos} />
+  <div class="layout">
+  <div class="photo-column">
+    <PhotoViewer photos={data.photos} />
+  </div>
 
+  <div class="info-column">
   <div class="summary">
     <StatusTag availability={data.availability} />
     <h1>{data.name}</h1>
@@ -72,7 +76,8 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
       )
     }
   </div>
-
+  </div>
+  </div>
 </BaseLayout>
 
 <style>
@@ -160,6 +165,34 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
   details p,
   details ul {
     margin: 0 0 var(--space-4);
+  }
+
+  /* ---- Larger screens (proposal) ----
+     Desktop: photo on the left, name and next step on the right, so the
+     button is beside the work (the brief's "next step beside work").
+     The photo stays in view while the accordions open. */
+  @media (--bp-tablet) {
+    .next-steps {
+      justify-items: start;
+    }
+  }
+
+  @media (--bp-desktop) {
+    .layout {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--layout-gap);
+      align-items: start;
+    }
+
+    .photo-column {
+      position: sticky;
+      top: var(--space-6);
+    }
+
+    .summary {
+      margin-top: 0;
+    }
   }
 
 </style>

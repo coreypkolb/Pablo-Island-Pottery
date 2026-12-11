@@ -29,10 +29,15 @@ const year = new Date().getFullYear();
   }
 
   .inner {
-    max-width: var(--layout-max-width);
+    max-width: calc(var(--layout-max-width) + 2 * var(--layout-gutter));
     margin: 0 auto;
-    padding: var(--space-6) var(--space-4) var(--space-8);
+    padding: var(--space-6) var(--layout-gutter) var(--space-8);
     text-align: center;
+  }
+
+  /* Paragraphs have a max width (the measure), so center the box too. */
+  .inner p {
+    margin-inline: auto;
   }
 
   .social {

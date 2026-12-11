@@ -1,10 +1,18 @@
 ---
 /**
- * Two-column masonry. Each photo keeps its own shape, so columns have
- * different heights; CSS columns stack cards without gaps.
+ * Masonry: 2 columns on phones, 3 on tablets, 4 on desktops. Each photo keeps
+ * its own shape, so columns have different heights; CSS columns stack cards
+ * without gaps.
  *
- * Reading order runs down the left column, then the right. That's also the
+ * Reading order runs down the left column, then the next. That's also the
  * keyboard and screen reader order, so what you hear matches what you see.
+ *
+ * A parent can change the column count per breakpoint with
+ * --piece-grid-columns-tablet and --piece-grid-columns-desktop.
+ *
+ * Proposal, Option B (tablet and up): rows instead of masonry. Every photo
+ * sits whole inside the same-size frame, so cards line up in rows and read
+ * left to right, newest first.
  */
 import PieceCard from './PieceCard.astro';
 import type { Piece } from '../lib/pieces';
@@ -37,5 +45,33 @@ const { pieces, label, headingLevel } = Astro.props;
 
   .piece-grid > div {
     break-inside: avoid;
+  }
+
+  @media (--bp-tablet) {
+    .piece-grid {
+      columns: var(--piece-grid-columns-tablet, 3);
+      column-gap: var(--layout-gap);
+    }
+  }
+
+  @media (--bp-desktop) {
+    .piece-grid {
+      columns: var(--piece-grid-columns-desktop, 4);
+    }
+  }
+
+  /* Option B: rows. */
+  @media (--bp-tablet) {
+    :global(:root[data-option='b']) .piece-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--piece-grid-columns-tablet, 3), minmax(0, 1fr));
+      gap: var(--space-2) var(--layout-gap);
+    }
+  }
+
+  @media (--bp-desktop) {
+    :global(:root[data-option='b']) .piece-grid {
+      grid-template-columns: repeat(var(--piece-grid-columns-desktop, 4), minmax(0, 1fr));
+    }
   }
 </style>

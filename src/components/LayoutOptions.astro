@@ -1,0 +1,66 @@
+---
+/**
+ * LAYOUT PROPOSAL ONLY. Delete this file (and its line in BaseLayout) once
+ * Corey picks between the options.
+ *
+ * A small switch, pinned to the bottom of the screen, that flips the larger
+ * layouts between Option A and Option B. The choice is kept while you click
+ * around (sessionStorage), and can be linked: ?option=b.
+ * Only shows at tablet width and up, since the phone layout doesn't change.
+ */
+---
+
+<nav class="layout-options" aria-label="Layout proposal">
+  <span class="label">Layout proposal</span>
+  <a href="?option=a" data-option="a">Option A</a>
+  <a href="?option=b" data-option="b">Option B</a>
+</nav>
+
+<script>
+  const current = document.documentElement.dataset.option ?? 'a';
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.layout-options a')) {
+    if (link.dataset.option === current) link.setAttribute('aria-current', 'true');
+  }
+</script>
+
+<style>
+  .layout-options {
+    display: none;
+  }
+
+  @media (--bp-tablet) {
+    .layout-options {
+      position: fixed;
+      left: 50%;
+      bottom: var(--space-4);
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+      border-radius: var(--radius-pill);
+      background: var(--color-surface-inverse);
+      color: var(--color-text-on-inverse);
+      font-size: var(--font-size-small);
+      box-shadow: 0 4px 16px rgb(24 40 37 / 0.25);
+    }
+  }
+
+  .label {
+    margin-right: var(--space-2);
+  }
+
+  a {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-on-inverse);
+    text-decoration: none;
+  }
+
+  a[aria-current] {
+    background: var(--color-accent);
+    color: var(--color-text-on-accent);
+    font-weight: var(--font-weight-bold);
+  }
+</style>

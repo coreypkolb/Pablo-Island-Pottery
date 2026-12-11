@@ -38,6 +38,7 @@ const coOpTown = CO_OP.town.split(',')[0];
 ---
 
 <BaseLayout title="Pablo Island Pottery">
+  <div class="top">
   {
     hero && heroPhoto && (
       <figure class="hero">
@@ -45,7 +46,7 @@ const coOpTown = CO_OP.town.split(',')[0];
           src={heroPhoto.src}
           alt={heroPhoto.alt}
           widths={[390, 640, 780, 1280]}
-          sizes="(min-width: 40rem) 608px, calc(100vw - 2rem)"
+          sizes="(min-width: 64rem) 50vw, calc(100vw - 4rem)"
           loading="eager"
           fetchpriority="high"
         />
@@ -70,6 +71,7 @@ const coOpTown = CO_OP.town.split(',')[0];
       <a class="button button-secondary" href="/find-it">Where to buy</a>
     </div>
   </section>
+  </div>
 
   <section class="in-person" aria-labelledby="in-person-heading">
     <h2 id="in-person-heading" class="eyebrow">See it in person</h2>
@@ -193,6 +195,116 @@ const coOpTown = CO_OP.town.split(',')[0];
   }
 
   /* Text links that stand alone get a full tap target. */
+  /* ---- Larger screens (proposal) ---- */
+
+  /* Tablet: the four recent pieces as a 2 x 2, four across on desktop. */
+  .recent {
+    --piece-grid-columns-tablet: 2;
+  }
+
+  @media (--bp-tablet) {
+    .intro .actions {
+      max-width: 28rem;
+    }
+
+    /* The photo keeps its shape but can't push the intro off the screen. */
+    .hero img {
+      width: auto;
+      max-height: 70vh;
+      margin-inline: auto;
+    }
+
+    /* See it in person: places side by side instead of stacked. */
+    .in-person {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--layout-gap);
+      padding: var(--space-6);
+    }
+
+    .in-person .eyebrow,
+    .in-person .text-link {
+      grid-column: 1 / -1;
+    }
+
+    /* Meet Jill: photo beside the words. */
+    .maker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto auto auto 1fr;
+      gap: 0 var(--layout-gap);
+    }
+
+    .maker .photo-placeholder {
+      grid-row: 1 / -1;
+      margin: 0;
+    }
+
+    .maker > :not(.photo-placeholder) {
+      grid-column: 2;
+    }
+
+    .maker h2 {
+      grid-row: 2;
+    }
+
+    .maker p {
+      grid-row: 3;
+    }
+
+    .maker .text-link {
+      grid-row: 4;
+    }
+  }
+
+  /* Option A, desktop: split hero. Photo on the left, words on the right. */
+  @media (--bp-desktop) {
+    :global(:root[data-option='a']) .top {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--layout-gap);
+      align-items: center;
+    }
+
+    :global(:root[data-option='a']) .intro {
+      margin: 0;
+    }
+
+    :global(:root[data-option='a']) .hero img {
+      max-height: calc(100vh - 10rem);
+    }
+
+    :global(:root[data-option='a']) h1 {
+      font-size: var(--font-size-display);
+    }
+
+    /* Option B, desktop: photo first and centered, then the heading and the
+       words side by side underneath. */
+    :global(:root[data-option='b']) .hero img {
+      margin-inline: auto;
+      max-height: 65vh;
+    }
+
+    :global(:root[data-option='b']) .hero figcaption {
+      text-align: center;
+    }
+
+    :global(:root[data-option='b']) .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 0 var(--layout-gap);
+      align-items: start;
+      margin-top: var(--space-8);
+    }
+
+    :global(:root[data-option='b']) h1 {
+      grid-row: 1 / -1;
+      font-size: var(--font-size-display);
+    }
+
+  }
+
   .text-link {
     display: inline-flex;
     align-items: center;

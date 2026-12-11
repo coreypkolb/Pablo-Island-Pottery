@@ -25,7 +25,7 @@ const meta = metaLine(piece);
     src={photo.src}
     alt={photo.alt}
     widths={[320, 480, 640]}
-    sizes="(min-width: 40rem) 304px, calc(50vw - 1.5rem)"
+    sizes="(min-width: 75rem) 264px, (min-width: 64rem) 23vw, (min-width: 48rem) 30vw, calc(50vw - 1.5rem)"
     loading="lazy"
   />
   <Heading class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></Heading>
@@ -82,6 +82,16 @@ const meta = metaLine(piece);
   @media (hover: hover) {
     .piece-card:hover .name a {
       text-decoration: underline;
+    }
+  }
+
+  /* Option B rows (tablet and up): the photo sits whole, centered, inside a
+     same-size frame, so names line up across a row. Never cropped. */
+  @media (--bp-tablet) {
+    :global(:root[data-option='b']) img {
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      padding: var(--space-3);
     }
   }
 
