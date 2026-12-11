@@ -1,0 +1,32 @@
+# Rebuilds the live site once a day, so market dates that have passed drop off
+# the "Where to find it" page even when nobody has changed anything.
+#
+# Setup (once): in Netlify, create a build hook for the main branch
+# (Project configuration > Developer settings > Continuous deployment >
+# Build hooks), then save its URL as a GitHub repository secret named
+# NETLIFY_BUILD_HOOK (Settings > Secrets and variables > Actions).
+#
+# Scheduled runs only start once this file is on the main branch.
+name: Daily rebuild
+
+on:
+  schedule:
+    # 10:00 UTC = 5 AM in Neptune Beach in winter, 6 AM in summer.
+    - cron: '0 10 * * *'
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Netlify to rebuild the site
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::The NETLIFY_BUILD_HOOK secret isn't set. See the setup note at the top of this file."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST -d '{}' "$HOOK"
