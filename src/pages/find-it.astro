@@ -1,30 +1,190 @@
 ---
+/**
+ * 04 Where to find it. Answers "Where can I buy this?" without messaging
+ * Jill: the co-op every day, market booths by date, the studio by appointment.
+ *
+ * Piece pages link to #co-op, so keep that id on the co-op card.
+ * Market dates come from src/content/market-dates/ (see the README there).
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
-import { CO_OP } from '../lib/pieces';
+import {
+  CO_OP,
+  calendarHref,
+  directionsHref,
+  getUpcomingMarketDates,
+  longDate,
+  shortDate,
+} from '../lib/places';
+
+const [next, ...later] = await getUpcomingMarketDates();
+const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next.data.booth}` : ''}` : '';
 ---
 
 <BaseLayout title="Where to find it">
-  <PagePlaceholder
-    heading="Where to find it"
-    wireframe="04 Where to find"
-    purpose="Answers “Where can I buy this?” without messaging Jill: the co-op every day, market booths by date, and the studio by appointment."
-  />
+  <h1>Where to find it</h1>
+  <p class="intro">
+    Jill sells her work in person, close to home. Here’s where to find it, and what you’ll usually
+    see at each place.
+  </p>
 
-  <section id="co-op" class="co-op" aria-labelledby="co-op-heading">
-    <h2 id="co-op-heading">{CO_OP.name}</h2>
-    <p>Jill’s work is on the shelf at the co-op. [Address, hours, and where her pieces are in the shop.]</p>
-    <p><a href={CO_OP.url}>Visit {CO_OP.name}’s website</a></p>
-  </section>
+  <div class="places">
+    <section id="co-op" class="place" aria-labelledby="co-op-heading">
+      <p class="tag tag-strong ui-text">Every day</p>
+      <h2 id="co-op-heading">{CO_OP.name}</h2>
+      <p class="details ui-text">
+        {CO_OP.street}<br />
+        {CO_OP.town}<br />
+        {CO_OP.hours}
+      </p>
+      <p class="usually ui-text">Usually here: [mugs, ornaments, small plates]</p>
+      <div class="actions">
+        <a class="button button-secondary" href={directionsHref(`${CO_OP.street}, ${CO_OP.town}`)}>Directions</a>
+        <a class="button button-secondary" href={CO_OP.phoneHref}>Call the co-op</a>
+      </div>
+    </section>
+
+    <section id="markets" class="place" aria-labelledby="markets-heading">
+      {
+        next ? (
+          <>
+            <p class="tag tag-strong ui-text">
+              <span class="visually-hidden">Next market: </span>
+              <span aria-hidden="true">Next: </span>
+              {shortDate(next)}
+            </p>
+            <h2 id="markets-heading">{boothName}</h2>
+            <p class="details ui-text">
+              {longDate(next)}
+              {next.data.hours && ` · ${next.data.hours}`}
+              <br />
+              {next.data.place}, {next.data.city}
+            </p>
+            <p class="usually ui-text">Usually here: [vases, cake stands, larger pieces]</p>
+            <div class="actions">
+              <a
+                class="button button-secondary"
+                href={directionsHref(`${next.data.place}, ${next.data.city}, FL`)}
+              >
+                Directions
+              </a>
+              <a class="button button-secondary" href={calendarHref(next)} download>
+                Add to calendar
+              </a>
+            </div>
+            {later.length > 0 && (
+              <div class="later">
+                <h3>More market dates</h3>
+                <ul>
+                  {later.map((d) => (
+                    <li>
+                      {shortDate(d)} · {d.data.market}
+                      {d.data.booth && `, booth ${d.data.booth}`}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <p class="tag ui-text">No dates right now</p>
+            <h2 id="markets-heading">Market booth</h2>
+            <p class="details ui-text">
+              Jill doesn’t have a market date coming up. Her work is at {CO_OP.name} every day.
+            </p>
+          </>
+        )
+      }
+    </section>
+
+    <section id="studio" class="place" aria-labelledby="studio-heading">
+      <p class="tag ui-text">By appointment</p>
+      <h2 id="studio-heading">Studio visit</h2>
+      <p>Neptune Beach. See what’s available now and talk with Jill about a piece.</p>
+      <div class="actions">
+        <a class="button button-primary" href="/book">Schedule studio visit</a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .co-op {
-    margin-top: var(--space-8);
+  h1 {
+    font-size: var(--font-size-headline);
+  }
+
+  .places {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .place {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-medium);
+    /* Land below the top of the screen when linked from a piece page. */
     scroll-margin-top: var(--space-4);
   }
 
-  h2 {
+  .place h2 {
+    margin-bottom: var(--space-2);
     font-size: var(--font-size-title);
+  }
+
+  /* Same shape as the status tags in the gallery, always in words. */
+  .tag {
+    display: inline-block;
+    margin-bottom: var(--space-3);
+    padding: 0.125rem var(--space-2);
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--radius-small);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* "Every day" and the next market date: the facts people come for. */
+  .tag-strong {
+    border-color: transparent;
+    background: var(--color-selected);
+    color: var(--color-text);
+  }
+
+  .details {
+    margin-bottom: var(--space-2);
+  }
+
+  .usually {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .later {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-text-muted);
+  }
+
+  .later h3 {
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-body);
+  }
+
+  .later ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .later li + li {
+    margin-top: var(--space-1);
   }
 </style>

@@ -3,6 +3,7 @@
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { RESERVED_SLUGS } from '../content.config';
+import { CO_OP } from './places';
 
 export type Piece = CollectionEntry<'pieces'>;
 
@@ -81,10 +82,6 @@ export const AVAILABILITY_LABEL: Record<Availability, string> = {
   example: 'Example of my work',
 };
 
-export const CO_OP = {
-  name: 'Atlantic Beach Arts Market',
-  url: 'https://atlanticbeachartsmarket.com/',
-};
 
 /**
  * The one next step on a piece page, decided by where the piece is.
@@ -102,7 +99,7 @@ export function nextStep(piece: Piece): { label: string; href: string; note: str
       return {
         label: `See at ${CO_OP.name}`,
         href: '/find-it#co-op',
-        note: `No online checkout. It’s on the shelf at ${CO_OP.name}, open [daily].`,
+        note: `No online checkout. It’s on the shelf at ${CO_OP.name}, open every day.`,
       };
     case 'example':
       // TODO: placeholder on purpose (Corey, 2026-12-11). Decide with Jill

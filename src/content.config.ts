@@ -17,6 +17,10 @@
  * The schema is deliberately small, so a person or an agent can write an
  * entry from one photo and a short note. See src/content/pieces/README.md
  * for a copy-and-paste template.
+ *
+ * MARKET DATES
+ * One file per day Jill has a booth, in src/content/market-dates/. Shown on
+ * /find-it until the date passes. Template in that folder's README.
  */
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
@@ -111,4 +115,27 @@ const pieces = defineCollection({
     }),
 });
 
-export const collections = { pieces };
+const marketDates = defineCollection({
+  loader: glob({ pattern: ['*.md', '!README.md'], base: './src/content/market-dates' }),
+  schema: z.object({
+    /** The day of the market, e.g. 2027-03-14. */
+    date: z.coerce.date(),
+
+    /** The market or fair's name, e.g. "Arts in the Park". */
+    market: z.string().min(1),
+
+    /** Booth number or name. Leave out if there isn't one. Quote numbers: "12". */
+    booth: z.string().optional(),
+
+    /** Where it is: a park, building or street address. Used for directions. */
+    place: z.string().min(1),
+
+    /** Town, e.g. "Neptune Beach". Used for directions. */
+    city: z.string().min(1),
+
+    /** Plain-words hours, e.g. "9 AM to 2 PM". */
+    hours: z.string().optional(),
+  }),
+});
+
+export const collections = { pieces, marketDates };
