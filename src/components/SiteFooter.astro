@@ -1,0 +1,47 @@
+---
+/**
+ * Footer on every page (Corey, 2026-12-11: "distributed to all pages").
+ * From the Home wireframe's footer: one way to reach Jill, her social
+ * accounts and where she is. Kept light on purpose: no repeat of the menu.
+ *
+ * Social handles aren't confirmed yet, so they're bracketed text, not links.
+ * When Jill confirms them, swap each for <a href="https://…">Instagram</a>.
+ */
+import { bookingLink } from '../lib/booking';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <a class="button button-secondary ask" {...bookingLink()}>Questions? Ask Jill</a>
+    <p class="meta ui-text">[Instagram] · [Facebook]</p>
+    <p class="meta ui-text">Handmade in Neptune Beach, FL</p>
+    <p class="meta ui-text">© {year} Jill Kolb, Pablo Island Pottery</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .inner {
+    max-width: var(--layout-max-width);
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-4) var(--space-8);
+    text-align: center;
+  }
+
+  .ask {
+    width: 100%;
+    margin-bottom: var(--space-4);
+  }
+
+  .meta {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+</style>

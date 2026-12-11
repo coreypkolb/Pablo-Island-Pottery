@@ -1,10 +1,12 @@
 ---
 /**
- * Page shell: header with the menu and site name, then the page's content.
+ * Page shell: header with the menu and site name, the page's content, then
+ * the footer every page shares.
  * Mobile-first; designed at 390px wide.
  */
 import { Font } from 'astro:assets';
 import SiteMenu from '../components/SiteMenu.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import BookingPopup from '../components/BookingPopup.astro';
 import '../styles/global.css';
 
@@ -44,6 +46,7 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     <main id="main">
       <slot />
     </main>
+    <SiteFooter />
     <BookingPopup />
   </body>
 </html>
