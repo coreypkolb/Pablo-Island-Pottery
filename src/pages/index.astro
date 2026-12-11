@@ -1,14 +1,255 @@
 ---
+/**
+ * 01 Home. "Recognize the work, see it, then know where to get it."
+ * For someone who saw a piece at a fair, the co-op or on social: show the
+ * work in use, say where to see it in person, then introduce Jill.
+ *
+ * Everything here comes from the pieces and market-dates collections, so
+ * Jill never edits this page to keep it current.
+ */
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+import PieceGrid from '../components/PieceGrid.astro';
+import { getPieces, pieceHref } from '../lib/pieces';
+import { CO_OP, getUpcomingMarketDates, shortDate } from '../lib/places';
+
+const pieces = await getPieces();
+
+// Hero: the newest in-use photo, so the first thing people see is the work
+// being used, at a size they can judge. Falls back to the newest piece.
+const hero = pieces.find((p) => p.data.inUse) ?? pieces[0];
+const heroPhoto = hero?.data.photos[0];
+
+// Recent work: the four newest, without repeating the hero.
+const recent = pieces.filter((p) => p !== hero).slice(0, 4);
+
+// Same rule as /find-it: the market line shows only when a date is coming up.
+const [nextMarket] = await getUpcomingMarketDates();
+const marketDetails = nextMarket
+  ? [
+      nextMarket.data.booth && `Booth ${nextMarket.data.booth}`,
+      `${nextMarket.data.place}, ${nextMarket.data.city}`,
+      nextMarket.data.hours,
+    ]
+      .filter(Boolean)
+      .join(' · ')
+  : '';
+const coOpTown = CO_OP.town.split(',')[0];
 ---
 
 <BaseLayout title="Pablo Island Pottery">
-  <PagePlaceholder
-    heading="Sea-inspired porcelain, handmade in Neptune Beach"
-    wireframe="01 Home"
-    purpose="Recognize the work, see it, then know where to get it."
-  >
-    <p>Design tokens: <a href="/tokens">see the type scale, color swatches and contrast checks</a>.</p>
-  </PagePlaceholder>
+  {
+    hero && heroPhoto && (
+      <figure class="hero">
+        <Image
+          src={heroPhoto.src}
+          alt={heroPhoto.alt}
+          widths={[390, 640, 780, 1280]}
+          sizes="(min-width: 40rem) 608px, calc(100vw - 2rem)"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption class="ui-text">
+          In use: <a href={pieceHref(hero)}>{hero.data.shows ?? hero.data.name}</a>
+        </figcaption>
+      </figure>
+    )
+  }
+
+  <section class="intro" aria-labelledby="home-heading">
+    <h1 id="home-heading">Sea-inspired porcelain, handmade in Neptune Beach</h1>
+    <p>
+      {
+        `Pottery by Jill Kolb. Browse the work, then see it in person at ${CO_OP.name}, ${
+          nextMarket ? 'her market booth, or her studio.' : 'or her studio by appointment.'
+        }`
+      }
+    </p>
+    <div class="actions">
+      <a class="button button-primary" href="/work">See the work</a>
+      <a class="button button-secondary" href="/find-it">Where to buy</a>
+    </div>
+  </section>
+
+  <section class="in-person" aria-labelledby="in-person-heading">
+    <h2 id="in-person-heading" class="eyebrow">See it in person</h2>
+    {
+      nextMarket && (
+        <div class="place">
+          <p class="place-name ui-text">
+            {nextMarket.data.market} · {shortDate(nextMarket)}
+          </p>
+          <p class="place-details ui-text">{marketDetails}</p>
+        </div>
+      )
+    }
+    <div class="place">
+      <p class="place-name ui-text">Every day at {CO_OP.name}, {coOpTown}</p>
+      <p class="place-details ui-text">Usually there: [mugs, ornaments, small gifts]</p>
+    </div>
+    <a class="text-link ui-text" href="/find-it">All places to buy</a>
+  </section>
+
+  <section class="recent" aria-labelledby="recent-heading">
+    <div class="section-head">
+      <h2 id="recent-heading">Recent work</h2>
+      <a class="text-link" href="/work">See all<span class="visually-hidden"> work</span></a>
+    </div>
+    <PieceGrid pieces={recent} label="Recent work" headingLevel={3} />
+  </section>
+
+  <section class="maker" aria-labelledby="maker-heading">
+    <div class="photo-placeholder ui-text" role="img" aria-label="Placeholder for a photo of Jill">
+      [Photo: Jill at the wheel in her studio]
+    </div>
+    <h2 id="maker-heading">Meet Jill Kolb</h2>
+    <p>
+      [Trained in porcelain at the University of Florida and inspired by a life lived half a mile from
+      the ocean.]
+    </p>
+    <a class="text-link ui-text" href="/about">Her story, process and care</a>
+  </section>
+
+  <footer class="home-footer">
+    <a class="button button-secondary ask" href="/book">Questions? Ask Jill</a>
+    <p class="social ui-text">[Instagram] · [Facebook] · Neptune Beach, FL</p>
+  </footer>
 </BaseLayout>
+
+<style>
+  section,
+  .home-footer {
+    margin-top: var(--space-8);
+  }
+
+  /* Hero photo keeps its own shape; never cropped. */
+  .hero {
+    margin: 0;
+  }
+
+  .hero img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+  }
+
+  .hero figcaption {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  .intro {
+    margin-top: var(--space-6);
+  }
+
+  h1 {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-headline);
+    line-height: var(--line-height-tight);
+  }
+
+  h2 {
+    font-size: var(--font-size-title);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .actions .button {
+    flex: 1 1 10rem;
+  }
+
+  /* "See it in person": where to go this week, without leaving Home. */
+  .in-person {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-medium);
+  }
+
+  .eyebrow {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-caps);
+  }
+
+  .place {
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .place-name {
+    margin-bottom: var(--space-1);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .place-details {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  /* Text links that stand alone get a full tap target. */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target-min);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-2);
+  }
+
+  .section-head h2 {
+    margin: 0;
+  }
+
+  .photo-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    margin-bottom: var(--space-4);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-medium);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    text-align: center;
+  }
+
+  .maker h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .maker p {
+    margin-bottom: var(--space-1);
+  }
+
+  .home-footer {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .ask {
+    width: 100%;
+  }
+
+  .social {
+    margin: var(--space-4) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+</style>

@@ -10,9 +10,12 @@ import { metaLine, pieceHref, type Piece } from '../lib/pieces';
 
 interface Props {
   piece: Piece;
+  /** Heading level for the name. 2 in the gallery; 3 when the grid sits under its own h2. */
+  headingLevel?: 2 | 3;
 }
 
-const { piece } = Astro.props;
+const { piece, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
 const photo = piece.data.photos[0]!;
 const meta = metaLine(piece);
 ---
@@ -25,7 +28,7 @@ const meta = metaLine(piece);
     sizes="(min-width: 40rem) 304px, calc(50vw - 1.5rem)"
     loading="lazy"
   />
-  <h2 class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></h2>
+  <Heading class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></Heading>
   {meta && <p class="meta ui-text">{meta}</p>}
   <StatusTag availability={piece.data.availability} />
 </article>
