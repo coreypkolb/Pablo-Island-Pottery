@@ -1,21 +1,22 @@
 ---
 /**
  * Footer on every page (Corey, 2026-12-11: "distributed to all pages").
- * From the Home wireframe's footer: one way to reach Jill, her social
- * accounts and where she is. Kept light on purpose: no repeat of the menu.
- *
- * Social handles aren't confirmed yet, so they're bracketed text, not links.
- * When Jill confirms them, swap each for <a href="https://…">Instagram</a>.
+ * From the Home wireframe's footer: Jill's social accounts and where she is.
+ * Kept light on purpose: no repeat of the menu, and no booking button (Corey,
+ * 2026-12-11), since pages already end with their own next step.
+ * Social links are text, not icons.
  */
-import { bookingLink } from '../lib/booking';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="inner">
-    <a class="button button-secondary ask" {...bookingLink()}>Questions? Ask Jill</a>
-    <p class="meta ui-text">[Instagram] · [Facebook]</p>
+    <p class="social ui-text">
+      <a href="https://www.instagram.com/pabloislandpottery/">Instagram</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.facebook.com/pabloislandpottery/">Facebook</a>
+    </p>
     <p class="meta ui-text">Handmade in Neptune Beach, FL</p>
     <p class="meta ui-text">© {year} Jill Kolb, Pablo Island Pottery</p>
   </div>
@@ -34,9 +35,8 @@ const year = new Date().getFullYear();
     text-align: center;
   }
 
-  .ask {
-    width: 100%;
-    margin-bottom: var(--space-4);
+  .social {
+    margin: 0 0 var(--space-3);
   }
 
   .meta {
