@@ -7,6 +7,7 @@
  * Market dates come from src/content/market-dates/ (see the README there).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { bookingLink } from '../lib/booking';
 import {
   CO_OP,
   calendarHref,
@@ -94,7 +95,7 @@ const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next
       <h2 id="studio-heading">Studio visit</h2>
       <p>Neptune Beach. See what’s available now and talk with Jill about a piece.</p>
       <div class="actions">
-        <a class="button button-primary" href="/book">Schedule studio visit</a>
+        <a class="button button-primary" {...bookingLink()}>Schedule studio visit</a>
       </div>
     </section>
   </div>

@@ -9,6 +9,7 @@
  * Care answers are not written yet: they stay [bracketed] until Jill gives them.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { bookingLink } from '../lib/booking';
 
 // Each step is one part of her Philosophy page, word for word.
 const steps = [
@@ -103,7 +104,7 @@ const care = [
   <section class="visit" aria-labelledby="visit-heading">
     <h2 id="visit-heading">Want to see the studio?</h2>
     <p>Visits are by appointment in Neptune Beach.</p>
-    <a class="button button-primary" href="/book">Schedule studio visit</a>
+    <a class="button button-primary" {...bookingLink()}>Schedule studio visit</a>
   </section>
 </BaseLayout>
 
