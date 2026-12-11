@@ -10,14 +10,11 @@ import { metaLine, pieceHref, type Piece } from '../lib/pieces';
 
 interface Props {
   piece: Piece;
-  /** Heading level for the name, so the page outline stays in order. */
-  headingLevel?: 2 | 3;
 }
 
-const { piece, headingLevel = 2 } = Astro.props;
+const { piece } = Astro.props;
 const photo = piece.data.photos[0]!;
 const meta = metaLine(piece);
-const Heading = `h${headingLevel}` as const;
 ---
 
 <article class="piece-card">
@@ -28,7 +25,7 @@ const Heading = `h${headingLevel}` as const;
     sizes="(min-width: 40rem) 304px, calc(50vw - 1.5rem)"
     loading="lazy"
   />
-  <Heading class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></Heading>
+  <h2 class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></h2>
   {meta && <p class="meta ui-text">{meta}</p>}
   <StatusTag availability={piece.data.availability} />
 </article>
