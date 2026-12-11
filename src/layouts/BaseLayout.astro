@@ -32,14 +32,6 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
-    <!-- Layout proposal only (About page): remove with LayoutOptions once Corey picks. -->
-    <script is:inline>
-      (() => {
-        const picked = new URLSearchParams(location.search).get('option');
-        if (picked && /^[a-z]$/.test(picked)) sessionStorage.setItem('layout-option', picked);
-        document.documentElement.dataset.option = sessionStorage.getItem('layout-option') ?? 'a';
-      })();
-    </script>
     <!-- Self-hosted fonts (astro.config.mjs). Preload only the upright Latin
          files every page needs right away; Garamond italic loads on demand. -->
     <Font cssVariable="--font-dm-sans" preload />

@@ -20,8 +20,6 @@ const LIMIT = 85;
 const base = process.argv[2] ?? 'http://localhost:4321';
 const widths = [390, 768, 1024, 1280, 1440, 1920];
 const pages = ['/', '/work', '/work/sand-dollar-bowl', '/find-it', '/about', '/tokens'];
-// Layout proposal: check every About option. Remove once Corey picks.
-const options = ['f', 'g', 'h', 'i'];
 
 /** Runs in the page: returns every line of every visible <p>, as text. */
 function linesOfParagraphs() {
@@ -64,8 +62,7 @@ for (const width of widths) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   await page.route(/cal\.com/, (route) => route.abort()); // booking embed isn't needed here
   for (const path of pages) {
-   for (const option of path === '/about' ? options : ['a']) {
-    await page.goto(`${base}${path}?option=${option}`, { waitUntil: 'networkidle' });
+    await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     const paras = await page.evaluate(linesOfParagraphs);
     let longest = { length: 0, line: '', fontSize: '', ui: false };
@@ -77,8 +74,7 @@ for (const width of widths) {
       }
     }
     if (longest.length > LIMIT) failed = true;
-    report.push({ width, path: `${path} (${option.toUpperCase()})`, prose: longestProse.length, proseSize: longestProse.fontSize, any: longest.length, anyIsUi: longest.ui, line: longestProse.line });
-   }
+    report.push({ width, path, prose: longestProse.length, proseSize: longestProse.fontSize, any: longest.length, anyIsUi: longest.ui, line: longestProse.line });
   }
   await page.close();
 }

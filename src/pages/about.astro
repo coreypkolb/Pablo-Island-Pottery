@@ -11,7 +11,6 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { bookingLink } from '../lib/booking';
-import LayoutOptions from '../components/LayoutOptions.astro';
 
 // Each step is one part of her Philosophy page, in her words, first person.
 const steps = [
@@ -69,11 +68,6 @@ const care = [
       reflect my connection to both the sea and the creatures who make their homes there. Still working in
       porcelain, I translate my understanding of sea life into decorative and functional pieces of art.
     </p>
-    <!-- Proposal option I only: the studio invite right after the story. -->
-    <div class="visit-inline">
-      <p class="ui-text"><strong>Want to see my studio?</strong> Visits are by appointment in Neptune Beach.</p>
-      <a class="button button-secondary" {...bookingLink()}>Schedule studio visit</a>
-    </div>
   </section>
   </div>
 
@@ -119,7 +113,6 @@ const care = [
   </section>
   </div>
   </div>
-  <LayoutOptions options={['f', 'g', 'h', 'i']} />
 </BaseLayout>
 
 <style>
@@ -261,14 +254,10 @@ const care = [
     }
   }
 
-  .visit-inline {
-    display: none;
-  }
-
   /* Desktop (Corey, 2026-12-11): Jill's photo beside her story, then
      "How I make it" as one row per step, photo and words alternating sides.
-     Below that, options for the care questions and the studio visit:
-     switch with the pill at the bottom, or ?option=f|g|h|i. */
+     Then the care questions beside the studio card (Corey, 2026-12-11;
+     Corey will explore other About ideas in Figma). */
   @media (--bp-desktop) {
     .intro {
       display: grid;
@@ -320,82 +309,20 @@ const care = [
       color: var(--color-text-muted);
     }
 
-    .visit {
-      padding: var(--space-8);
-    }
-
-    /* Option F: care, then the studio card, stacked, each as wide as the
-       story column and lined up under it. */
-    :global(:root[data-option='f']) .care-section,
-    :global(:root[data-option='f']) .visit {
-      width: calc((100% - var(--layout-gap)) * 7 / 12);
-      margin-left: auto;
-    }
-
-    /* Option G: same half-and-half split as the steps. Each part's heading
-       on the left, its content on the right. The studio visit is a plain
-       row with a line above it, not a card. */
-    :global(:root[data-option='g']) .care-section,
-    :global(:root[data-option='g']) .visit {
+    .closing {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 var(--layout-gap);
+      grid-template-columns: 7fr 5fr;
+      gap: var(--layout-gap);
       align-items: start;
+      margin-top: var(--space-section);
     }
 
-    :global(:root[data-option='g']) .care-section > *,
-    :global(:root[data-option='g']) .visit > * {
-      grid-column: 2;
+    .closing > section {
+      margin-top: 0;
     }
 
-    :global(:root[data-option='g']) .care-section > h2,
-    :global(:root[data-option='g']) .visit > h2 {
-      grid-column: 1;
-      grid-row: 1 / span 3;
-    }
-
-    :global(:root[data-option='g']) .visit {
-      padding: var(--space-section) 0 0;
-      border-top: 1px solid var(--color-border);
-      border-radius: 0;
-      background: none;
-    }
-
-    :global(:root[data-option='g']) .visit .button {
-      justify-self: start;
-    }
-
-    /* Option H: care, then the studio card, stacked, each half the page
-       wide, on the left edge (the same width as a step photo). */
-    :global(:root[data-option='h']) .care-section,
-    :global(:root[data-option='h']) .visit {
-      width: calc((100% - var(--layout-gap)) / 2);
-    }
-
-    /* Option I: the studio invite moves up to the end of Jill's story, a
-       quiet line and button rather than a card. The page then ends with
-       the care questions, as wide as the story column. */
-    :global(:root[data-option='i']) .visit {
-      display: none;
-    }
-
-    :global(:root[data-option='i']) .visit-inline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-3) var(--space-6);
-      margin-top: var(--space-block);
-      padding-top: var(--space-block);
-      border-top: 1px solid var(--color-border);
-    }
-
-    :global(:root[data-option='i']) .visit-inline p {
-      margin: 0;
-    }
-
-    :global(:root[data-option='i']) .care-section {
-      width: calc((100% - var(--layout-gap)) * 7 / 12);
-      margin-left: auto;
+    .visit {
+      padding: var(--space-6);
     }
   }
 </style>
