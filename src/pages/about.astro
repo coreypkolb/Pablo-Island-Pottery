@@ -11,6 +11,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { bookingLink } from '../lib/booking';
+import LayoutOptions from '../components/LayoutOptions.astro';
 
 // Each step is one part of her Philosophy page, in her words, first person.
 const steps = [
@@ -71,7 +72,7 @@ const care = [
   </section>
   </div>
 
-  <section aria-labelledby="making-heading">
+  <section class="making" aria-labelledby="making-heading">
     <h2 id="making-heading">How I make it</h2>
     <ol class="steps">
       {
@@ -113,25 +114,26 @@ const care = [
   </section>
   </div>
   </div>
+  <LayoutOptions options={['a', 'c', 'd']} />
 </BaseLayout>
 
 <style>
   section {
-    margin-top: var(--space-8);
+    margin-top: var(--space-section);
   }
 
   .story {
-    margin-top: var(--space-6);
+    margin-top: var(--space-block);
   }
 
   h1 {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-after-heading);
     font-size: var(--font-size-headline);
     line-height: var(--line-height-tight);
   }
 
   h2 {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-after-heading);
     font-size: var(--font-size-title);
   }
 
@@ -237,10 +239,10 @@ const care = [
   }
 
   .visit h2 {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-after-heading);
   }
 
-  /* ---- Larger screens (proposal) ---- */
+  /* ---- Larger screens ---- */
 
   @media (--bp-tablet) {
     /* Bigger step photos, still beside their words. */
@@ -254,10 +256,41 @@ const care = [
     }
   }
 
-  /* Option A, desktop: two columns. Jill's photo beside her story (it stays
-     in view while you read), the three steps side by side, and the care
-     questions next to the studio card. */
+  /* Desktop: three options for Corey, all on the same 1200px page column as
+     every other page. Switch with the pill at the bottom, or ?option=a|c|d.
+     All three: the care questions sit beside the studio card. */
   @media (--bp-desktop) {
+    .closing {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--layout-gap);
+      align-items: start;
+      margin-top: var(--space-section);
+    }
+
+    .closing > section {
+      margin-top: 0;
+    }
+
+    /* A and C: the three steps side by side, photo on top. */
+    :global(:root[data-option='a']) .steps,
+    :global(:root[data-option='c']) .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--layout-gap);
+    }
+
+    :global(:root[data-option='a']) .step,
+    :global(:root[data-option='c']) .step {
+      grid-template-columns: 1fr;
+      align-content: start;
+    }
+
+    :global(:root[data-option='a']) .thumb,
+    :global(:root[data-option='c']) .thumb {
+      aspect-ratio: 4 / 3;
+    }
+
+    /* Option A: Jill's photo beside her story; it stays in view while you read. */
     :global(:root[data-option='a']) .intro {
       display: grid;
       grid-template-columns: 5fr 7fr;
@@ -275,39 +308,78 @@ const care = [
       margin-top: 0;
     }
 
-    :global(:root[data-option='a']) .steps {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--layout-gap);
+    /* Option C: a wide photo across the column, then the story in one
+       left-aligned reading column, like the intro on Where to find it. The
+       space to its right stays open. */
+    :global(:root[data-option='c']) .portrait {
+      aspect-ratio: 21 / 9;
     }
 
-    :global(:root[data-option='a']) .step {
-      grid-template-columns: 1fr;
-      align-content: start;
+    :global(:root[data-option='c']) .story {
+      margin-top: var(--space-block);
     }
 
-    :global(:root[data-option='a']) .thumb {
-      aspect-ratio: 4 / 3;
-    }
-
-    :global(:root[data-option='a']) .closing {
+    /* Option D: side headings. Every heading sits in a left rail (4 of 12
+       columns); everything you read sits in the right 8, one reading column
+       all the way down. */
+    :global(:root[data-option='d']) .intro,
+    :global(:root[data-option='d']) .making,
+    :global(:root[data-option='d']) .care-section,
+    :global(:root[data-option='d']) .visit {
       display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: var(--layout-gap);
+      grid-template-columns: 4fr 8fr;
+      gap: 0 var(--layout-gap);
       align-items: start;
-      margin-top: var(--space-8);
     }
 
-    :global(:root[data-option='a']) .closing > section {
-      margin-top: 0;
+    :global(:root[data-option='d']) .story {
+      display: contents;
     }
 
-    /* Option B, desktop: one centered reading column, like a magazine
-       article. The column is as wide as the text measure, so headings,
-       photos and paragraphs share one left edge. 29 prose-size em is the
-       width of the 60ch measure in EB Garamond (1ch = 0.48em, measured). */
-    :global(:root[data-option='b']) .about {
-      max-width: calc(var(--font-size-prose) * 29);
-      margin-inline: auto;
+    :global(:root[data-option='d']) .intro {
+      grid-template-rows: auto auto auto auto 1fr;
+    }
+
+    :global(:root[data-option='d']) h1 {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      position: sticky;
+      top: var(--space-6);
+    }
+
+    :global(:root[data-option='d']) .intro > :not(h1),
+    :global(:root[data-option='d']) .story > :not(h1) {
+      grid-column: 2;
+    }
+
+    :global(:root[data-option='d']) .portrait {
+      aspect-ratio: 16 / 9;
+      margin-bottom: var(--space-block);
+    }
+
+    :global(:root[data-option='d']) h2 {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+
+    :global(:root[data-option='d']) section:not(.story) > :not(h2) {
+      grid-column: 2;
+    }
+
+    :global(:root[data-option='d']) .visit .button {
+      justify-self: start;
+    }
+
+    :global(:root[data-option='d']) .closing {
+      display: block;
+    }
+
+    :global(:root[data-option='d']) .closing > section {
+      margin-top: var(--space-section);
+    }
+
+    :global(:root[data-option='d']) .visit h2 {
+      margin: 0;
     }
   }
 </style>

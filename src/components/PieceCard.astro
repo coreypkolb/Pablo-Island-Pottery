@@ -37,7 +37,7 @@ const meta = metaLine(piece);
   .piece-card {
     position: relative;
     break-inside: avoid; /* keep a card whole inside its masonry column */
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--layout-gap);
     border-radius: var(--radius-medium);
   }
 
@@ -82,16 +82,6 @@ const meta = metaLine(piece);
   @media (hover: hover) {
     .piece-card:hover .name a {
       text-decoration: underline;
-    }
-  }
-
-  /* Option B rows (tablet and up): the photo sits whole, centered, inside a
-     same-size frame, so names line up across a row. Never cropped. */
-  @media (--bp-tablet) {
-    :global(:root[data-option='b']) img {
-      aspect-ratio: 4 / 5;
-      object-fit: contain;
-      padding: var(--space-3);
     }
   }
 

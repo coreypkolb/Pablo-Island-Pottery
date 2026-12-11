@@ -109,7 +109,7 @@ const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next
   .places {
     display: grid;
     gap: var(--space-4);
-    margin-top: var(--space-6);
+    margin-top: var(--space-block);
   }
 
   .place {
@@ -121,7 +121,7 @@ const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next
   }
 
   .place h2 {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-after-heading);
     font-size: var(--font-size-title);
   }
 
@@ -181,59 +181,29 @@ const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next
     margin-top: var(--space-1);
   }
 
-  /* ---- Larger screens (proposal) ---- */
+  /* ---- Larger screens ---- */
 
-  /* Option A: the places side by side as cards (2 on tablet, 3 on desktop;
+  /* The places side by side as cards (2 on tablet, 3 on desktop;
      2 when there's no market date coming up). Buttons sit at the bottom so
      they line up across cards. */
   @media (--bp-tablet) {
-    :global(:root[data-option='a']) .places {
+    .places {
       grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
       gap: var(--layout-gap);
     }
 
-    :global(:root[data-option='a']) .place {
+    .place {
       display: flex;
       flex-direction: column;
       padding: var(--space-6);
     }
 
-    :global(:root[data-option='a']) .place .actions {
+    .place .actions {
       margin-top: auto;
     }
 
-    :global(:root[data-option='a']) .tag {
+    .tag {
       align-self: flex-start;
-    }
-
-    /* Option B: one row per place. What and where on the left, buttons on
-       the right, like a list you scan down. */
-    :global(:root[data-option='b']) .place {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0 var(--layout-gap);
-      align-items: start;
-      padding: var(--space-6);
-    }
-
-    :global(:root[data-option='b']) .place > :not(.actions, .later) {
-      grid-column: 1;
-    }
-
-    :global(:root[data-option='b']) .place .actions {
-      grid-column: 2;
-      grid-row: 1 / span 4;
-      flex-direction: column;
-      align-items: stretch;
-      align-self: center;
-    }
-
-    :global(:root[data-option='b']) .tag {
-      justify-self: start;
-    }
-
-    :global(:root[data-option='b']) .place .later {
-      grid-column: 1 / -1;
     }
   }
 </style>

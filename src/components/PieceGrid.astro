@@ -9,10 +9,6 @@
  *
  * A parent can change the column count per breakpoint with
  * --piece-grid-columns-tablet and --piece-grid-columns-desktop.
- *
- * Proposal, Option B (tablet and up): rows instead of masonry. Every photo
- * sits whole inside the same-size frame, so cards line up in rows and read
- * left to right, newest first.
  */
 import PieceCard from './PieceCard.astro';
 import type { Piece } from '../lib/pieces';
@@ -60,18 +56,4 @@ const { pieces, label, headingLevel } = Astro.props;
     }
   }
 
-  /* Option B: rows. */
-  @media (--bp-tablet) {
-    :global(:root[data-option='b']) .piece-grid {
-      display: grid;
-      grid-template-columns: repeat(var(--piece-grid-columns-tablet, 3), minmax(0, 1fr));
-      gap: var(--space-2) var(--layout-gap);
-    }
-  }
-
-  @media (--bp-desktop) {
-    :global(:root[data-option='b']) .piece-grid {
-      grid-template-columns: repeat(var(--piece-grid-columns-desktop, 4), minmax(0, 1fr));
-    }
-  }
 </style>

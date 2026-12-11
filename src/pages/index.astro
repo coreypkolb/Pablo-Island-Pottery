@@ -116,7 +116,7 @@ const coOpTown = CO_OP.town.split(',')[0];
 
 <style>
   section {
-    margin-top: var(--space-8);
+    margin-top: var(--space-section);
   }
 
   /* Hero photo keeps its own shape; never cropped. */
@@ -138,11 +138,11 @@ const coOpTown = CO_OP.town.split(',')[0];
   }
 
   .intro {
-    margin-top: var(--space-6);
+    margin-top: var(--space-block);
   }
 
   h1 {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-after-heading);
     font-size: var(--font-size-headline);
     line-height: var(--line-height-tight);
   }
@@ -195,7 +195,7 @@ const coOpTown = CO_OP.town.split(',')[0];
   }
 
   /* Text links that stand alone get a full tap target. */
-  /* ---- Larger screens (proposal) ---- */
+  /* ---- Larger screens ---- */
 
   /* Tablet: the four recent pieces as a 2 x 2, four across on desktop. */
   .recent {
@@ -257,52 +257,26 @@ const coOpTown = CO_OP.town.split(',')[0];
     }
   }
 
-  /* Option A, desktop: split hero. Photo on the left, words on the right. */
+  /* Desktop: split hero. Photo on the left, words on the right. */
   @media (--bp-desktop) {
-    :global(:root[data-option='a']) .top {
+    .top {
       display: grid;
       grid-template-columns: 7fr 5fr;
       gap: var(--layout-gap);
       align-items: center;
     }
 
-    :global(:root[data-option='a']) .intro {
+    .intro {
       margin: 0;
     }
 
-    :global(:root[data-option='a']) .hero img {
+    .hero img {
       max-height: calc(100vh - 10rem);
     }
 
-    :global(:root[data-option='a']) h1 {
+    h1 {
       font-size: var(--font-size-display);
     }
-
-    /* Option B, desktop: photo first and centered, then the heading and the
-       words side by side underneath. */
-    :global(:root[data-option='b']) .hero img {
-      margin-inline: auto;
-      max-height: 65vh;
-    }
-
-    :global(:root[data-option='b']) .hero figcaption {
-      text-align: center;
-    }
-
-    :global(:root[data-option='b']) .intro {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto 1fr;
-      gap: 0 var(--layout-gap);
-      align-items: start;
-      margin-top: var(--space-8);
-    }
-
-    :global(:root[data-option='b']) h1 {
-      grid-row: 1 / -1;
-      font-size: var(--font-size-display);
-    }
-
   }
 
   .text-link {
@@ -337,7 +311,7 @@ const coOpTown = CO_OP.town.split(',')[0];
   }
 
   .maker h2 {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-after-heading);
   }
 
   .maker p {

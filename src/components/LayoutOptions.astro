@@ -1,24 +1,38 @@
 ---
 /**
- * LAYOUT PROPOSAL ONLY. Delete this file (and its line in BaseLayout) once
- * Corey picks between the options.
+ * LAYOUT PROPOSAL ONLY. Delete this file (and where it's used) once Corey
+ * picks an option.
  *
- * A small switch, pinned to the bottom of the screen, that flips the larger
- * layouts between Option A and Option B. The choice is kept while you click
- * around (sessionStorage), and can be linked: ?option=b.
- * Only shows at tablet width and up, since the phone layout doesn't change.
+ * A small switch, pinned to the bottom of the screen, that flips the desktop
+ * layout between options. The choice can be linked: ?option=c.
+ * Only shows at desktop width, since the smaller layouts don't change.
  */
+interface Props {
+  options: string[];
+}
+
+const { options } = Astro.props;
 ---
 
 <nav class="layout-options" aria-label="Layout proposal">
   <span class="label">Layout proposal</span>
-  <a href="?option=a" data-option="a">Option A</a>
-  <a href="?option=b" data-option="b">Option B</a>
+  {
+    options.map((option) => (
+      <a href={`?option=${option}`} data-option={option}>
+        Option {option.toUpperCase()}
+      </a>
+    ))
+  }
 </nav>
 
 <script>
-  const current = document.documentElement.dataset.option ?? 'a';
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.layout-options a')) {
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.layout-options a')];
+  // If the remembered option isn't one of this page's, show the first.
+  if (!links.some((link) => link.dataset.option === document.documentElement.dataset.option)) {
+    document.documentElement.dataset.option = links[0]?.dataset.option;
+  }
+  const current = document.documentElement.dataset.option;
+  for (const link of links) {
     if (link.dataset.option === current) link.setAttribute('aria-current', 'true');
   }
 </script>
@@ -28,7 +42,7 @@
     display: none;
   }
 
-  @media (--bp-tablet) {
+  @media (--bp-desktop) {
     .layout-options {
       position: fixed;
       left: 50%;

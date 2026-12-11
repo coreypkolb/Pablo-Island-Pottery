@@ -120,6 +120,14 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  /* Vertical rhythm: space that grows with the type.
+     Space next to text is in em, so it scales with that text's own size:
+     when prose steps up from 19px to 22px, the gap between paragraphs grows
+     with it. Space between sections steps up per breakpoint (below). */
+  --space-after-paragraph: 0.85em; /* about half a line of prose */
+  --space-after-heading: 0.4em; /* heading sits close to what it labels */
+  --space-block: var(--space-6); /* page heading to content, between groups */
+  --space-section: var(--space-8); /* between sections of a page */
   --radius-small: 0.5rem;
   --radius-medium: 0.75rem;
   --radius-pill: 999px;
@@ -155,6 +163,8 @@
     --font-size-display: 3rem; /* 48px */
     --layout-gutter: var(--space-8);
     --layout-gap: var(--space-6);
+    --space-block: var(--space-8);
+    --space-section: 3rem;
   }
 }
 
@@ -167,6 +177,8 @@
     --font-size-display: 3.5rem; /* 56px */
     --layout-gutter: 3rem;
     --layout-gap: var(--space-8);
+    --space-block: 2.5rem;
+    --space-section: 4.5rem;
   }
 }
 

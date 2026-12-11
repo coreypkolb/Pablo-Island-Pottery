@@ -8,7 +8,6 @@ import { Font } from 'astro:assets';
 import SiteMenu from '../components/SiteMenu.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookingPopup from '../components/BookingPopup.astro';
-import LayoutOptions from '../components/LayoutOptions.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -33,11 +32,11 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
-    <!-- Layout proposal only: remove with LayoutOptions once Corey picks. -->
+    <!-- Layout proposal only (About page): remove with LayoutOptions once Corey picks. -->
     <script is:inline>
       (() => {
         const picked = new URLSearchParams(location.search).get('option');
-        if (picked === 'a' || picked === 'b') sessionStorage.setItem('layout-option', picked);
+        if (picked && /^[a-d]$/.test(picked)) sessionStorage.setItem('layout-option', picked);
         document.documentElement.dataset.option = sessionStorage.getItem('layout-option') ?? 'a';
       })();
     </script>
@@ -57,7 +56,6 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     </main>
     <SiteFooter />
     <BookingPopup />
-    <LayoutOptions />
   </body>
 </html>
 
@@ -103,13 +101,6 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
   main {
     max-width: calc(var(--layout-max-width) + 2 * var(--layout-gutter));
     margin: 0 auto;
-    padding: var(--space-6) var(--layout-gutter) var(--space-8);
-  }
-
-  @media (--bp-desktop) {
-    main {
-      padding-top: var(--space-8);
-      padding-bottom: 4rem;
-    }
+    padding: var(--space-block) var(--layout-gutter) var(--space-section);
   }
 </style>
