@@ -40,7 +40,7 @@ Each piece page has exactly one button, chosen by `availability`:
 |---|---|---|---|
 | `studio` | Available in the studio | Schedule studio visit | `/book`, carrying the piece |
 | `co-op` | Available at the co-op | See at Atlantic Beach Arts Market | `/find-it#co-op` |
-| `example` | Example of my work | Ask about one like this | `/book`, carrying the piece |
+| `example` | Example of my work | TODO make CTA (placeholder until Jill decides) | `/book`, carrying the piece |
 
 When a piece sells, change it to `example` so it stays in the gallery as an example of her work.
 
