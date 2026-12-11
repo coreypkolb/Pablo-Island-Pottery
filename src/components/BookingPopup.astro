@@ -62,7 +62,15 @@ import { CAL_EMBED_SCRIPT, CAL_IS_DEMO, CAL_ORIGIN } from '../lib/booking';
       cal.loaded = true;
     }
     cal('init', { origin });
-    cal('ui', { theme: 'light', cssVarsPerTheme: { light } });
+    cal('ui', {
+      theme: 'light',
+      // Same colors for both, so a phone in dark mode still gets the
+      // site's light palette.
+      cssVarsPerTheme: { light, dark: light },
+      // On iPhone (Chrome, i.e. WebKit) the page behind showed through the
+      // pop-up (Corey, 2026-12-11). Give the calendar a solid background.
+      styles: { body: { background: light['cal-bg'] } },
+    });
 
     // Once Cal.com's script is here, a click opens the pop-up instead of
     // following the link. If it never loads, the link still works.
