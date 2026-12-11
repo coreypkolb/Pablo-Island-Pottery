@@ -3,6 +3,7 @@
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { RESERVED_SLUGS } from '../content.config';
+import { bookingLink } from './booking';
 import { CO_OP } from './places';
 
 export type Piece = CollectionEntry<'pieces'>;
@@ -87,18 +88,18 @@ export const AVAILABILITY_LABEL: Record<Availability, string> = {
  * The one next step on a piece page, decided by where the piece is.
  * Corey's direction (2026-12-10): one primary button, nothing competing.
  */
-export function nextStep(piece: Piece): { label: string; href: string; note: string } {
+export function nextStep(piece: Piece): { label: string; link: Record<string, string>; note: string } {
   switch (piece.data.availability) {
     case 'studio':
       return {
         label: 'Schedule studio visit',
-        href: bookHref(piece),
+        link: bookPiece(piece),
         note: 'No online checkout. Pick a time to see it and buy it in person at Jill’s studio in Neptune Beach.',
       };
     case 'co-op':
       return {
         label: `See at ${CO_OP.name}`,
-        href: '/find-it#co-op',
+        link: { href: '/find-it#co-op' },
         note: `No online checkout. It’s on the shelf at ${CO_OP.name}, open every day.`,
       };
     case 'example':
@@ -106,16 +107,16 @@ export function nextStep(piece: Piece): { label: string; href: string; note: str
       // what someone should do about a piece that isn't for sale.
       return {
         label: 'TODO make CTA',
-        href: bookHref(piece),
+        link: bookPiece(piece),
         note: '[TODO: decide with Jill what the next step is for a piece that isn’t for sale.]',
       };
   }
 }
 
 /**
- * Link to the booking page that carries the piece along, so Jill knows
- * which piece the visitor means.
+ * Booking pop-up for a piece, with the piece filled into the booking notes
+ * so Jill knows which one the visitor means.
  */
-export function bookHref(piece: Piece): string {
-  return `/book?piece=${encodeURIComponent(piece.id)}`;
+function bookPiece(piece: Piece) {
+  return bookingLink(`Asking about: ${piece.data.name}`);
 }

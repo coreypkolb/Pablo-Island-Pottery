@@ -5,6 +5,7 @@
  */
 import { Font } from 'astro:assets';
 import SiteMenu from '../components/SiteMenu.astro';
+import BookingPopup from '../components/BookingPopup.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -43,6 +44,7 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     <main id="main">
       <slot />
     </main>
+    <BookingPopup />
   </body>
 </html>
 

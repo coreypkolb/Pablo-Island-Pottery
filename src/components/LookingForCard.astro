@@ -1,4 +1,6 @@
 ---
+import { bookingLink } from '../lib/booking';
+
 /** Closing card on the gallery: a next step for people who can't find the piece they saw. */
 ---
 
@@ -8,7 +10,7 @@
     Book a short call or studio visit and tell Jill what you saw. She can tell you if it's still
     available, or make something like it.
   </p>
-  <a class="button button-primary" href="/book">Ask Jill</a>
+  <a class="button button-primary" {...bookingLink()}>Ask Jill</a>
 </aside>
 
 <style>

@@ -1,0 +1,88 @@
+---
+/**
+ * Turns every booking button on the page (anything with data-cal-link, see
+ * src/lib/booking.ts) into a Cal.com pop-up, themed with the site's tokens.
+ * Included once, in BaseLayout.
+ */
+import { CAL_EMBED_SCRIPT, CAL_IS_DEMO, CAL_ORIGIN } from '../lib/booking';
+---
+
+{
+  CAL_IS_DEMO && (
+    <p class="demo-note ui-text" role="note">
+      Preview: booking buttons open a Cal.com demo calendar, not Jill’s. Please don’t book a time.
+    </p>
+  )
+}
+
+<script is:inline type="application/json" id="cal-settings" set:html={JSON.stringify({ script: CAL_EMBED_SCRIPT, origin: CAL_ORIGIN })} />
+
+<script>
+  type CalFn = ((...args: unknown[]) => void) & { q?: unknown[][]; ns?: object; loaded?: boolean };
+
+  // Site token -> Cal.com variable. Read from the page at run time so the
+  // pop-up follows tokens.css; the pop-up is an iframe and can't see them.
+  const THEME: Record<string, string> = {
+    'cal-brand': '--color-accent',
+    'cal-brand-emphasis': '--color-link',
+    'cal-brand-text': '--color-text-on-accent',
+    'cal-text': '--color-text',
+    'cal-text-emphasis': '--color-text',
+    'cal-text-subtle': '--color-text-muted',
+    'cal-text-muted': '--color-text-muted',
+    'cal-bg': '--color-background',
+    'cal-bg-subtle': '--color-surface',
+    'cal-bg-muted': '--color-surface',
+    'cal-bg-emphasis': '--color-selected',
+    'cal-border-subtle': '--color-border',
+    radius: '--radius-medium',
+  };
+
+  const buttons = document.querySelectorAll<HTMLAnchorElement>('a[data-cal-link]');
+  if (buttons.length > 0) {
+    const { script, origin } = JSON.parse(document.getElementById('cal-settings')!.textContent!);
+    const root = getComputedStyle(document.documentElement);
+    const light = Object.fromEntries(
+      Object.entries(THEME).map(([cal, token]) => [cal, root.getPropertyValue(token).trim()]),
+    );
+
+    // Cal.com's loader, shortened: calls queue until their script arrives.
+    // Docs: https://cal.com/docs/developing/guides/embeds/customize-embed-css-variables
+    const w = window as unknown as { Cal?: CalFn };
+    const cal: CalFn = (w.Cal ??= Object.assign((...args: unknown[]) => void cal.q!.push(args), {
+      q: [] as unknown[][],
+      ns: {},
+    }));
+    let ready = false;
+    if (!cal.loaded) {
+      const tag = document.createElement('script');
+      tag.src = script;
+      tag.onload = () => (ready = true);
+      document.head.appendChild(tag);
+      cal.loaded = true;
+    }
+    cal('init', { origin });
+    cal('ui', { theme: 'light', cssVarsPerTheme: { light } });
+
+    // Once Cal.com's script is here, a click opens the pop-up instead of
+    // following the link. If it never loads, the link still works.
+    buttons.forEach((button) =>
+      button.addEventListener('click', (event) => {
+        if (ready) event.preventDefault();
+      }),
+    );
+  }
+</script>
+
+<style>
+  .demo-note {
+    position: sticky;
+    bottom: 0;
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-surface-inverse);
+    color: var(--color-text-on-inverse);
+    font-size: var(--font-size-small);
+    text-align: center;
+  }
+</style>

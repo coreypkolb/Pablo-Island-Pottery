@@ -38,9 +38,9 @@ Each piece page has exactly one button, chosen by `availability`:
 
 | `availability` | Tag | Button | Goes to |
 |---|---|---|---|
-| `studio` | Available in the studio | Schedule studio visit | `/book`, carrying the piece |
+| `studio` | Available in the studio | Schedule studio visit | Booking pop-up, with the piece in the notes |
 | `co-op` | Available at the co-op | See at Atlantic Beach Arts Market | `/find-it#co-op` |
-| `example` | Example of my work | TODO make CTA (placeholder until Jill decides) | `/book`, carrying the piece |
+| `example` | Example of my work | TODO make CTA (placeholder until Jill decides) | Booking pop-up, with the piece in the notes |
 
 When a piece sells, change it to `example` so it stays in the gallery as an example of her work.
 

@@ -4,7 +4,7 @@
  *
  * Why not a bottom tab bar: tab bars are a native-app pattern and force an
  * icon onto every destination. "Find it" and "About" have no honest icon.
- * Text links can say exactly where they go ("Where to find it", "Book a visit").
+ * Text links can say exactly where they go ("Where to find it", "About Jill").
  *
  * Works without JavaScript: the links simply show. With JavaScript, the list
  * is hidden until the button is pressed.
@@ -14,7 +14,6 @@ const items = [
   { href: '/work', label: 'The work' },
   { href: '/find-it', label: 'Where to find it' },
   { href: '/about', label: 'About Jill' },
-  { href: '/book', label: 'Book a visit' },
 ];
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';

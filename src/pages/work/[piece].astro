@@ -44,7 +44,7 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
   </div>
 
   <div class="next-steps">
-    <a class="button button-primary" href={step.href}>{step.label}</a>
+    <a class="button button-primary" {...step.link}>{step.label}</a>
     <p class="fine-print ui-text">{step.note}</p>
   </div>
 
