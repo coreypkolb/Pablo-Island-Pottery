@@ -1,6 +1,6 @@
 # Market dates
 
-Each file here is one day Jill has a booth at a market or fair. The "Where to find it" page (`/find-it`) lists the ones that haven't happened yet, soonest first. When there are none, the page says so and points people to the co-op instead of showing an empty calendar.
+Each file here is one day Jill has a booth at a market or fair. The "Where to find it" page (`/find-it`) lists the ones that haven't happened yet, soonest first. When there are none, the market card doesn't show at all, so the page has just the co-op and the studio.
 
 **Every file here now is a placeholder.** Anything in `[brackets]` is waiting on Jill. Delete these and add real ones.
 

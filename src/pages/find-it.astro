@@ -43,59 +43,51 @@ const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next
       </div>
     </section>
 
-    <section id="markets" class="place" aria-labelledby="markets-heading">
-      {
-        next ? (
-          <>
-            <p class="tag tag-strong ui-text">
-              <span class="visually-hidden">Next market: </span>
-              <span aria-hidden="true">Next: </span>
-              {shortDate(next)}
-            </p>
-            <h2 id="markets-heading">{boothName}</h2>
-            <p class="details ui-text">
-              {longDate(next)}
-              {next.data.hours && ` · ${next.data.hours}`}
-              <br />
-              {next.data.place}, {next.data.city}
-            </p>
-            <p class="usually ui-text">Usually here: [vases, cake stands, larger pieces]</p>
-            <div class="actions">
-              <a
-                class="button button-secondary"
-                href={directionsHref(`${next.data.place}, ${next.data.city}, FL`)}
-              >
-                Directions
-              </a>
-              <a class="button button-secondary" href={calendarHref(next)} download>
-                Add to calendar
-              </a>
+    {
+      /* Only when Jill has a market date coming up. Otherwise the page shows
+         just the co-op and the studio (Corey, 2026-12-11). */
+      next && (
+        <section id="markets" class="place" aria-labelledby="markets-heading">
+          <p class="tag tag-strong ui-text">
+            <span class="visually-hidden">Next market: </span>
+            <span aria-hidden="true">Next: </span>
+            {shortDate(next)}
+          </p>
+          <h2 id="markets-heading">{boothName}</h2>
+          <p class="details ui-text">
+            {longDate(next)}
+            {next.data.hours && ` · ${next.data.hours}`}
+            <br />
+            {next.data.place}, {next.data.city}
+          </p>
+          <p class="usually ui-text">Usually here: [vases, cake stands, larger pieces]</p>
+          <div class="actions">
+            <a
+              class="button button-secondary"
+              href={directionsHref(`${next.data.place}, ${next.data.city}, FL`)}
+            >
+              Directions
+            </a>
+            <a class="button button-secondary" href={calendarHref(next)} download>
+              Add to calendar
+            </a>
+          </div>
+          {later.length > 0 && (
+            <div class="later">
+              <h3>More market dates</h3>
+              <ul>
+                {later.map((d) => (
+                  <li>
+                    {shortDate(d)} · {d.data.market}
+                    {d.data.booth && `, booth ${d.data.booth}`}
+                  </li>
+                ))}
+              </ul>
             </div>
-            {later.length > 0 && (
-              <div class="later">
-                <h3>More market dates</h3>
-                <ul>
-                  {later.map((d) => (
-                    <li>
-                      {shortDate(d)} · {d.data.market}
-                      {d.data.booth && `, booth ${d.data.booth}`}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </>
-        ) : (
-          <>
-            <p class="tag ui-text">No dates right now</p>
-            <h2 id="markets-heading">Market booth</h2>
-            <p class="details ui-text">
-              Jill doesn’t have a market date coming up. Her work is at {CO_OP.name} every day.
-            </p>
-          </>
-        )
-      }
-    </section>
+          )}
+        </section>
+      )
+    }
 
     <section id="studio" class="place" aria-labelledby="studio-heading">
       <p class="tag ui-text">By appointment</p>
