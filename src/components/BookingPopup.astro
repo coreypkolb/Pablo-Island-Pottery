@@ -1,19 +1,31 @@
 ---
 /**
- * Turns every booking button on the page (anything with data-cal-link, see
- * src/lib/booking.ts) into a Cal.com pop-up, themed with the site's tokens.
+ * The booking pop-up. Every booking button on the page (anything with
+ * data-booking-link, see src/lib/booking.ts) opens this dialog, and the
+ * Cal.com calendar loads inside it.
+ *
+ * Why our own dialog and not Cal.com's pop-up: on iPhone, Cal.com's pop-up
+ * let the page behind show through, so the calendar was unreadable (Corey,
+ * 2026-12-11). Here the solid surface is ours, and the calendar sits on it.
  * Included once, in BaseLayout.
  */
 import { CAL_EMBED_SCRIPT, CAL_IS_DEMO, CAL_ORIGIN } from '../lib/booking';
 ---
 
-{
-  CAL_IS_DEMO && (
-    <p class="demo-note ui-text" role="note">
-      Preview: booking buttons open a Cal.com demo calendar, not Jill’s. Please don’t book a time.
-    </p>
-  )
-}
+<dialog class="booking" aria-labelledby="booking-heading">
+  <div class="booking-header">
+    <h2 id="booking-heading">Book a visit</h2>
+    <button type="button" class="button button-secondary close" data-booking-close>Close</button>
+  </div>
+  {
+    CAL_IS_DEMO && (
+      <p class="demo-note ui-text" role="note">
+        Demo calendar from Cal.com, not Jill’s. Please don’t book a time.
+      </p>
+    )
+  }
+  <div id="booking-calendar" class="calendar"></div>
+</dialog>
 
 <script is:inline type="application/json" id="cal-settings" set:html={JSON.stringify({ script: CAL_EMBED_SCRIPT, origin: CAL_ORIGIN })} />
 
@@ -21,7 +33,7 @@ import { CAL_EMBED_SCRIPT, CAL_IS_DEMO, CAL_ORIGIN } from '../lib/booking';
   type CalFn = ((...args: unknown[]) => void) & { q?: unknown[][]; ns?: object; loaded?: boolean };
 
   // Site token -> Cal.com variable. Read from the page at run time so the
-  // pop-up follows tokens.css; the pop-up is an iframe and can't see them.
+  // calendar follows tokens.css; it's an iframe and can't see them.
   const THEME: Record<string, string> = {
     'cal-brand': '--color-accent',
     'cal-brand-emphasis': '--color-link',
@@ -38,8 +50,11 @@ import { CAL_EMBED_SCRIPT, CAL_IS_DEMO, CAL_ORIGIN } from '../lib/booking';
     radius: '--radius-medium',
   };
 
-  const buttons = document.querySelectorAll<HTMLAnchorElement>('a[data-cal-link]');
-  if (buttons.length > 0) {
+  const buttons = document.querySelectorAll<HTMLAnchorElement>('a[data-booking-link]');
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.booking');
+  const calendar = document.getElementById('booking-calendar');
+
+  if (buttons.length > 0 && dialog && calendar && 'showModal' in dialog) {
     const { script, origin } = JSON.parse(document.getElementById('cal-settings')!.textContent!);
     const root = getComputedStyle(document.documentElement);
     const light = Object.fromEntries(
@@ -47,7 +62,7 @@ import { CAL_EMBED_SCRIPT, CAL_IS_DEMO, CAL_ORIGIN } from '../lib/booking';
     );
 
     // Cal.com's loader, shortened: calls queue until their script arrives.
-    // Docs: https://cal.com/docs/developing/guides/embeds/customize-embed-css-variables
+    // Docs: https://cal.com/help/embedding/embed-instructions
     const w = window as unknown as { Cal?: CalFn };
     const cal: CalFn = (w.Cal ??= Object.assign((...args: unknown[]) => void cal.q!.push(args), {
       q: [] as unknown[][],
@@ -62,35 +77,102 @@ import { CAL_EMBED_SCRIPT, CAL_IS_DEMO, CAL_ORIGIN } from '../lib/booking';
       cal.loaded = true;
     }
     cal('init', { origin });
-    cal('ui', {
-      theme: 'light',
-      // Same colors for both, so a phone in dark mode still gets the
-      // site's light palette.
-      cssVarsPerTheme: { light, dark: light },
-      // On iPhone (Chrome, i.e. WebKit) the page behind showed through the
-      // pop-up (Corey, 2026-12-11). Give the calendar a solid background.
-      styles: { body: { background: light['cal-bg'] } },
-    });
+    // Same colors for both themes, so a phone in dark mode still gets the
+    // site's light palette.
+    cal('ui', { theme: 'light', cssVarsPerTheme: { light, dark: light } });
 
-    // Once Cal.com's script is here, a click opens the pop-up instead of
-    // following the link. If it never loads, the link still works.
     buttons.forEach((button) =>
       button.addEventListener('click', (event) => {
-        if (ready) event.preventDefault();
+        // If Cal.com's script never loaded, let the link open cal.com instead.
+        if (!ready) return;
+        event.preventDefault();
+        // Open first: Cal.com sizes the calendar to its box, and a closed
+        // dialog has no width. A fresh calendar each time, so the notes
+        // match this button's piece.
+        dialog.showModal();
+        calendar.replaceChildren();
+        cal('inline', {
+          elementOrSelector: '#booking-calendar',
+          calLink: button.dataset.bookingLink,
+          config: JSON.parse(button.dataset.bookingConfig ?? '{}'),
+        });
       }),
     );
+
+    dialog.querySelector('[data-booking-close]')!.addEventListener('click', () => dialog.close());
+    // Tapping the dimmed area outside the dialog closes it too.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
   }
 </script>
 
 <style>
+  /* Full screen on a phone, a centered card on bigger screens. The solid
+     background is the point: the calendar sits on our surface. */
+  .booking {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  @media (min-width: 48rem) {
+    .booking {
+      width: min(56rem, calc(100% - 2 * var(--space-8)));
+      height: min(48rem, calc(100% - 2 * var(--space-8)));
+      margin: auto;
+      border-radius: var(--radius-medium);
+    }
+  }
+
+  .booking::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  .booking[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .booking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .booking-header h2 {
+    margin: 0;
+    font-size: var(--font-size-title);
+  }
+
+  .close {
+    padding-inline: var(--space-4);
+    background: none;
+    font-family: var(--font-family-ui);
+    font-size: var(--font-size-body);
+    cursor: pointer;
+  }
+
   .demo-note {
-    position: sticky;
-    bottom: 0;
     margin: 0;
     padding: var(--space-2) var(--space-4);
     background: var(--color-surface-inverse);
     color: var(--color-text-on-inverse);
     font-size: var(--font-size-small);
-    text-align: center;
+  }
+
+  .calendar {
+    flex: 1;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
   }
 </style>
