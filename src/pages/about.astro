@@ -5,28 +5,29 @@
  *
  * The story and the making steps are Jill's own words from the Philosophy
  * page on her old site (pabloislandpottery.com/philosophy), split up so a
- * phone reader can scan them. Don't rewrite them without Jill.
+ * phone reader can scan them. Shifted from third to first person (Corey,
+ * 2026-12-11) with her wording kept. Don't rewrite them without Jill.
  * Care answers are not written yet: they stay [bracketed] until Jill gives them.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { bookingLink } from '../lib/booking';
 
-// Each step is one part of her Philosophy page, word for word.
+// Each step is one part of her Philosophy page, in her words, first person.
 const steps = [
   {
     title: 'Thrown on the wheel',
     photo: '[Photo: Jill throwing a vase on the wheel]',
-    text: "Most of Jill’s work is formed by throwing on a potter's wheel. Her forms tend to follow classic lines with either painted or sculptural additions.",
+    text: "Most of my work is formed by throwing on a potter's wheel. My forms tend to follow classic lines with either painted or sculptural additions.",
   },
   {
     title: 'Shaped by hand',
     photo: '[Photo: pressing texture into a hand-built tray]',
-    text: 'Recently Jill has been exploring using texture in her hand built trays, bowls, and mugs.',
+    text: 'Recently I’ve been exploring using texture in my hand built trays, bowls, and mugs.',
   },
   {
     title: 'Glazed to glow',
     photo: '[Photo: porcelain glowing in direct light]',
-    text: 'The glazes she selects are designed to enhance both the form and the design. This also benefits the translucent nature of her porcelain, allowing it to glow when in direct light.',
+    text: 'The glazes I select are designed to enhance both the form and the design. This also benefits the translucent nature of my porcelain, allowing it to glow when in direct light.',
   },
 ];
 
@@ -41,7 +42,7 @@ const care = [
 
 <BaseLayout
   title="About Jill"
-  description="Jill Kolb makes sea-inspired porcelain in Neptune Beach, Florida. How she makes it, and how to care for it."
+  description="I’m Jill Kolb, and I make sea-inspired porcelain in Neptune Beach, Florida. How I make it, and how to care for it."
 >
   <div class="photo-placeholder portrait ui-text" role="img" aria-label="Placeholder for a photo of Jill at the wheel">
     [Photo: Jill at the wheel in her studio]
@@ -50,25 +51,25 @@ const care = [
   <section class="story" aria-labelledby="about-heading">
     <h1 id="about-heading">Hello, I’m Jill. I’m Pablo Island Pottery.</h1>
     <p>
-      Jill Kolb is a potter who lives in Neptune Beach. Jill graduated from the University of Florida with a
-      BFA in Fine Arts. In college, she specialized in all forms of pottery, but with a focus on porcelain and
+      I’m a potter who lives in Neptune Beach. I graduated from the University of Florida with a
+      BFA in Fine Arts. In college, I specialized in all forms of pottery, but with a focus on porcelain and
       its translucent qualities.
     </p>
     <p>
-      Life has a way of changing the best laid plans and, after staying home to raise her children and continue
-      producing pottery on a small scale, Jill entered the world of education. Working with children with special
-      needs and later as an academic coach, Jill taught for 25 years, both in Florida and Massachusetts. After
-      retiring from teaching in 2017, Jill returned to her first love; pottery!
+      Life has a way of changing the best laid plans and, after staying home to raise my children and continue
+      producing pottery on a small scale, I entered the world of education. Working with children with special
+      needs and later as an academic coach, I taught for 25 years, both in Florida and Massachusetts. After
+      retiring from teaching in 2017, I returned to my first love; pottery!
     </p>
     <p>
-      For the majority of Jill’s adult life, she has lived within a half mile of the ocean. The themes in her work
-      reflect her connection to both the sea and the creatures who make their homes there. Still working in
-      porcelain, she translates her understanding of sea life into decorative and functional pieces of art.
+      For the majority of my adult life, I have lived within a half mile of the ocean. The themes in my work
+      reflect my connection to both the sea and the creatures who make their homes there. Still working in
+      porcelain, I translate my understanding of sea life into decorative and functional pieces of art.
     </p>
   </section>
 
   <section aria-labelledby="making-heading">
-    <h2 id="making-heading">How she makes it</h2>
+    <h2 id="making-heading">How I make it</h2>
     <ol class="steps">
       {
         steps.map((step) => (
@@ -88,7 +89,7 @@ const care = [
 
   <section aria-labelledby="care-heading">
     <h2 id="care-heading">Caring for your pottery</h2>
-    <p class="care-intro ui-text">The questions people ask at the booth.</p>
+    <p class="care-intro ui-text">The questions people ask me at the booth.</p>
     <div class="care">
       {
         care.map((question) => (
@@ -102,7 +103,7 @@ const care = [
   </section>
 
   <section class="visit" aria-labelledby="visit-heading">
-    <h2 id="visit-heading">Want to see the studio?</h2>
+    <h2 id="visit-heading">Want to see my studio?</h2>
     <p>Visits are by appointment in Neptune Beach.</p>
     <a class="button button-primary" {...bookingLink()}>Schedule studio visit</a>
   </section>
@@ -144,7 +145,7 @@ const care = [
     aspect-ratio: 6 / 5;
   }
 
-  /* How she makes it: photo beside a short step, like the wireframe. */
+  /* How I make it: photo beside a short step, like the wireframe. */
   .steps {
     display: grid;
     gap: var(--space-4);
