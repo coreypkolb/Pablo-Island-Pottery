@@ -44,6 +44,8 @@ const care = [
   title="About Jill"
   description="I’m Jill Kolb, and I make sea-inspired porcelain in Neptune Beach, Florida. How I make it, and how to care for it."
 >
+  <div class="about">
+  <div class="intro">
   <div class="photo-placeholder portrait ui-text" role="img" aria-label="Placeholder for a photo of Jill at the wheel">
     [Photo: Jill at the wheel in her studio]
   </div>
@@ -67,8 +69,9 @@ const care = [
       porcelain, I translate my understanding of sea life into decorative and functional pieces of art.
     </p>
   </section>
+  </div>
 
-  <section aria-labelledby="making-heading">
+  <section class="making" aria-labelledby="making-heading">
     <h2 id="making-heading">How I make it</h2>
     <ol class="steps">
       {
@@ -87,7 +90,8 @@ const care = [
     </ol>
   </section>
 
-  <section aria-labelledby="care-heading">
+  <div class="closing">
+  <section class="care-section" aria-labelledby="care-heading">
     <h2 id="care-heading">Caring for your pottery</h2>
     <p class="care-intro ui-text">The questions people ask me at the booth.</p>
     <div class="care">
@@ -107,25 +111,27 @@ const care = [
     <p>Visits are by appointment in Neptune Beach.</p>
     <a class="button button-primary" {...bookingLink()}>Schedule studio visit</a>
   </section>
+  </div>
+  </div>
 </BaseLayout>
 
 <style>
   section {
-    margin-top: var(--space-8);
+    margin-top: var(--space-section);
   }
 
   .story {
-    margin-top: var(--space-6);
+    margin-top: var(--space-block);
   }
 
   h1 {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-after-heading);
     font-size: var(--font-size-headline);
     line-height: var(--line-height-tight);
   }
 
   h2 {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-after-heading);
     font-size: var(--font-size-title);
   }
 
@@ -231,6 +237,92 @@ const care = [
   }
 
   .visit h2 {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-after-heading);
+  }
+
+  /* ---- Larger screens ---- */
+
+  @media (--bp-tablet) {
+    /* Bigger step photos, still beside their words. */
+    .step {
+      grid-template-columns: 9rem 1fr;
+      gap: var(--layout-gap);
+    }
+
+    .visit {
+      padding: var(--space-6);
+    }
+  }
+
+  /* Desktop (Corey, 2026-12-11): Jill's photo beside her story, then
+     "How I make it" as one row per step, photo and words alternating sides.
+     Then the care questions beside the studio card (Corey, 2026-12-11;
+     Corey will explore other About ideas in Figma). */
+  @media (--bp-desktop) {
+    .intro {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: var(--layout-gap);
+      align-items: start;
+    }
+
+    .portrait {
+      position: sticky;
+      top: var(--space-6);
+      aspect-ratio: 4 / 5;
+    }
+
+    .story {
+      margin-top: 0;
+    }
+
+    /* Steps: numbered, since it's a process in order. Any number of steps
+       works; each new one adds a row. */
+    .steps {
+      gap: var(--space-section);
+      counter-reset: step;
+    }
+
+    .step {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--layout-gap);
+      align-items: center;
+    }
+
+    .step:nth-child(even) .thumb {
+      order: 2;
+    }
+
+    .thumb {
+      aspect-ratio: 3 / 2;
+      border-radius: var(--radius-medium);
+    }
+
+    .step h3 {
+      margin-bottom: var(--space-after-heading);
+      font-size: var(--font-size-title);
+    }
+
+    .step h3::before {
+      counter-increment: step;
+      content: counter(step) '. ';
+      color: var(--color-text-muted);
+    }
+
+    .closing {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--layout-gap);
+      align-items: start;
+      margin-top: var(--space-section);
+    }
+
+    .closing > section {
+      margin-top: 0;
+    }
+
+    .visit {
+      padding: var(--space-6);
+    }
   }
 </style>

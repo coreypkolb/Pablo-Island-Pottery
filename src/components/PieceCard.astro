@@ -25,7 +25,7 @@ const meta = metaLine(piece);
     src={photo.src}
     alt={photo.alt}
     widths={[320, 480, 640]}
-    sizes="(min-width: 40rem) 304px, calc(50vw - 1.5rem)"
+    sizes="(min-width: 75rem) 264px, (min-width: 64rem) 23vw, (min-width: 48rem) 30vw, calc(50vw - 1.5rem)"
     loading="lazy"
   />
   <Heading class="name"><a href={pieceHref(piece)}>{piece.data.name}</a></Heading>
@@ -37,7 +37,7 @@ const meta = metaLine(piece);
   .piece-card {
     position: relative;
     break-inside: avoid; /* keep a card whole inside its masonry column */
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--layout-gap);
     border-radius: var(--radius-medium);
   }
 

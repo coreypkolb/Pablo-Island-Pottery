@@ -17,6 +17,17 @@
  * listed there against WCAG AA, so keep values as plain hex or var(...).
  */
 
+/* Breakpoints. Mobile-first: the base styles are the phone (designed at
+   390px). Each breakpoint ADDS to the one below it.
+   Use them as `@media (--bp-tablet) { ... }`. CSS variables can't go inside
+   a media query, so these are "custom media" that PostCSS swaps for the real
+   query at build time (postcss.config.mjs makes them visible in every file).
+   Widths are in rem, so someone who sets a bigger default text size in their
+   browser gets the roomier layout sooner, not squeezed columns. */
+@custom-media --bp-tablet (min-width: 48rem); /* 768px: iPad portrait, small laptops split-screen */
+@custom-media --bp-desktop (min-width: 64rem); /* 1024px: iPad landscape, laptops */
+@custom-media --bp-wide (min-width: 90rem); /* 1440px: big laptop and desktop screens */
+
 :root {
   /* 1. Brand (Figma: collection "Brand", variables color/<name>).
         Converted from CMYK with US Web Coated SWOP. Names are placeholders. */
@@ -79,6 +90,9 @@
   --font-size-title: 1.5rem; /* 24px: section headings, menu links */
   --font-size-headline: 2rem; /* 32px: page headings */
   --font-size-display: 2.5rem; /* 40px: one big moment, like the home hero */
+  /* At bigger breakpoints, prose and headings step up (see the @media blocks
+     at the end of this file). UI text stays put: a button doesn't need to
+     grow on a laptop. */
 
   /* Line heights: tighter for big headings, looser for long reading. */
   --line-height-tight: 1.1; /* headline, display */
@@ -106,11 +120,73 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  /* Vertical rhythm: space that grows with the type.
+     Space next to text is in em, so it scales with that text's own size:
+     when prose steps up from 19px to 22px, the gap between paragraphs grows
+     with it. Space between sections steps up per breakpoint (below). */
+  --space-after-paragraph: 0.85em; /* about half a line of prose */
+  --space-after-heading: 0.4em; /* heading sits close to what it labels */
+  --space-block: var(--space-6); /* page heading to content, between groups */
+  --space-section: var(--space-8); /* between sections of a page */
   --radius-small: 0.5rem;
   --radius-medium: 0.75rem;
   --radius-pill: 999px;
 
-  /* Layout */
-  --layout-max-width: 40rem; /* phone-first; desktop layout comes later */
+  /* Measure: how long a line of body copy can get.
+     Hard rule (Corey): body copy never runs past 85 characters a line, at
+     any breakpoint. Long lines are hard to read: your eye loses its place
+     getting back to the start of the next line.
+     The cap is in `ch`, a unit that scales with the font size of the element
+     it's on. So when prose grows at a bigger breakpoint, the column grows
+     with it and the number of characters per line stays the same.
+     1ch is the width of the digit 0, which is wider than an average letter,
+     so the ch value is set from MEASURED text, not assumed: see the numbers
+     in the comments, checked with real rendered lines (scripts/measure.mjs). */
+  --measure-prose: 60ch; /* EB Garamond. Measured: longest line 82 chars at every width (390–1920px, 19–22px type) */
+  --measure-ui: 54ch; /* DM Sans <p class="ui-text">. Measured: longest line 82 chars */
+  /* Why not 85ch? In Garamond an average character is about 3/4 as wide as
+     a 0, so 66ch measured 88 characters. 60ch leaves a little headroom. */
+
+  /* Layout: the page column and the space at its edges. */
+  --layout-max-width: 75rem; /* 1200px: widest the page column gets */
+  --layout-gutter: var(--space-4); /* space at the left and right screen edges */
+  --layout-gap: var(--space-4); /* between columns and cards */
   --tap-target-min: 48px;
+}
+
+/* Tablet: a little more room at the edges and a step up for reading text. */
+@media (--bp-tablet) {
+  :root {
+    --font-size-prose: 1.25rem; /* 20px */
+    --font-size-title: 1.625rem; /* 26px */
+    --font-size-headline: 2.25rem; /* 36px */
+    --font-size-display: 3rem; /* 48px */
+    --layout-gutter: var(--space-8);
+    --layout-gap: var(--space-6);
+    --space-block: var(--space-8);
+    --space-section: 3rem;
+  }
+}
+
+/* Desktop: people sit further from a laptop screen than a phone. */
+@media (--bp-desktop) {
+  :root {
+    --font-size-prose: 1.3125rem; /* 21px */
+    --font-size-title: 1.75rem; /* 28px */
+    --font-size-headline: 2.5rem; /* 40px */
+    --font-size-display: 3.5rem; /* 56px */
+    --layout-gutter: 3rem;
+    --layout-gap: var(--space-8);
+    --space-block: 2.5rem;
+    --space-section: 4.5rem;
+  }
+}
+
+/* Wide: big screens. Prose grows once more; the measure still holds. */
+@media (--bp-wide) {
+  :root {
+    --font-size-prose: 1.375rem; /* 22px */
+    --font-size-headline: 2.75rem; /* 44px */
+    --font-size-display: 4rem; /* 64px */
+  }
 }

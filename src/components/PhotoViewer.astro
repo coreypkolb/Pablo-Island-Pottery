@@ -26,7 +26,7 @@ const hasChoices = photos.length > 1;
             src={photo.src}
             alt={photo.alt}
             widths={[400, 800, 1200]}
-            sizes="(min-width: 40rem) 608px, calc(100vw - 2rem)"
+            sizes="(min-width: 75rem) 680px, (min-width: 64rem) 55vw, calc(100vw - 4rem)"
             loading={i === 0 ? 'eager' : 'lazy'}
             fetchpriority={i === 0 ? 'high' : undefined}
           />
@@ -100,6 +100,14 @@ const hasChoices = photos.length > 1;
     height: auto;
     max-height: 75vh;
     margin: 0 auto;
+  }
+
+  /* Desktop: the photo sits beside the details, so it can use nearly the
+     full screen height (minus the header and a little air). */
+  @media (--bp-desktop) {
+    .photos img {
+      max-height: calc(100vh - 12rem);
+    }
     border-radius: var(--radius-medium);
     background: var(--color-surface);
   }

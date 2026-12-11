@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "measure": "node scripts/measure.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
@@ -19,6 +20,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@csstools/postcss-global-data": "^4.0.0",
+    "postcss-custom-media": "^12.0.4",
     "typescript": "^6.0.3"
   }
 }

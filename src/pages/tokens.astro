@@ -17,11 +17,25 @@ import {
 const tokens = parseColorTokens(tokensCss);
 
 // Type tokens, read straight from tokens.css so this page never drifts.
+// Base (phone) values only: the file's first :root block, before any @media.
+const baseCss = tokensCss.split(/\n@media\s*\(--bp-/)[0]!;
 const typeTokens = new Map(
-  [...tokensCss.matchAll(/(--(?:font|line-height|letter-spacing)-[\w-]+)\s*:\s*([^;]+);/g)].map(
+  [...baseCss.matchAll(/(--(?:font|line-height|letter-spacing)-[\w-]+)\s*:\s*([^;]+);/g)].map(
     (m) => [m[1]!, m[2]!.trim()] as const,
   ),
 );
+
+// Breakpoints and what changes at each, from the @custom-media lines and the
+// @media blocks in tokens.css.
+const breakpoints = [...tokensCss.matchAll(/@custom-media\s+--bp-([\w-]+)\s+\(min-width:\s*([\d.]+)rem\)/g)].map(
+  (m) => {
+    const name = m[1]!;
+    const block = tokensCss.split(`\n@media (--bp-${name}) {`)[1]?.split(/\n}\n/)[0] ?? '';
+    const sets = new Map([...block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((x) => [x[1]!, x[2]!.trim()] as const));
+    return { name, px: Math.round(parseFloat(m[2]!) * 16), sets };
+  },
+);
+const scaleColumns = [{ name: 'phone', px: 0, sets: new Map<string, string>() }, ...breakpoints];
 const typeGroup = (prefix: string) => [...typeTokens].filter(([name]) => name.startsWith(prefix));
 const toPx = (rem: string) => `${Math.round(parseFloat(rem) * 16 * 10) / 10}px`;
 
@@ -132,6 +146,56 @@ const grid = BRAND_TOKENS.map((fg) =>
         ))
       }
     </ul>
+
+    <h3>Sizes by screen width</h3>
+    <p class="note ui-text">
+      Reading text and headings step up on bigger screens; UI text stays the same. A dash means no
+      change from the column to its left.
+    </p>
+    <div class="table-scroll">
+      <table class="scale">
+        <thead>
+          <tr>
+            <th scope="col">Token</th>
+            {
+              scaleColumns.map((col) => (
+                <th scope="col">
+                  {col.name}
+                  <span class="scale-from">{col.px ? `${col.px}px and up` : 'from 0'}</span>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            sizes.map((size) => (
+              <tr>
+                <th scope="row">{size.name.replace('--font-size-', '')}</th>
+                {scaleColumns.map((col, i) => {
+                  const value = i === 0 ? size.value : col.sets.get(size.name);
+                  return <td>{value ? toPx(value) : '–'}</td>;
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Measure: 85 characters at most</h3>
+    <p class="note ui-text">
+      Body copy never runs past 85 characters a line, at any size. The cap is set in <code>ch</code>
+      (<code>--measure-prose</code>), so it grows with the type. Resize the window: this paragraph
+      stops getting wider while the type steps up. Checked with real rendered lines by{' '}
+      <code>scripts/measure.mjs</code>.
+    </p>
+    <p class="measure-specimen">
+      For the majority of my adult life, I have lived within a half mile of the ocean. The themes in
+      my work reflect my connection to both the sea and the creatures who make their homes there.
+      Still working in porcelain, I translate my understanding of sea life into decorative and
+      functional pieces of art. Most of my work is formed by throwing on a potter's wheel.
+    </p>
 
     <h3>Weights</h3>
     <ul class="token-row">
@@ -569,5 +633,34 @@ const grid = BRAND_TOKENS.map((fg) =>
 
   td.self {
     color: var(--color-text-muted);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .scale {
+    border-collapse: collapse;
+    font-size: var(--font-size-small);
+  }
+
+  .scale th,
+  .scale td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .scale-from {
+    display: block;
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-regular);
+  }
+
+  /* Shows where the measure stops the paragraph. */
+  .measure-specimen {
+    outline-offset: var(--space-2);
+    border-right: 2px dashed var(--color-border);
   }
 </style>

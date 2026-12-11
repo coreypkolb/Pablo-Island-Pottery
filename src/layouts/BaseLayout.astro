@@ -2,7 +2,7 @@
 /**
  * Page shell: header with the menu and site name, the page's content, then
  * the footer every page shares.
- * Mobile-first; designed at 390px wide.
+ * Mobile-first; designed at 390px wide. Breakpoints are in tokens.css.
  */
 import { Font } from 'astro:assets';
 import SiteMenu from '../components/SiteMenu.astro';
@@ -77,7 +77,8 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     justify-content: space-between;
     gap: var(--space-2);
     min-height: 4rem;
-    padding: var(--space-3) var(--space-4);
+    /* Full-width line, but the name and menu line up with the page column. */
+    padding: var(--space-3) max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2);
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -90,8 +91,8 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
   }
 
   main {
-    max-width: var(--layout-max-width);
+    max-width: calc(var(--layout-max-width) + 2 * var(--layout-gutter));
     margin: 0 auto;
-    padding: var(--space-6) var(--space-4) var(--space-8);
+    padding: var(--space-block) var(--layout-gutter) var(--space-section);
   }
 </style>

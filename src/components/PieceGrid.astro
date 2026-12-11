@@ -1,10 +1,14 @@
 ---
 /**
- * Two-column masonry. Each photo keeps its own shape, so columns have
- * different heights; CSS columns stack cards without gaps.
+ * Masonry: 2 columns on phones, 3 on tablets, 4 on desktops. Each photo keeps
+ * its own shape, so columns have different heights; CSS columns stack cards
+ * without gaps.
  *
- * Reading order runs down the left column, then the right. That's also the
+ * Reading order runs down the left column, then the next. That's also the
  * keyboard and screen reader order, so what you hear matches what you see.
+ *
+ * A parent can change the column count per breakpoint with
+ * --piece-grid-columns-tablet and --piece-grid-columns-desktop.
  */
 import PieceCard from './PieceCard.astro';
 import type { Piece } from '../lib/pieces';
@@ -38,4 +42,18 @@ const { pieces, label, headingLevel } = Astro.props;
   .piece-grid > div {
     break-inside: avoid;
   }
+
+  @media (--bp-tablet) {
+    .piece-grid {
+      columns: var(--piece-grid-columns-tablet, 3);
+      column-gap: var(--layout-gap);
+    }
+  }
+
+  @media (--bp-desktop) {
+    .piece-grid {
+      columns: var(--piece-grid-columns-desktop, 4);
+    }
+  }
+
 </style>
