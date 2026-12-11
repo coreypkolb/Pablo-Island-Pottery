@@ -1,24 +1,77 @@
 ---
+/**
+ * 06 Book (was "Ask Jill"). Studio visits and questions about a piece both
+ * go through booking (Corey, 2026-12-11).
+ *
+ * Piece pages link here as /book?piece=<slug>. The page names that piece and,
+ * once the calendar is live, puts it in the booking notes so Jill knows which
+ * piece the visitor means.
+ *
+ * The calendar is a placeholder until Jill has a Cal.com account: set
+ * CAL_LINK in src/lib/booking.ts to switch it on.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
 import { getPieces } from '../lib/pieces';
+import { CO_OP } from '../lib/places';
+import { CAL_EMBED_SCRIPT, CAL_LINK } from '../lib/booking';
 
-// Piece pages link here as /book?piece=urchin-vase. Only known pieces are
-// shown, so a made-up link can't put arbitrary text on the page.
+// Only known pieces are shown, so a made-up link can't put arbitrary text
+// on the page.
 const pieceNames = Object.fromEntries((await getPieces()).map((p) => [p.id, p.data.name]));
 ---
 
-<BaseLayout title="Book a visit">
-  <PagePlaceholder
-    heading="Book a visit"
-    wireframe="06 (was Ask Jill)"
-    purpose="Book a studio visit or a time to ask about a specific piece. A booking calendar (Cal.com) goes here later."
-  >
-    <p class="asking-about ui-text" data-asking-about hidden>
-      You're asking about: <a data-piece-link href="/work"><strong data-piece-name></strong></a>.
-      Mention it when you book.
+<BaseLayout
+  title="Book a visit"
+  description="Book a studio visit with Jill Kolb in Neptune Beach, or a time to ask about a piece."
+>
+  <h1>Book a visit</h1>
+  <p class="intro">
+    Come see the work at Jill’s studio in Neptune Beach, or set up a time to ask about a piece you saw.
+    Pick a time that works for you.
+  </p>
+
+  <section class="asking-about" aria-labelledby="asking-heading" data-asking-about hidden>
+    <h2 id="asking-heading" class="label ui-text">You’re asking about</h2>
+    <p class="ui-text"><a data-piece-link href="/work"><strong data-piece-name></strong></a></p>
+  </section>
+
+  <section aria-labelledby="kinds-heading">
+    <h2 id="kinds-heading">What you can book</h2>
+    <ul class="kinds">
+      <li>
+        <h3>Studio visit</h3>
+        <p>See what’s available now, in person, and talk with Jill about a piece. [How long a visit lasts]</p>
+      </li>
+      <li>
+        <h3>A question about a piece</h3>
+        <p>Ask about a piece you saw at a market, at the co-op or here. [Call, text or visit: confirm with Jill]</p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="time-heading">
+    <h2 id="time-heading">Pick a time</h2>
+    {
+      CAL_LINK ? (
+        <div id="booking-calendar" class="calendar" data-cal-link={CAL_LINK} data-cal-script={CAL_EMBED_SCRIPT} />
+      ) : (
+        <div class="calendar calendar-placeholder ui-text" role="img" aria-label="Placeholder for the booking calendar">
+          [Booking calendar (Cal.com) goes here once Jill has an account]
+        </div>
+      )
+    }
+    <p class="details ui-text">
+      Studio: Neptune Beach. [Address shared after you book? Confirm with Jill]<br />
+      Can’t find a time? [Phone or email: confirm with Jill]
     </p>
-  </PagePlaceholder>
+  </section>
+
+  <section class="browse" aria-labelledby="browse-heading">
+    <h2 id="browse-heading">Just want to look?</h2>
+    <p>Jill’s work is on the shelf at {CO_OP.name}, open every day. No booking needed.</p>
+    <a class="button button-secondary" href="/find-it#co-op">See where it is</a>
+  </section>
+
   <script is:inline type="application/json" id="piece-names" set:html={JSON.stringify(pieceNames).replaceAll("<", "\\u003c")} />
 </BaseLayout>
 
@@ -27,10 +80,132 @@ const pieceNames = Object.fromEntries((await getPieces()).map((p) => [p.id, p.da
     document.getElementById('piece-names')?.textContent ?? '{}',
   );
   const id = new URLSearchParams(location.search).get('piece');
+  const pieceName = id && Object.hasOwn(names, id) ? names[id]! : null;
+
+  // Name the piece the visitor came from.
   const note = document.querySelector<HTMLElement>('[data-asking-about]');
-  if (id && Object.hasOwn(names, id) && note) {
-    note.querySelector('[data-piece-name]')!.textContent = names[id]!;
+  if (pieceName && note) {
+    note.querySelector('[data-piece-name]')!.textContent = pieceName;
     note.querySelector<HTMLAnchorElement>('[data-piece-link]')!.href = `/work/${id}`;
     note.hidden = false;
   }
+
+  // Cal.com inline embed, only when CAL_LINK is set. This is Cal.com's own
+  // loader, shortened: calls queue up until their script arrives.
+  // Docs: https://cal.com/help/embedding/embed-instructions
+  // Not tried against a real account yet: check it when Jill has one.
+  const calendar = document.getElementById('booking-calendar');
+  if (calendar?.dataset.calLink && calendar.dataset.calScript) {
+    type CalFn = ((...args: unknown[]) => void) & { q?: unknown[][]; ns?: object; loaded?: boolean };
+    const w = window as unknown as { Cal?: CalFn };
+    const cal: CalFn = (w.Cal ??= Object.assign(
+      (...args: unknown[]) => {
+        cal.q!.push(args);
+      },
+      { q: [] as unknown[][], ns: {} },
+    ));
+    if (!cal.loaded) {
+      const script = document.createElement('script');
+      script.src = calendar.dataset.calScript;
+      document.head.appendChild(script);
+      cal.loaded = true;
+    }
+    cal('init', { origin: 'https://app.cal.com' });
+    cal('inline', {
+      elementOrSelector: '#booking-calendar',
+      calLink: calendar.dataset.calLink,
+      config: {
+        layout: 'month_view',
+        // Fills in the booking form's notes so Jill knows which piece.
+        ...(pieceName && { notes: `Asking about: ${pieceName}` }),
+      },
+    });
+  }
 </script>
+
+<style>
+  h1 {
+    font-size: var(--font-size-headline);
+  }
+
+  section {
+    margin-top: var(--space-8);
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-title);
+  }
+
+  /* The piece someone came from, right under the intro. */
+  .asking-about {
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    background: var(--color-selected);
+    border-radius: var(--radius-medium);
+  }
+
+  .asking-about .label {
+    margin-bottom: var(--space-1);
+    color: var(--color-text);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .asking-about p {
+    margin: 0;
+  }
+
+  .kinds {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kinds h3 {
+    margin-bottom: var(--space-1);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .kinds p {
+    margin: 0;
+  }
+
+  /* Room for Cal.com's month view while it loads. */
+  .calendar {
+    min-height: 24rem;
+  }
+
+  /* Same placeholder treatment as the photo placeholders. */
+  .calendar-placeholder {
+    min-height: 10rem;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-medium);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    text-align: center;
+  }
+
+  .details {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  /* Next step for people not ready to book. Same card as Find it. */
+  .browse {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-medium);
+  }
+
+  .browse h2 {
+    margin-bottom: var(--space-2);
+  }
+</style>
