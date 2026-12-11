@@ -105,10 +105,12 @@ export function nextStep(piece: Piece): { label: string; href: string; note: str
         note: `No online checkout. It’s on the shelf at ${CO_OP.name}, open [daily].`,
       };
     case 'example':
+      // TODO: placeholder on purpose (Corey, 2026-12-11). Decide with Jill
+      // what someone should do about a piece that isn't for sale.
       return {
-        label: 'Ask about one like this',
+        label: 'TODO make CTA',
         href: bookHref(piece),
-        note: 'This one isn’t for sale, but Jill may have or make something like it.',
+        note: '[TODO: decide with Jill what the next step is for a piece that isn’t for sale.]',
       };
   }
 }
