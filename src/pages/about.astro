@@ -312,40 +312,20 @@ const care = [
     }
 
     /* E and F keep A's opening and change everything from "How I make it"
-       down. Ending: the four care questions in two columns, then the studio
-       visit as a full-width band with the button on the right (like the
-       rows on Where to find it). */
-    :global(:root[data-option='e']) .care,
-    :global(:root[data-option='f']) .care {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 var(--layout-gap);
-      border-top: 1px solid var(--color-border);
+       down. Ending: the care questions, then the studio card, stacked, each
+       as wide as the story column above and lined up under it (Corey: not
+       side by side, not full width). */
+    :global(:root[data-option='e']) .care-section,
+    :global(:root[data-option='f']) .care-section,
+    :global(:root[data-option='e']) .visit,
+    :global(:root[data-option='f']) .visit {
+      width: calc((100% - var(--layout-gap)) * 7 / 12);
+      margin-left: auto;
     }
 
     :global(:root[data-option='e']) .visit,
     :global(:root[data-option='f']) .visit {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0 var(--layout-gap);
-      align-items: center;
       padding: var(--space-8);
-    }
-
-    :global(:root[data-option='e']) .visit > :not(.button),
-    :global(:root[data-option='f']) .visit > :not(.button) {
-      grid-column: 1;
-    }
-
-    :global(:root[data-option='e']) .visit p,
-    :global(:root[data-option='f']) .visit p {
-      margin: 0;
-    }
-
-    :global(:root[data-option='e']) .visit .button,
-    :global(:root[data-option='f']) .visit .button {
-      grid-column: 2;
-      grid-row: 1 / span 2;
     }
 
     /* Steps are numbered in both: it's a process, in order. */
