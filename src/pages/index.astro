@@ -12,7 +12,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PieceGrid from '../components/PieceGrid.astro';
 import { getPieces, pieceHref } from '../lib/pieces';
 import { CO_OP, getUpcomingMarketDates, shortDate } from '../lib/places';
-import { bookingLink } from '../lib/booking';
 
 const pieces = await getPieces();
 
@@ -111,15 +110,10 @@ const coOpTown = CO_OP.town.split(',')[0];
     <a class="text-link ui-text" href="/about">Her story, process and care</a>
   </section>
 
-  <footer class="home-footer">
-    <a class="button button-secondary ask" {...bookingLink()}>Questions? Ask Jill</a>
-    <p class="social ui-text">[Instagram] · [Facebook] · Neptune Beach, FL</p>
-  </footer>
 </BaseLayout>
 
 <style>
-  section,
-  .home-footer {
+  section {
     margin-top: var(--space-8);
   }
 
@@ -236,21 +230,5 @@ const coOpTown = CO_OP.town.split(',')[0];
 
   .maker p {
     margin-bottom: var(--space-1);
-  }
-
-  .home-footer {
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--color-border);
-    text-align: center;
-  }
-
-  .ask {
-    width: 100%;
-  }
-
-  .social {
-    margin: var(--space-4) 0 0;
-    color: var(--color-text-muted);
-    font-size: var(--font-size-small);
   }
 </style>
