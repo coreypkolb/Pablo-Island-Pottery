@@ -94,7 +94,7 @@ export function nextStep(piece: Piece): { label: string; link: Record<string, st
       return {
         label: 'Schedule studio visit',
         link: bookPiece(piece),
-        note: 'No online checkout. Pick a time to see it and buy it in person at Jill’s studio in Neptune Beach.',
+        note: 'No online checkout. Pick a time to see it and buy it in person at my studio in Neptune Beach.',
       };
     case 'co-op':
       return {

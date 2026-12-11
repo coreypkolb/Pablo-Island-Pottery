@@ -53,7 +53,7 @@ When a piece sells, change it to `example` so it stays in the gallery as an exam
 | `shows` | For in-use photos: which pieces are in it, e.g. `Seashell mugs`. |
 | `weight` | Shown under "Size and weight", e.g. `about 1 lb`. |
 | `care` | Care text for this piece. Otherwise the standard care text shows. |
-| `howMade` | Text for "How Jill made it". |
+| `howMade` | Text for "How I made it" (Jill speaking, first person). |
 
 ## Writing alt text
 

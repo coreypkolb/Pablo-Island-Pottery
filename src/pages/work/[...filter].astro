@@ -24,7 +24,7 @@ const pieces = (await getPieces()).filter(filter.matches);
 <BaseLayout title={filter.heading}>
   <h1>{filter.heading}</h1>
   <p class="intro">
-    “Available” pieces are in the studio or at the co-op now. Everything else shows the kind of work Jill makes, so
+    “Available” pieces are in the studio or at the co-op now. Everything else shows the kind of work I make, so
     you can ask about something similar.
   </p>
 
@@ -34,7 +34,7 @@ const pieces = (await getPieces()).filter(filter.matches);
     pieces.length > 0 ? (
       <PieceGrid pieces={pieces} label={filter.heading} />
     ) : (
-      <p class="empty">Nothing here right now. Try “All”, or ask Jill below.</p>
+      <p class="empty">Nothing here right now. Try “All”, or ask me below.</p>
     )
   }
 
