@@ -69,6 +69,11 @@ const care = [
       reflect my connection to both the sea and the creatures who make their homes there. Still working in
       porcelain, I translate my understanding of sea life into decorative and functional pieces of art.
     </p>
+    <!-- Proposal option I only: the studio invite right after the story. -->
+    <div class="visit-inline">
+      <p class="ui-text"><strong>Want to see my studio?</strong> Visits are by appointment in Neptune Beach.</p>
+      <a class="button button-secondary" {...bookingLink()}>Schedule studio visit</a>
+    </div>
   </section>
   </div>
 
@@ -114,7 +119,7 @@ const care = [
   </section>
   </div>
   </div>
-  <LayoutOptions options={['a', 'e', 'f']} />
+  <LayoutOptions options={['f', 'g', 'h', 'i']} />
 </BaseLayout>
 
 <style>
@@ -256,139 +261,141 @@ const care = [
     }
   }
 
-  /* Desktop: options for Corey, all on the same 1200px page column as every
-     other page. Switch with the pill at the bottom, or ?option=a|e|f. */
+  .visit-inline {
+    display: none;
+  }
+
+  /* Desktop (Corey, 2026-12-11): Jill's photo beside her story, then
+     "How I make it" as one row per step, photo and words alternating sides.
+     Below that, options for the care questions and the studio visit:
+     switch with the pill at the bottom, or ?option=f|g|h|i. */
   @media (--bp-desktop) {
-    /* All options: photo beside the story (stays in view while you read).
-       Option A then puts the three steps side by side and the care
-       questions beside the studio card. */
-    :global(:root[data-option='a']) .intro,
-    :global(:root[data-option='e']) .intro,
-    :global(:root[data-option='f']) .intro {
+    .intro {
       display: grid;
       grid-template-columns: 5fr 7fr;
       gap: var(--layout-gap);
       align-items: start;
     }
 
-    :global(:root[data-option='a']) .portrait,
-    :global(:root[data-option='e']) .portrait,
-    :global(:root[data-option='f']) .portrait {
+    .portrait {
       position: sticky;
       top: var(--space-6);
       aspect-ratio: 4 / 5;
     }
 
-    :global(:root[data-option='a']) .story,
-    :global(:root[data-option='e']) .story,
-    :global(:root[data-option='f']) .story {
+    .story {
       margin-top: 0;
     }
 
-    :global(:root[data-option='a']) .steps {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--layout-gap);
-    }
-
-    :global(:root[data-option='a']) .step {
-      grid-template-columns: 1fr;
-      align-content: start;
-    }
-
-    :global(:root[data-option='a']) .thumb {
-      aspect-ratio: 4 / 3;
-    }
-
-    :global(:root[data-option='a']) .closing {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: var(--layout-gap);
-      align-items: start;
-      margin-top: var(--space-section);
-    }
-
-    :global(:root[data-option='a']) .closing > section {
-      margin-top: 0;
-    }
-
-    /* E and F keep A's opening and change everything from "How I make it"
-       down. Ending: the care questions, then the studio card, stacked, each
-       as wide as the story column above and lined up under it (Corey: not
-       side by side, not full width). */
-    :global(:root[data-option='e']) .care-section,
-    :global(:root[data-option='f']) .care-section,
-    :global(:root[data-option='e']) .visit,
-    :global(:root[data-option='f']) .visit {
-      width: calc((100% - var(--layout-gap)) * 7 / 12);
-      margin-left: auto;
-    }
-
-    :global(:root[data-option='e']) .visit,
-    :global(:root[data-option='f']) .visit {
-      padding: var(--space-8);
-    }
-
-    /* Steps are numbered in both: it's a process, in order. */
-    :global(:root[data-option='e']) .steps,
-    :global(:root[data-option='f']) .steps {
+    /* Steps: numbered, since it's a process in order. Any number of steps
+       works; each new one adds a row. */
+    .steps {
+      gap: var(--space-section);
       counter-reset: step;
     }
 
-    :global(:root[data-option='e']) .step h3::before,
-    :global(:root[data-option='f']) .step h3::before {
-      counter-increment: step;
-      content: counter(step) '. ';
-      color: var(--color-text-muted);
-    }
-
-    :global(:root[data-option='e']) .step h3,
-    :global(:root[data-option='f']) .step h3 {
-      font-size: var(--font-size-title);
-      margin-bottom: var(--space-after-heading);
-    }
-
-    /* Option E: the steps as rows of equal photos, three across. Titles and text
-       start on the same line across all three (subgrid), so the row reads
-       as one sequence instead of three loose cards. */
-    :global(:root[data-option='e']) .steps {
-      /* Three across; a fourth or fifth step wraps to a new row, and lines
-         up with the row above. */
-      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-      gap: 0 var(--layout-gap);
-    }
-
-    :global(:root[data-option='e']) .step {
-      display: grid;
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-
-    :global(:root[data-option='e']) .thumb {
-      aspect-ratio: 4 / 3;
-    }
-
-    /* Option F: each step gets its own row, photo and words half and half,
-       sides alternating down the page. Bigger photos, more of a story.
-       Any number of steps works; each new one adds a row. */
-    :global(:root[data-option='f']) .steps {
-      gap: var(--space-section);
-    }
-
-    :global(:root[data-option='f']) .step {
+    .step {
       grid-template-columns: 1fr 1fr;
       gap: var(--layout-gap);
       align-items: center;
     }
 
-    :global(:root[data-option='f']) .step:nth-child(even) .thumb {
+    .step:nth-child(even) .thumb {
       order: 2;
     }
 
-    :global(:root[data-option='f']) .thumb {
+    .thumb {
       aspect-ratio: 3 / 2;
       border-radius: var(--radius-medium);
+    }
+
+    .step h3 {
+      margin-bottom: var(--space-after-heading);
+      font-size: var(--font-size-title);
+    }
+
+    .step h3::before {
+      counter-increment: step;
+      content: counter(step) '. ';
+      color: var(--color-text-muted);
+    }
+
+    .visit {
+      padding: var(--space-8);
+    }
+
+    /* Option F: care, then the studio card, stacked, each as wide as the
+       story column and lined up under it. */
+    :global(:root[data-option='f']) .care-section,
+    :global(:root[data-option='f']) .visit {
+      width: calc((100% - var(--layout-gap)) * 7 / 12);
+      margin-left: auto;
+    }
+
+    /* Option G: same half-and-half split as the steps. Each part's heading
+       on the left, its content on the right. The studio visit is a plain
+       row with a line above it, not a card. */
+    :global(:root[data-option='g']) .care-section,
+    :global(:root[data-option='g']) .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--layout-gap);
+      align-items: start;
+    }
+
+    :global(:root[data-option='g']) .care-section > *,
+    :global(:root[data-option='g']) .visit > * {
+      grid-column: 2;
+    }
+
+    :global(:root[data-option='g']) .care-section > h2,
+    :global(:root[data-option='g']) .visit > h2 {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+
+    :global(:root[data-option='g']) .visit {
+      padding: var(--space-section) 0 0;
+      border-top: 1px solid var(--color-border);
+      border-radius: 0;
+      background: none;
+    }
+
+    :global(:root[data-option='g']) .visit .button {
+      justify-self: start;
+    }
+
+    /* Option H: care, then the studio card, stacked, each half the page
+       wide, on the left edge (the same width as a step photo). */
+    :global(:root[data-option='h']) .care-section,
+    :global(:root[data-option='h']) .visit {
+      width: calc((100% - var(--layout-gap)) / 2);
+    }
+
+    /* Option I: the studio invite moves up to the end of Jill's story, a
+       quiet line and button rather than a card. The page then ends with
+       the care questions, as wide as the story column. */
+    :global(:root[data-option='i']) .visit {
+      display: none;
+    }
+
+    :global(:root[data-option='i']) .visit-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-6);
+      margin-top: var(--space-block);
+      padding-top: var(--space-block);
+      border-top: 1px solid var(--color-border);
+    }
+
+    :global(:root[data-option='i']) .visit-inline p {
+      margin: 0;
+    }
+
+    :global(:root[data-option='i']) .care-section {
+      width: calc((100% - var(--layout-gap)) * 7 / 12);
+      margin-left: auto;
     }
   }
 </style>

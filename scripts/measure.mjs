@@ -21,7 +21,7 @@ const base = process.argv[2] ?? 'http://localhost:4321';
 const widths = [390, 768, 1024, 1280, 1440, 1920];
 const pages = ['/', '/work', '/work/sand-dollar-bowl', '/find-it', '/about', '/tokens'];
 // Layout proposal: check every About option. Remove once Corey picks.
-const options = ['a', 'e', 'f'];
+const options = ['f', 'g', 'h', 'i'];
 
 /** Runs in the page: returns every line of every visible <p>, as text. */
 function linesOfParagraphs() {
