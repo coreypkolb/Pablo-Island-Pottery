@@ -11,7 +11,7 @@ Each file here is one day Jill has a booth at a market or fair. The "Where to fi
 2. Copy the template below into it and fill it in.
 3. Run `npm run build`. If anything is missing, the build stops and names the file and field.
 
-Past dates drop off the page by themselves the next time the site is built, so there's nothing to clean up. You can delete old files whenever you like.
+Past dates drop off the page by themselves: the site rebuilds every morning (see `.github/workflows/daily-rebuild.yml`), so there's nothing to clean up. You can delete old files whenever you like.
 
 ```md
 ---
