@@ -7,39 +7,21 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoViewer from '../../components/PhotoViewer.astro';
 import StatusTag from '../../components/StatusTag.astro';
-import PieceGrid from '../../components/PieceGrid.astro';
-import {
-  categoryFilter,
-  filterHref,
-  getPieces,
-  metaLine,
-  nextStep,
-  type Piece,
-} from '../../lib/pieces';
+import { getPieces, metaLine, nextStep, type Piece } from '../../lib/pieces';
 
 export async function getStaticPaths() {
   const pieces = await getPieces();
-  return pieces.map((piece) => ({
-    params: { piece: piece.id },
-    props: {
-      piece,
-      moreLikeThis: pieces
-        .filter((p) => p.id !== piece.id && p.data.category === piece.data.category)
-        .slice(0, 4),
-    },
-  }));
+  return pieces.map((piece) => ({ params: { piece: piece.id }, props: { piece } }));
 }
 
 interface Props {
   piece: Piece;
-  moreLikeThis: Piece[];
 }
 
-const { piece, moreLikeThis } = Astro.props;
+const { piece } = Astro.props;
 const { data } = piece;
 const { Content } = await render(piece);
 const step = nextStep(piece);
-const seeAll = categoryFilter(piece);
 
 // Placeholder copy until Jill supplies it. Brackets mark what to confirm.
 const DEFAULT_CARE =
@@ -91,17 +73,6 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
     }
   </div>
 
-  {
-    moreLikeThis.length > 0 && (
-      <section class="more" aria-labelledby="more-heading">
-        <div class="more-header">
-          <h2 id="more-heading">More like this</h2>
-          {seeAll && <a href={filterHref(seeAll)}>See all {seeAll.label.toLowerCase()}</a>}
-        </div>
-        <PieceGrid pieces={moreLikeThis} headingLevel={3} label="More like this" />
-      </section>
-    )
-  }
 </BaseLayout>
 
 <style>
@@ -191,20 +162,4 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
     margin: 0 0 var(--space-4);
   }
 
-  .more {
-    margin-top: var(--space-8);
-  }
-
-  .more-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin-bottom: var(--space-4);
-  }
-
-  .more-header h2 {
-    margin: 0;
-    font-size: var(--font-size-title);
-  }
 </style>

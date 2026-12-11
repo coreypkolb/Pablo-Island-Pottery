@@ -11,18 +11,17 @@ import type { Piece } from '../lib/pieces';
 
 interface Props {
   pieces: Piece[];
-  headingLevel?: 2 | 3;
   label?: string;
 }
 
-const { pieces, headingLevel = 2, label } = Astro.props;
+const { pieces, label } = Astro.props;
 ---
 
 <div class="piece-grid" role="list" aria-label={label}>
   {
     pieces.map((piece) => (
       <div role="listitem">
-        <PieceCard piece={piece} headingLevel={headingLevel} />
+        <PieceCard piece={piece} />
       </div>
     ))
   }

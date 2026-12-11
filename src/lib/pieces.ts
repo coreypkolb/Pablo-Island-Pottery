@@ -49,11 +49,6 @@ export const filterHref = (filter: GalleryFilter) =>
 
 export const pieceHref = (piece: Piece) => `/work/${piece.id}`;
 
-/** The filter page that lists more of the same kind, if there is one. */
-export function categoryFilter(piece: Piece): GalleryFilter | undefined {
-  return FILTERS.find((f) => f.slug && f.slug !== 'available-now' && f.matches(piece));
-}
-
 export const formatPrice = (price: number) => `$${price}`;
 
 /**
