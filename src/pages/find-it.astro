@@ -109,7 +109,7 @@ const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next
   .places {
     display: grid;
     gap: var(--space-4);
-    margin-top: var(--space-6);
+    margin-top: var(--space-block);
   }
 
   .place {
@@ -121,7 +121,7 @@ const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next
   }
 
   .place h2 {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-after-heading);
     font-size: var(--font-size-title);
   }
 
@@ -179,5 +179,31 @@ const boothName = next ? `${next.data.market}${next.data.booth ? `, booth ${next
 
   .later li + li {
     margin-top: var(--space-1);
+  }
+
+  /* ---- Larger screens ---- */
+
+  /* The places side by side as cards (2 on tablet, 3 on desktop;
+     2 when there's no market date coming up). Buttons sit at the bottom so
+     they line up across cards. */
+  @media (--bp-tablet) {
+    .places {
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      gap: var(--layout-gap);
+    }
+
+    .place {
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-6);
+    }
+
+    .place .actions {
+      margin-top: auto;
+    }
+
+    .tag {
+      align-self: flex-start;
+    }
   }
 </style>
