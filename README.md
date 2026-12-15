@@ -77,7 +77,7 @@ Visit <http://localhost:4321/tokens> to see every swatch and a WCAG AA contrast 
 
 ## Preview a pull request on your phone
 
-Netlify is paused for now (free credits ran out), so pull requests no longer get a hosted preview link. Review a change on your Mac and your phone instead:
+The site has no host yet (we'll pick one before launch), so pull requests don't get a hosted preview link. Review a change on your Mac and your phone instead:
 
 1. In Terminal, switch to the pull request's branch: `git fetch && git switch <branch-name>`
 2. Run `npm install` (only needed if `package.json` changed), then `npm run dev -- --host`.
@@ -85,8 +85,6 @@ Netlify is paused for now (free credits ran out), so pull requests no longer get
 4. When you're done, press `Control-C` and `git switch main`.
 
 Each pull request also includes screenshots at phone and desktop sizes, so you can review the look without running anything.
-
-The old live site, <https://pablo-island-pottery.netlify.app>, stays up but no longer updates. Build settings are kept in `netlify.toml` for when hosting comes back.
 
 ## Not built yet
 
