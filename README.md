@@ -77,13 +77,14 @@ Visit <http://localhost:4321/tokens> to see every swatch and a WCAG AA contrast 
 
 ## Preview a pull request on your phone
 
-The site is hosted on [Netlify](https://www.netlify.com) at <https://pablo-island-pottery.netlify.app>. Every pull request gets its own preview link, so you can review a change on a real phone before merging.
+The site has no host yet (we'll pick one before launch), so pull requests don't get a hosted preview link. Review a change on your Mac and your phone instead:
 
-1. Open the pull request on GitHub.
-2. Wait for the Netlify check to finish (about a minute). A bot comment, "Deploy Preview for ... ready!", appears on the pull request.
-3. Open the "Deploy Preview" link in that comment, or scan its QR code with your phone.
+1. In Terminal, switch to the pull request's branch: `git fetch && git switch <branch-name>`
+2. Run `npm install` (only needed if `package.json` changed), then `npm run dev -- --host`.
+3. On your Mac, open <http://localhost:4321>. On your phone, on the same Wi-Fi, open the "Network" address Astro prints (something like `http://192.168.1.20:4321`).
+4. When you're done, press `Control-C` and `git switch main`.
 
-Merging into `main` publishes the change to the live site. Build settings are in `netlify.toml`.
+Each pull request also includes screenshots at phone and desktop sizes, so you can review the look without running anything.
 
 ## Not built yet
 

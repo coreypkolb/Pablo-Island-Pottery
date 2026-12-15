@@ -33,8 +33,8 @@ export const dateKey = (entry: MarketDate) => entry.data.date.toISOString().slic
 
 /**
  * Market dates from today on, soonest first. The site is built ahead of time,
- * so a date drops off at the next build after it passes. A daily rebuild
- * (.github/workflows/daily-rebuild.yml) makes that happen every morning.
+ * so a date drops off at the next build after it passes. Once the site has a
+ * host, a daily rebuild should make that happen every morning.
  */
 export async function getUpcomingMarketDates(now = new Date()): Promise<MarketDate[]> {
   const today = todayKey(now);
