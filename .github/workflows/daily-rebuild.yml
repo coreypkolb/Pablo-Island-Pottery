@@ -7,6 +7,10 @@
 # NETLIFY_BUILD_HOOK (Settings > Secrets and variables > Actions).
 #
 # Scheduled runs only start once this file is on the main branch.
+#
+# PAUSED (2026-12-15): this workflow is disabled in GitHub (Actions tab >
+# Daily rebuild > "..." menu) because each run is a Netlify production deploy,
+# which spends Netlify credits. To turn it back on, choose "Enable workflow".
 name: Daily rebuild
 
 on:
