@@ -7,7 +7,7 @@ Each folder here is one entry in the gallery at `/work`. The folder name becomes
 ## Add a piece
 
 1. Make a folder with a short, lowercase, hyphenated name: `blue-crab-bowl/`.
-   Don't use `available-now`, `vases` or `mugs`; the gallery filters use those addresses.
+   Don't use `available-now`; the gallery filter uses that address.
 2. Put the photos in it. Any shape is fine; photos are never cropped.
 3. Add `index.md`, copying the template below.
 4. Run `npm run build`. If anything is missing (like alt text), the build stops and names the file and field.
@@ -51,7 +51,7 @@ When a piece sells, change it to `example` so it stays in the gallery as an exam
 | `material` | Clay body. Defaults to `porcelain`. |
 | `inUse: true` | The photo shows pottery being used, not one piece on its own. |
 | `shows` | For in-use photos: which pieces are in it, e.g. `Seashell mugs`. |
-| `weight` | Shown under "Size and weight", e.g. `about 1 lb`. |
+| `weight` | Shown under "Dimensions", e.g. `about 1 lb`. |
 | `care` | Care text for this piece. Otherwise the standard care text shows. |
 | `howMade` | Text for "How I made it" (Jill speaking, first person). |
 

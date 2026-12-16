@@ -47,35 +47,42 @@ const sizeLines = [data.size, data.weight].filter(Boolean);
     <div class="note"><Content /></div>
   </div>
 
-  <div class="next-steps">
-    <a class="button button-primary" {...step.link}>{step.label}</a>
-    <p class="fine-print ui-text">{step.note}</p>
-  </div>
+  {
+    /* Pieces that aren't for sale ("example") show no button and no
+       accordions (agreed with Jill, 2026-12-16). Their text stays in the
+       file and comes back if the piece becomes available. */
+    step && (
+      <>
+        <div class="next-steps">
+          <a class="button button-primary" {...step.link}>{step.label}</a>
+          <p class="fine-print ui-text">{step.note}</p>
+        </div>
 
-  <div class="details">
-    <details>
-      <summary><h2>Caring for this piece</h2></summary>
-      <p>{data.care ?? DEFAULT_CARE}</p>
-    </details>
-    <details>
-      <summary><h2>How I made it</h2></summary>
-      <p>{data.howMade ?? DEFAULT_HOW_MADE}</p>
-    </details>
-    {
-      sizeLines.length > 0 && (
-        <details>
-          <summary>
-            <h2>Size and weight</h2>
-          </summary>
-          <ul>
-            {sizeLines.map((line) => (
-              <li>{line}</li>
-            ))}
-          </ul>
-        </details>
-      )
-    }
-  </div>
+        <div class="details">
+          <details>
+            <summary><h2>Caring for this piece</h2></summary>
+            <p>{data.care ?? DEFAULT_CARE}</p>
+          </details>
+          <details>
+            <summary><h2>How I made it</h2></summary>
+            <p>{data.howMade ?? DEFAULT_HOW_MADE}</p>
+          </details>
+          {sizeLines.length > 0 && (
+            <details>
+              <summary>
+                <h2>Dimensions</h2>
+              </summary>
+              <ul>
+                {sizeLines.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      </>
+    )
+  }
   </div>
   </div>
 </BaseLayout>
