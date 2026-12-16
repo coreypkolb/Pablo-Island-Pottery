@@ -1,12 +1,12 @@
 ---
 /**
  * The gallery (wireframe "02 The work").
- * One page per filter: /work, /work/available-now, /work/vases, /work/mugs.
+ * One page per filter: /work and /work/available-now.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryFilters from '../../components/GalleryFilters.astro';
 import PieceGrid from '../../components/PieceGrid.astro';
-import LookingForCard from '../../components/LookingForCard.astro';
+import LookingForForm from '../../components/LookingForForm.astro';
 import { FILTERS, getPieces, type GalleryFilter } from '../../lib/pieces';
 
 export function getStaticPaths() {
@@ -23,11 +23,6 @@ const pieces = (await getPieces()).filter(filter.matches);
 
 <BaseLayout title={filter.heading}>
   <h1>{filter.heading}</h1>
-  <p class="intro">
-    “Available” pieces are in the studio or at the co-op now. Everything else shows the kind of work I make, so
-    you can ask about something similar.
-  </p>
-
   <GalleryFilters current={filter} />
 
   {
@@ -38,16 +33,12 @@ const pieces = (await getPieces()).filter(filter.matches);
     )
   }
 
-  <LookingForCard />
+  <LookingForForm />
 </BaseLayout>
 
 <style>
   h1 {
     font-size: var(--font-size-headline);
-  }
-
-  .intro {
-    color: var(--color-text-muted);
   }
 
   .empty {

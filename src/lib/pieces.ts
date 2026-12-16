@@ -22,8 +22,8 @@ export async function getPieces(): Promise<Piece[]> {
 }
 
 /**
- * Gallery filters. Each is its own page (/work, /work/available-now, ...),
- * so a filtered view works without JavaScript and can be shared as a link.
+ * Gallery filters. Each is its own page (/work, /work/available-now), so
+ * a filtered view works without JavaScript and can be shared as a link.
  */
 export interface GalleryFilter {
   /** undefined = /work */
@@ -42,8 +42,6 @@ export const FILTERS: GalleryFilter[] = [
     heading: 'Available now',
     matches: isAvailable,
   },
-  { slug: 'vases', label: 'Vases', heading: 'Vases', matches: (p) => p.data.category === 'vase' },
-  { slug: 'mugs', label: 'Mugs', heading: 'Mugs', matches: (p) => p.data.category === 'mug' },
 ];
 
 export const filterHref = (filter: GalleryFilter) =>
@@ -87,8 +85,11 @@ export const AVAILABILITY_LABEL: Record<Availability, string> = {
 /**
  * The one next step on a piece page, decided by where the piece is.
  * Corey's direction (2026-12-10): one primary button, nothing competing.
+ * Example pieces get none (Jill, 2026-12-16): null hides the button.
  */
-export function nextStep(piece: Piece): { label: string; link: Record<string, string>; note: string } {
+export function nextStep(
+  piece: Piece,
+): { label: string; link: Record<string, string>; note: string } | null {
   switch (piece.data.availability) {
     case 'studio':
       return {
@@ -103,13 +104,10 @@ export function nextStep(piece: Piece): { label: string; link: Record<string, st
         note: `No online checkout. It’s on the shelf at ${CO_OP.name}, open every day.`,
       };
     case 'example':
-      // TODO: placeholder on purpose (Corey, 2026-12-11). Decide with Jill
-      // what someone should do about a piece that isn't for sale.
-      return {
-        label: 'TODO make CTA',
-        link: bookPiece(piece),
-        note: '[TODO: decide with Jill what the next step is for a piece that isn’t for sale.]',
-      };
+      // Agreed with Jill (2026-12-16): a piece that isn't for sale shows
+      // no button and no accordions. Its care, howMade and weight stay in
+      // the file, so they come back if its availability changes.
+      return null;
   }
 }
 

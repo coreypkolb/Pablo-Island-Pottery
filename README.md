@@ -54,7 +54,7 @@ src/
     PieceGrid.astro  Two-column masonry that never crops photos
     PhotoViewer.astro Piece page photos with thumbnails
   pages/             One file per page. The file name is the URL.
-    work/[...filter].astro  /work and its filters (/work/available-now, /work/vases, /work/mugs)
+    work/[...filter].astro  /work and its filters (/work/available-now)
     work/[piece].astro      One page per piece, e.g. /work/urchin-vase
     tokens.astro     /tokens: swatches and contrast checks, for design review
   lib/

@@ -36,7 +36,7 @@ export const CATEGORIES = ['vase', 'mug', 'plate', 'serving', 'ornament', 'other
  * Web addresses the gallery filters use under /work/. A piece folder can't
  * use one of these names, or the two pages would collide.
  */
-export const RESERVED_SLUGS = ['available-now', 'vases', 'mugs'];
+export const RESERVED_SLUGS = ['available-now'];
 
 const pieces = defineCollection({
   loader: glob({
@@ -110,7 +110,7 @@ const pieces = defineCollection({
       /** Optional per-piece care text. Otherwise the standard care text shows. */
       care: z.string().optional(),
 
-      /** Optional weight for the "Size and weight" section, e.g. "about 1 lb". */
+      /** Optional weight for the "Dimensions" section, e.g. "about 1 lb". */
       weight: z.string().optional(),
     }),
 });
