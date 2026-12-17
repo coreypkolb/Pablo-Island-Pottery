@@ -39,7 +39,7 @@
 
   /* 2. Derived (proposed; add to Figma if Corey approves). */
   --color-white: #ffffff;
-  --color-sand-50: #f3f2ee; /* 15% sand on white: soft card background */
+  --color-sand-50: #f6f0e4; /* sand lightened and warmed toward cream: soft card background (Corey, 2026-12-17: "something warmer"; was #f3f2ee, 15% sand on white) */
   --color-sky-100: #cff0f4; /* 25% sky on white: current menu item, soft highlight */
   --color-sky-700: #236b75; /* sky mixed 45% toward black: sky you can read as text */
   --color-slate-700: #4c656f; /* slate mixed 40% toward charcoal: readable secondary text */
@@ -52,6 +52,11 @@
   --color-text: var(--color-brand-charcoal);
   --color-text-muted: var(--color-slate-700);
   --color-text-on-inverse: var(--color-white);
+
+  /* Footer band on every page (Corey, 2026-12-17). White on periwinkle
+     is 5.4:1, so text, links, the logo mark and the focus ring are white. */
+  --color-footer: var(--color-brand-periwinkle);
+  --color-text-on-footer: var(--color-white);
 
   /* Sky is the primary brand color. Bright sky is for FILLS (buttons, bands)
      with charcoal text on top. As text on white it is too light (2.1:1),

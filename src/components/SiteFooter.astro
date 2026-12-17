@@ -5,7 +5,19 @@
  * Kept light on purpose: no repeat of the menu, and no booking button (Corey,
  * 2026-12-11), since pages already end with their own next step.
  * Social links are text, not icons.
+ *
+ * Periwinkle band with white text and Jill's logo mark (Corey, 2026-12-17).
+ * The band grows to fill the rest of the screen on short pages, so there's
+ * never a white strip under it. The mark is decoration (the header logo
+ * already names the site), so screen readers skip it.
  */
+import logoMark from '../assets/logo/logo-mark.svg?raw';
+
+// Same art as the header's mark; recolored by CSS below.
+const markSvg = logoMark.replace(/fill="[^"]*"/g, 'fill="currentColor"').replace(
+  '<svg ',
+  '<svg aria-hidden="true" focusable="false" ',
+);
 
 const year = new Date().getFullYear();
 ---
@@ -19,19 +31,32 @@ const year = new Date().getFullYear();
     </p>
     <p class="meta ui-text">Handmade in Neptune Beach, FL</p>
     <p class="meta ui-text">© {year} Jill Kolb, Pablo Island Pottery</p>
+    <div class="mark" set:html={markSvg} />
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--color-border);
-    background: var(--color-surface);
+    /* Fill whatever height is left below main (body is a flex column). */
+    flex-grow: 1;
+    background: var(--color-footer);
+    color: var(--color-text-on-footer);
+  }
+
+  .site-footer a {
+    color: var(--color-text-on-footer);
+  }
+
+  .site-footer :focus-visible {
+    outline-color: var(--color-text-on-footer);
   }
 
   .inner {
     max-width: calc(var(--layout-max-width) + 2 * var(--layout-gutter));
     margin: 0 auto;
-    padding: var(--space-6) var(--layout-gutter) var(--space-8);
+    /* Extra room at the bottom for the iPhone home bar. */
+    padding: var(--space-6) var(--layout-gutter)
+      calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
     text-align: center;
   }
 
@@ -46,7 +71,17 @@ const year = new Date().getFullYear();
 
   .meta {
     margin: var(--space-1) 0 0;
-    color: var(--color-text-muted);
     font-size: var(--font-size-small);
+  }
+
+  .mark {
+    width: 2.5rem;
+    margin: var(--space-6) auto 0;
+    color: var(--color-text-on-footer);
+  }
+
+  .mark :global(svg) {
+    width: 100%;
+    height: auto;
   }
 </style>
