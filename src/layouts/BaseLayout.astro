@@ -1,10 +1,11 @@
 ---
 /**
- * Page shell: header with the menu and site name, the page's content, then
+ * Page shell: header with the logo and menu, the page's content, then
  * the footer every page shares.
  * Mobile-first; designed at 390px wide. Breakpoints are in tokens.css.
  */
 import { Font } from 'astro:assets';
+import SiteLogo from '../components/SiteLogo.astro';
 import SiteMenu from '../components/SiteMenu.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookingPopup from '../components/BookingPopup.astro';
@@ -40,7 +41,7 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href="/">{siteName}</a>
+      <a class="logo-link" href="/"><SiteLogo /></a>
       <SiteMenu />
     </header>
     <main id="main">
@@ -67,8 +68,8 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     top: var(--space-2);
   }
 
-  /* Site name on the left, "Menu" on the right (Corey, 2026-12-10).
-     The name comes first in the code too, so keyboard and screen reader
+  /* Logo on the left, "Menu" on the right (Corey, 2026-12-10).
+     The logo comes first in the code too, so keyboard and screen reader
      order match what you see. */
   .site-header {
     position: relative;
@@ -82,12 +83,17 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     border-bottom: 1px solid var(--color-border);
   }
 
-  .wordmark {
-    color: var(--color-wordmark);
-    font-size: var(--font-size-title);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--letter-spacing-tight);
-    text-decoration: none;
+  /* The link sets the logo's height; the art keeps its own proportions. */
+  .logo-link {
+    display: block;
+    height: 2.5rem;
+    border-radius: var(--radius-small);
+  }
+
+  @media (--bp-desktop) {
+    .logo-link {
+      height: 3rem;
+    }
   }
 
   main {
