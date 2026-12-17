@@ -21,6 +21,12 @@ body {
   line-height: var(--line-height-ui);
   color: var(--color-text);
   background: var(--color-background);
+  /* A column the height of the screen, so the footer's color can run to
+     the bottom edge on short pages (see SiteFooter.astro). */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 img,

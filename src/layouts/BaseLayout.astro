@@ -97,6 +97,9 @@ const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
   }
 
   main {
+    /* Body is a flex column; without this, the auto margins would shrink
+       main to its content instead of the page column. */
+    width: 100%;
     max-width: calc(var(--layout-max-width) + 2 * var(--layout-gutter));
     margin: 0 auto;
     padding: var(--space-block) var(--layout-gutter) var(--space-section);
