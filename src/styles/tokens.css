@@ -39,7 +39,7 @@
 
   /* 2. Derived (proposed; add to Figma if Corey approves). */
   --color-white: #ffffff;
-  --color-sand-50: #f6f0e4; /* sand lightened and warmed toward cream: soft card background (Corey, 2026-12-17: "something warmer"; was #f3f2ee, 15% sand on white) */
+  --color-sand-50: #f9f5ec; /* sand lightened and warmed toward cream: soft card background (Corey, 2026-12-17: "something warmer", then "a little lighter"; was #f3f2ee, then #f6f0e4) */
   --color-sky-100: #cff0f4; /* 25% sky on white: current menu item, soft highlight */
   --color-sky-700: #236b75; /* sky mixed 45% toward black: sky you can read as text */
   --color-slate-700: #4c656f; /* slate mixed 40% toward charcoal: readable secondary text */
