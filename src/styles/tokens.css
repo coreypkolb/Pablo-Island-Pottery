@@ -55,12 +55,16 @@
 
   /* Sky is the primary brand color. Bright sky is for FILLS (buttons, bands)
      with charcoal text on top. As text on white it is too light (2.1:1),
-     so links and the wordmark use the darker sky-700. */
+     so links use the darker sky-700. */
   --color-accent: var(--color-brand-sky); /* primary button fill, highlights */
   --color-text-on-accent: var(--color-brand-charcoal);
   --color-link: var(--color-sky-700);
-  --color-wordmark: var(--color-sky-700);
   --color-selected: var(--color-sky-100); /* current menu item, selected filter chip */
+
+  /* Logo: Jill's own colors, matched to the brand tokens. Logos are exempt
+     from WCAG text contrast (1.4.3), so bright sky is fine here. */
+  --color-logo-wordmark: var(--color-brand-sky);
+  --color-logo-mark: var(--color-brand-sand);
 
   --color-border: var(--color-brand-sand); /* decorative lines, not input borders */
   --color-focus: var(--color-sky-700);
